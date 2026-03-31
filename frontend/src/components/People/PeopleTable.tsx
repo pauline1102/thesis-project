@@ -1,0 +1,101 @@
+import type {
+    ColDef,
+} from 'ag-grid-community';
+import { AllCommunityModule } from 'ag-grid-community';
+import { AgGridProvider, AgGridReact } from 'ag-grid-react';
+import {
+    useEffect, useState
+} from "react";
+import {
+    TextEditorModule,
+    TooltipModule,
+} from "ag-grid-community";
+import type { Person } from '@Shared/Person';
+import DepartmentRenderer from './DepartmentRenderer';
+
+// Configuration for AG Grid
+const modules = [AllCommunityModule, TextEditorModule, TooltipModule];
+
+// Map of column ids and their header name
+const createColumnMap = () => {
+    const columns = new Map<string, string>();
+    columns.set("fullname", "Full name");
+    columns.set("ituusername", "ITU Username");
+    columns.set("hoursperweek", "Hours/Week");
+    columns.set("startdate", "Start Date");
+    columns.set("enddate", "End Date");
+    columns.set("departmenthead", "Department Head");
+    columns.set("departmentid", "Department");
+    columns.set("email", "Email");
+    columns.set("persontype", "Type");
+    return columns;
+}
+
+// List of columns of the People table
+const columns = [
+    "fullname",
+    "ituusername",
+    "hoursperweek",
+    "startdate",
+    "enddate",
+    "departmenthead",
+    "departmentid",
+    "email",
+    "persontype"
+];
+
+/**
+ * The PeopleTable component
+ * @returns A table with information about all people
+ */
+function PeopleTable() {
+    const [rowData, setRowData] = useState<Person[]>([]);
+    const columnsMap = createColumnMap();
+    const columnDefs: ColDef<Person>[] = columns.map((col) => ({
+        field: col as keyof Person,
+        headerName: columnsMap.get(col),
+        pinned: (col === 'fullname') ? "left" : undefined,
+        cellRenderer: (col === 'departmenthead') ? DepartmentRenderer : undefined
+    }));
+    const [colDefs] = useState<ColDef<Person>[]>(
+        columnDefs
+    );
+
+    // Fetch list of people from backend
+    const getPeople = async () => {
+        try {
+            const res = await fetch("http://localhost:3000/persons/");
+            if (!res.ok) {
+                throw new Error('Failed to load people from backend');
+            }
+            const people: Person[] = await res.json();
+            people.map((person) => {
+                if (person.persontype === "Employee") person.email = person.ituusername + "@itu.dk";
+            })
+            setRowData(people);
+        } catch (error) {
+            console.log(error);
+        }
+    };
+    useEffect(() => {
+        getPeople();
+    }, []);
+
+    return (
+        <>
+            <h1 style={{ textAlign: "left" }}> People </h1>
+            <AgGridProvider modules={modules}>
+                <div style={{ width: '100%', height: '90%' }}>
+                    <AgGridReact domLayout="normal"
+                        // ref={gridRef}
+                        rowData={rowData}
+                        columnDefs={colDefs}
+                    />
+                </div>
+            </AgGridProvider>
+        </>
+    )
+};
+
+export default PeopleTable;
+

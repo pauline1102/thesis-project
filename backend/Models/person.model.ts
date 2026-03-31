@@ -1,0 +1,74 @@
+import { pool } from "../db";
+import type { Person } from "../../Shared/Person";
+import type { Placement } from "../../Shared/Placement";
+
+/**
+ * Fetches all persons
+ * @returns An array of {@link Person} objects
+ */
+export async function getAllPeople(): Promise<Person[]> {
+  const result = await pool.query<Person>(
+    `SELECT p.Id, p.FullName, e.ItuUsername, e.HoursPerWeek, CONCAT(e.StartDate, g.StartDate) AS StartDate, CONCAT(e.EndDate, g.EndDate) AS EndDate, e.DepartmentHead, e.DepartmentId, g.Email,
+    CASE 
+    WHEN e.ItuUsername IS NOT NULL THEN 'Employee'
+    WHEN g.PersonId IS NOT NULL THEN 'Guest'
+    WHEN ph.PersonId IS NOT NULL THEN 'Placeholder'
+    ELSE 'Unknown'
+  END AS PersonType
+FROM Person p FULL JOIN Placeholder ph ON ph.PersonId = p.Id
+FULL JOIN Guest g ON p.Id = g.PersonId 
+FULL JOIN Employee e ON p.Id = e.PersonId
+ORDER BY p.Id; `
+  );
+  return result.rows; 
+}
+
+/**
+ * Fetches a person given an ituusername (employee), fullname (placeholder), or email (guest)
+ * @param id An ituusername/fullname/email depending on person type
+ * @returns A {@link Person} object
+ */
+export async function getPerson(id: string): Promise<Person>{
+  const result = await pool.query<Person>(
+    `SELECT p.Id, p.FullName, e.ItuUsername, e.HoursPerWeek, CONCAT(e.StartDate, g.StartDate) AS StartDate, CONCAT(e.EndDate, g.EndDate) AS EndDate, e.DepartmentHead, e.DepartmentId, g.Email, po.Position, 
+CASE 
+    WHEN e.ItuUsername IS NOT NULL THEN 'Employee'
+    WHEN g.PersonId IS NOT NULL THEN 'Guest'
+    WHEN ph.PersonId IS NOT NULL THEN 'Placeholder'
+    ELSE 'Unknown'
+  END AS PersonType
+FROM Person p FULL JOIN Placeholder ph ON ph.PersonId = p.Id
+FULL JOIN Guest g ON p.Id = g.PersonId 
+FULL JOIN Employee e ON p.Id = e.PersonId
+FULL JOIN Positions po ON e.ItuUsername = po.ItuUsername
+WHERE e.ItuUsername = $1 OR (p.FullName = $1 AND ph.id IS NOT NULL) OR g.email = $1
+ORDER BY p.Id; `, [id],
+  );
+  return result.rows[0]; 
+}
+
+/**
+ * Queries if a person is available in a given time period 
+ * @param potentialPlacement The potential placement specifying personId and time period
+ * @returns True if the person is available in the potential placement's time period
+ */
+export async function isPersonAvailable(potentialPlacement: Placement): Promise<boolean>{
+  const {deskId, personId, validFrom, validTo}: Placement = potentialPlacement; 
+  //console.log("isDeskAvailable", DeskId, ValidTo, ValidFrom); 
+  const conflict = await pool.query(`SELECT Placement.PersonId, Placement.ValidFrom, Placement.ValidTo
+FROM Placement
+WHERE Placement.PersonId = $1
+AND (
+    (Placement.ValidFrom BETWEEN $2 AND $3)
+    OR
+    ($3 IS NULL AND Placement.ValidFrom <= $2)
+    OR
+    (Placement.ValidFrom <= $2 AND (Placement.ValidTo >= $2 OR Placement.ValidTo IS NULL OR Placement.ValidTo >= $3))
+
+)
+ORDER BY Placement.ValidFrom;`, [personId, validFrom, validTo],)
+    console.log("Conflict person? ", conflict.rowCount === 0)
+    console.log(conflict.rows); 
+  return conflict.rowCount === 0; 
+};
+

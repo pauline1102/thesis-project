@@ -1,0 +1,15 @@
+#formButtons {
+ /*  border: 1px solid red; */
+  display: flex; 
+  flex-direction: row;
+  justify-content:flex-end
+}
+
+.formButton {
+    margin: 5px;
+}
+#dates{
+    display: flex;
+    justify-content: space-around;
+    
+}

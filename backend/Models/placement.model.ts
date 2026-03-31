@@ -1,0 +1,80 @@
+import { pool } from "../db";
+import type { Placement } from "../../Shared/Placement";
+
+/**
+ * Fetches all placements in a given time period
+ * @param from The start date of the time period
+ * @param to The end date of the time period
+ * @returns An array of {@link Placement} objects
+ */
+export async function getPlacements(from: string, to: string): Promise<Placement[]> {
+  //console.log("from: ", from, ", to: ", to);
+  const result = await pool.query<Placement>(
+    `WITH Placeholders (Fullname, PersonId) AS (
+    SELECT Person.Fullname, Placeholder.PersonId FROM 
+    Placeholder INNER JOIN Person ON Placeholder.PersonId = Person.Id
+)
+SELECT Desk.Id, CONCAT (Employee.ItuUsername, Guest.Email, Placeholders.Fullname) as Person, Placement.ValidFrom, Placement.ValidTo
+FROM Desk LEFT JOIN Placement ON Desk.Id = Placement.DeskId 
+FULL JOIN Guest ON Placement.PersonId = Guest.PersonId 
+FULL JOIN Placeholders ON Placement.PersonId = Placeholders.PersonId
+FULL JOIN Employee ON Placement.PersonId = Employee.PersonId
+WHERE Placement.ValidFrom  < $1 AND (Placement.ValidTo IS NULL OR Placement.ValidTo >= $2)
+OR (Placement.DeskId IS NULL AND Employee.ItuUsername IS NULL)
+ORDER BY Placement.DeskId, Placement.ValidFrom;`, [to, from],
+  );
+  //console.log(result.rows);
+  return result.rows;
+}
+
+/**
+ * Inserts a new placement into the database
+ * @param placement The placement to insert
+ * @returns The inserted {@link Placement} on success
+ * @throws {Error} if the insertion fails
+ */
+export async function createPlacement(placement: Placement): Promise<Placement>{
+  const {deskId, personId, validFrom, validTo}: Placement = placement; 
+  console.log("model ", placement);
+  console.log("model, personId ", personId); 
+  console.log("model, deskId ", deskId); 
+  console.log("model, validfrom ", validFrom); 
+  console.log("model, validto ", validTo);
+
+  const res = await pool.query(
+    `INSERT INTO Placement (PersonId, DeskId, ValidFrom, ValidTo) VALUES ($1, $2, $3, $4)`, [personId, deskId, validFrom, validTo],
+  ); 
+  if(res.rowCount === 1){
+    return placement; 
+  }
+  throw new Error('Failed to create placement');
+}
+
+/**
+ * Updates an existing placement 
+ * @param placement The placement to update
+ * @returns The updated {@link Placement} on success
+ */
+export async function updatePlacement(placement: Placement): Promise<void>{
+  const {deskId, personId, validFrom, validTo}: Placement = placement; 
+  await pool.query(
+    `UPDATE Placement 
+    SET ValidTo = $1 
+    WHERE PersonId = $2 AND DeskId = $3 AND ValidFrom = $4`, [validTo, personId, deskId, validFrom],
+  );
+};
+
+/**
+ * Fetches a person's placements 
+ * @param personId The personId of the chosen person
+ * @returns An array of {@link Placement} objects
+ */
+export async function getPersonPlacements(personId: string): Promise<Placement[]> {
+  const result = await pool.query<Placement>(
+    `SELECT personId AS "personId", deskId AS "deskId", validFrom AS "validFrom", validTo AS "validTo" 
+    FROM Placement WHERE PersonId = $1`, [personId]
+  );
+  console.log("placement model: ",result.rows);
+  return result.rows;
+
+};
