@@ -83,7 +83,6 @@ function PeopleTable() {
 
     return (
         <>
-            <h1 style={{ textAlign: "left" }}> People </h1>
             <AgGridProvider modules={modules}>
                 <div style={{ width: '100%', height: '100%' }}>
                     <AgGridReact domLayout="normal"

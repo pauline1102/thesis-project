@@ -6,7 +6,7 @@ import { personRouter } from "./Routes/person.route";
 import { placementRouter } from "./Routes/placement.route";
 import { positionRouter } from "./Routes/position.route";
 import { spaceRouter } from "./Routes/space.route";
-import { guestRouter } from "Routes/guest.route";
+import { guestRouter } from "./Routes/guest.route";
 
 const app = express(); 
 const PORT = 3000; 
