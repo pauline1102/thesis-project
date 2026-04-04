@@ -6,6 +6,7 @@ import { personRouter } from "./Routes/person.route";
 import { placementRouter } from "./Routes/placement.route";
 import { positionRouter } from "./Routes/position.route";
 import { spaceRouter } from "./Routes/space.route";
+import { guestRouter } from "Routes/guest.route";
 
 const app = express(); 
 const PORT = 3000; 
@@ -19,6 +20,7 @@ app.use("/persons", personRouter);
 app.use("/placements", placementRouter);
 app.use("/positions", positionRouter);
 app.use("/spaces", spaceRouter);
+app.use("/guests", guestRouter);
 
 
 app.listen(PORT, () => {
