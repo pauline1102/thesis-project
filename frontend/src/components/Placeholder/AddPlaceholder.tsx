@@ -5,7 +5,7 @@ import { Button, Form, Offcanvas, OffcanvasBody, OffcanvasHeader, OffcanvasTitle
 type AddPlaceholderProps = {
     show: boolean;
     onHide: () => void;
-    onPlacementAdded: () => void;
+    onPlaceholderAdded: () => void;
 }
 
 const emptyPlaceholder = { id: -1, fullname: ""};
@@ -20,15 +20,15 @@ export function AddPlaceholder(props: AddPlaceholderProps) {
     const [placeholder, setPlaceholder] = useState<Person>(emptyPlaceholder);
 
     
-    /** Helper function that defines behavior of form-component when a new guest is successfully added */ 
+    /** Helper function that defines behavior of form-component when a new placeholder is successfully added */ 
     function success() {
         setPlaceholder(emptyPlaceholder);
         // hides the form
         props.onHide();
         // increments page version --> triggers rerendering of People table
-        props.onPlacementAdded();
-        // Gives user information that placement was successfully added
-        alert("New guest added");
+        props.onPlaceholderAdded();
+        // Gives user information that placeholder was successfully added
+        alert("New placeholder added");
     }
 
     async function submitNewPlaceholder(event: React.SubmitEvent): Promise<void> {
@@ -59,7 +59,7 @@ export function AddPlaceholder(props: AddPlaceholderProps) {
      * @param event Created event when something is inputted in the form
      */
     const handleInputChange = (event: React.ChangeEvent<HTMLInputElement>) => {
-        //let guestCopy = placeholder;
+        //let placeholderCopy = placeholder;
         const name = event.target.name;
         const value = event.target.value;
         if (name === "fullname"){
