@@ -12,6 +12,8 @@ type DeletePlaceholderProps = {
     refreshKey: number;
 }
 
+const emptyPlaceholder: Person = {id: -1, fullname: ""};
+
 /**
  * DeletePlaceholder form component - used to delete a placeholder
  * @param props {@link DeletePlaceholderProps} 
@@ -20,7 +22,7 @@ type DeletePlaceholderProps = {
 export function DeletePlaceholder(props: DeletePlaceholderProps) {
     // States
     // Placeholder's personId
-    const [placeholder, setPlaceholder] = useState<string>("");
+    const [placeholder, setPlaceholder] = useState<Person>(emptyPlaceholder);
     // Configuration for Select element - whether it's clearable or not
     const [isClearable] = useState(true);
     // Configuration for Select element - whether it's searchable or not
@@ -48,6 +50,8 @@ export function DeletePlaceholder(props: DeletePlaceholderProps) {
 
     /** Helper function that defines behavior of form-component when placeholder is successfully deleted */
     function success() {
+        // Resets the placeholder
+        setPlaceholder(emptyPlaceholder);
         // Hides the form
         props.onHide();
         // Increments placements version --> triggers rerendering of Desks table
@@ -62,26 +66,31 @@ export function DeletePlaceholder(props: DeletePlaceholderProps) {
      */
     async function submitDeletion(event: React.SubmitEvent): Promise<void> {
         event.preventDefault();
-        try {
-            const res = await fetch(`http://localhost:3000/placeholders/${placeholder}`,
-                {
-                    method: 'DELETE',
-                    headers: {
-                        'Content-Type': 'application/json'
+        const approved = window.confirm(`Delete placeholder "${placeholder.fullname}" and all its placements`);
+
+        if (approved) {
+            try {
+                const res = await fetch(`http://localhost:3000/placeholders/${placeholder.id}`,
+                    {
+                        method: 'DELETE',
+                        headers: {
+                            'Content-Type': 'application/json'
+                        }
                     }
+                );
+                if (!res.ok) {
+                    const data = await res.json();
+                    alert(data.error);
+                    return;
                 }
-            );
-            if (!res.ok) {
-                const data = await res.json();
-                alert(data.error);
-                return;
+                success();
+            } catch (error) {
+                console.log("Error deleting placeholder");
+            } finally {
+                console.log("DeletePlaceholder triggered");
             }
-            success();
-        } catch (error) {
-            console.log("Error deleting placeholder");
-        } finally {
-            console.log("DeletePlaceholder triggered");
         }
+        return;
     }
 
     /** 
@@ -90,16 +99,12 @@ export function DeletePlaceholder(props: DeletePlaceholderProps) {
     */
     const handleSelectChange = (inputValue: SingleValue<PlacementOption>, actionMeta: ActionMeta<PlacementOption>) => {
 
-        console.log("inputValue: ", inputValue);
-        console.log(actionMeta.action);
-
         // Handles if an option is selected
         if (actionMeta.action === 'select-option') {
             if (actionMeta.name === "Placeholder") {
-                console.log(inputValue?.value);
-                setPlaceholder(inputValue!.value);
+                const id = Number(inputValue!.value);
+                setPlaceholder({id: id, fullname: inputValue!.label});
             }
-            console.log("after select-change: ", placeholder);
         }
     }
 
