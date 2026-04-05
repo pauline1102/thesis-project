@@ -6,6 +6,7 @@ import { DesksTable, } from "../components/Desk/Desk";
 import { AddPlacement } from "../components/Placement/AddPlacement";
 import SearchBar from "../components/Desk/SearchBar";
 import { UpdatePlacement } from "../components/Placement/UpdatePlacement";
+import { DeletePlacement } from "../components/Placement/DeletePlacement";
 
 /**
  * The desk page component
@@ -21,6 +22,7 @@ function DeskPage() {
     setPlacementVersion(v => v + 1);
   }
 
+
   const [updatePlacementShow, setUpdatePlacementShow] = useState(false);
   //const [updatePlacementVersion, setUpdatePlacementVersion] = useState(0);
   const handleUpdateClose = () => setUpdatePlacementShow(false);
@@ -29,6 +31,10 @@ function DeskPage() {
   /*  const handlePlacementUpdated = () => {
      setUpdatePlacementVersion(v => v + 1);
    } */
+
+  const [deletePlacementShow, setDeletePlacementShow] = useState(false);
+  const handleDeleteClose = () => setDeletePlacementShow(false);
+  const handleDeleteShow = () => setDeletePlacementShow(true);
   return (
     <>
 
@@ -40,6 +46,7 @@ function DeskPage() {
           <Col xs="auto" className="d-flex align-items-start gap-2">
             <Button onClick={handleShow}>Add new placement</Button>
             <Button onClick={handleUpdateShow}>Update placement</Button>
+            <Button onClick={handleDeleteShow}>Delete placement</Button>
             <SearchBar />
           </Col>
         </Row>
@@ -50,6 +57,7 @@ function DeskPage() {
       <div>
         < AddPlacement show={addPlacementShow} onHide={handleClose} onPlacementAdded={handlePlacementAdded} />
         < UpdatePlacement show={updatePlacementShow} onHide={handleUpdateClose} onPlacementUpdated={handlePlacementAdded} />
+        < DeletePlacement show={deletePlacementShow} onHide={handleDeleteClose} onPlacementDeleted={handlePlacementAdded} />
       </div>
     </>
   )

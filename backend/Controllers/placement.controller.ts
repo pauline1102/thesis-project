@@ -109,3 +109,30 @@ export async function getPersonPlacements(req: Request, res: Response): Promise<
     }
   }
 }
+
+/**
+ * Deletes a placement
+ * @param req.body The placement to be deleted
+ * @returns 200 on success
+ * @returns 400 with an error message on failure
+ */
+type Placement1 = {
+    PersonId: string;
+    DeskId?: string;
+    ValidFrom: string;
+    ValidTo: string | null;
+}
+export async function deletePlacement(req: Request, res: Response): Promise<void> {
+    try {
+        const placement: Placement1 = req.body;
+        console.log("controller: ", placement);
+        await model.deletePlacement(placement);
+        res.status(200).json(placement);
+    } catch (error) {
+        if (error instanceof Error) {
+            res.status(400).send(error.message);
+        } else {
+            res.status(400).send("Unknown error occurred");
+        }
+    }
+}

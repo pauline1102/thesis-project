@@ -78,3 +78,30 @@ export async function getPersonPlacements(personId: string): Promise<Placement[]
   return result.rows;
 
 };
+
+/**
+ * Deletes an existing placement 
+ * @param placement The placement to deleted
+ */
+ type Placement1 = {
+    PersonId: string;
+    DeskId?: string;
+    ValidFrom: string;
+    ValidTo: string | null;
+}
+export async function deletePlacement(placement: Placement1): Promise<void>{
+ 
+
+  const {DeskId, PersonId, ValidFrom, ValidTo}: Placement1 = placement; 
+  console.log("Delete: placment", placement);
+  console.log("Delete: deskId", DeskId);
+  console.log("Delete: personId", PersonId);
+  console.log("Delete: validFrom", ValidFrom);
+  console.log("Delete: validTo", ValidTo);
+  await pool.query(
+    `DELETE FROM Placement 
+      WHERE PersonId = $1 
+      AND DeskId = $2 
+      AND ValidFrom = $3`, [PersonId, DeskId, ValidFrom],
+  );
+};

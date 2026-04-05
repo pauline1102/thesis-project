@@ -1,5 +1,5 @@
 import express from "express";
-import { getAllPlacements, addPlacement,  updatePlacement, getPersonPlacements  } from "../Controllers/placement.controller";
+import { getAllPlacements, addPlacement,  updatePlacement, getPersonPlacements, deletePlacement  } from "../Controllers/placement.controller";
 
 export const placementRouter = express.Router();
 
@@ -12,3 +12,5 @@ placementRouter.post("/", addPlacement);
 placementRouter.patch("/", updatePlacement);
 
 placementRouter.get("/:personId", getPersonPlacements);
+
+placementRouter.delete("/", deletePlacement);
