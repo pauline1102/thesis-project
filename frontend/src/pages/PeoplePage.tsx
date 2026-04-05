@@ -23,7 +23,7 @@ function PeoplePage() {
             <h1 className="mb-0">People</h1>
           </Col>
           <Col xs="auto" className="d-flex align-items-start gap-2">
-            <Button onClick={() => setaddPlaceholderShow(true)}> Add new guest</Button>
+            <Button onClick={() => setaddPlaceholderShow(true)}> Add placeholder </Button>
           </Col>
         </Row>
         <Row style={{ height: '90%' }}>
