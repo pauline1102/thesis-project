@@ -1,8 +1,8 @@
 import express from "express";
 import { addPlaceholder } from "Controllers/placeholder.controller";
 
-export const guestRouter = express.Router();
+export const placeholderRouter = express.Router();
 
 /** Routes for the /placeholders endpoint. */
 
-guestRouter.post("/", addPlaceholder);
+placeholderRouter.post("/", addPlaceholder);
