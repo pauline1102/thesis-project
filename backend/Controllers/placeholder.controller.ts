@@ -23,3 +23,18 @@ export async function addPlaceholder (req: Request, res: Response): Promise<void
         }
     }
 }
+
+export async function deletePlaceholder(req: Request, res: Response): Promise<void> {
+    try {
+        const personId = req.params.personId as string;
+        const result = await model.deletePlaceholder(personId);
+        res.status(200).json(personId);
+    } catch (error) {
+        if (error instanceof Error) {
+            console.log(error);
+            res.status(400).send(error.message);
+        } else {
+            res.status(400).send("Unknown error occurred");
+        }
+    }
+}
