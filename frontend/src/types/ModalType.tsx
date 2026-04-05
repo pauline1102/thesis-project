@@ -1,0 +1,1 @@
+export type ModalType = 'ADD' | 'UPDATE' | 'DELETE' | null;
