@@ -11,10 +11,9 @@ import { Person } from "../../Shared/Person";
 export async function addPlaceholder (req: Request, res: Response): Promise<void> {
     try {
         const placeholder: Person = req.body;
-        console.log("controller: ", placeholder);
+        //console.log("controller: ", placeholder);
         const assignment = await model.createPlaceholder(placeholder);
         res.status(201).json(placeholder);
-
     } catch (error) {
         if (error instanceof Error) {
             console.log(error);

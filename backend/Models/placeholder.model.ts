@@ -17,7 +17,7 @@ export async function createPlaceholder(placeholder: Person): Promise<Person> {
         RETURNING Id
     )
     INSERT INTO Placeholder (
-        PersonId, 
+        PersonId 
     )
     SELECT Id FROM new_person;`, [fullname] );
     
