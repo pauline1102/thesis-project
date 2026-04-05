@@ -30,12 +30,12 @@ function PeoplePage() {
           </Col>
         </Row>
         <Row style={{ height: '90%' }}>
-          <PeopleTable></PeopleTable>
+          <PeopleTable refreshKey={pageVersion} />
         </Row>
       </Container>
       <div>
         < AddPlaceholder show={addPlaceholderShow} onHide={() => setaddPlaceholderShow(false)} onPlaceholderAdded={handlePageVersion} />
-        < DeletePlaceholder show={deletePlaceholderShow} onHide={()=> setDeletePlaceholderShow(false)} onPlaceholderDeleted={handlePageVersion}/>
+        < DeletePlaceholder show={deletePlaceholderShow} onHide={()=> setDeletePlaceholderShow(false)} onPlaceholderDeleted={handlePageVersion} refreshKey={pageVersion} />
       </div>
     </>
   );

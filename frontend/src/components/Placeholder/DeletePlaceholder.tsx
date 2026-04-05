@@ -9,6 +9,7 @@ type DeletePlaceholderProps = {
     show: boolean;
     onHide: () => void;
     onPlaceholderDeleted: () => void;
+    refreshKey: number;
 }
 
 /**
@@ -43,7 +44,7 @@ export function DeletePlaceholder(props: DeletePlaceholderProps) {
     };
     useEffect(() => {
         getPeople();
-    }, []);
+    }, [props.refreshKey]);
 
     /** Helper function that defines behavior of form-component when placeholder is successfully deleted */
     function success() {
