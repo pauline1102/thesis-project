@@ -24,6 +24,19 @@ export async function addPlaceholder (req: Request, res: Response): Promise<void
     }
 }
 
+export async function getPlaceholders(req: Request, res: Response): Promise<void> {
+    try {
+        const placeholders: Person[] = await model.getPlaceholders();
+        res.json(placeholders);
+      } catch (error) {
+        if (error instanceof Error) {
+          res.status(400).send(error.message);
+        } else {
+          res.status(400).send("Unknown error occurred");
+        }
+      }
+}
+
 export async function deletePlaceholder(req: Request, res: Response): Promise<void> {
     try {
         const personId = req.params.personId as string;

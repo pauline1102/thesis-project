@@ -19,8 +19,17 @@ export async function createPlaceholder(placeholder: Person): Promise<void> {
         INSERT INTO Placeholder (
             PersonId 
         )
-        SELECT Id FROM new_person;`, 
+        SELECT Id FROM new_person;`,
         [fullname]);
+}
+
+export async function getPlaceholders(): Promise<Person[]> {
+    const res = await pool.query(
+        `SELECT pe.id, pe.fullname FROM Person pe
+        RIGHT JOIN Placeholder pl ON pe.id = pl.personId;`
+    );
+
+    return res.rows;
 }
 
 /**
@@ -28,14 +37,18 @@ export async function createPlaceholder(placeholder: Person): Promise<void> {
  * @param personId The personId of the placeholder to be deleted
  */
 export async function deletePlaceholder(personId: string): Promise<void> {
-    const res = await pool.query(
-        `DELETE FROM Placeholder
-        WHERE PersonId = $1;
-        
-        DELETE FROM Person
-        WHERE PersonId = $1;
-        
-        DELETE FROM Placement
-        WHERE PersonId = $1;`,
-        [personId]);
+    // The client is defined such that the transaction happens on the same client connection from the connection pool because of transaction safety
+    const client = await pool.connect();
+    try {
+        await client.query('BEGIN');
+        await client.query('DELETE FROM Placeholder WHERE PersonId = $1', [personId]);
+        await client.query('DELETE FROM Placement WHERE PersonId = $1', [personId]);
+        await client.query('DELETE FROM Person WHERE Id = $1', [personId]);
+        await client.query('COMMIT');
+    } catch (err) {
+        await client.query('ROLLBACK');
+        throw err;
+    } finally {
+        client.release();
+    }
 }
