@@ -1,5 +1,5 @@
 import express from "express";
-import { addPlaceholder } from "Controllers/placeholder.controller";
+import { addPlaceholder } from "../Controllers/placeholder.controller";
 
 export const placeholderRouter = express.Router();
 
