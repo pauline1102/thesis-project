@@ -1,16 +1,38 @@
-import PeopleTable from "../components/People/PeopleTable";
-import { Container } from 'react-bootstrap';
+import { Button, Col, Container, Row } from 'react-bootstrap';
+import { AddPlaceholder } from "../components/Placeholder/AddPlaceholder";
+import { useState } from "react";
+import PeopleTable from '../components/People/PeopleTable';
 
 /**
  * The people page component
  * @returns The PeoplePage component
  */
 function PeoplePage() {
+  const [addPlaceholderShow, setaddPlaceholderShow] = useState(false);
+  const [pageVersion, setPageVersion] = useState(0);
+
+  const handlePageVersion = () => {
+    setPageVersion(v => v + 1);
+  }
+
   return (
     <>
-      <Container fluid className="custom-border" style={{ height: 650 }}>
-        <PeopleTable />
+      <Container fluid style={{ height: 650 }}>
+        <Row className="align-items-start mb-3" style={{ height: '10%' }}>
+          <Col>
+            <h1 className="mb-0">People</h1>
+          </Col>
+          <Col xs="auto" className="d-flex align-items-start gap-2">
+            <Button onClick={() => setaddPlaceholderShow(true)}> Add new guest</Button>
+          </Col>
+        </Row>
+        <Row style={{ height: '90%' }}>
+          <PeopleTable></PeopleTable>
+        </Row>
       </Container>
+      <div>
+        < AddPlaceholder show={addPlaceholderShow} onHide={() => setaddPlaceholderShow(false)} onPlacementAdded={handlePageVersion} />
+      </div>
     </>
   );
 }
