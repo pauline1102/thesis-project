@@ -2,9 +2,10 @@ import { useEffect, useState } from "react";
 import Select, { type ActionMeta, type SingleValue } from 'react-select';
 import type { PlacementOption } from "src/types/PlacementOption";
 import type { Person } from "@Shared/Person";
-import { Button, Form, Offcanvas, OffcanvasBody, OffcanvasHeader, OffcanvasTitle } from "react-bootstrap";
+import { Button, Form, Modal, Offcanvas, OffcanvasBody, OffcanvasHeader, OffcanvasTitle } from "react-bootstrap";
 import '../../styles/Placement.css';
 import type { Placement } from "@Shared/Placement";
+import { DialogueBox } from "../DialogueBox";
 
 /**
  * Helper function to format dates for backend readability
@@ -16,11 +17,12 @@ function formatDate(date: string): string {
     return x.toLocaleDateString('en-CA');
 }
 
-type DeletePlacementProps = {
+export type DeletePlacementProps = {
     show: boolean;
     onHide: () => void;
     onPlacementDeleted: () => void;
 }
+
 
 // Empty placement - used as initial state and to reset placement state
 const emptyPlacement = { personId: "", deskId: "", validFrom: "", validTo: null };
@@ -42,6 +44,7 @@ export function DeletePlacement(props: DeletePlacementProps) {
     const [placementOptions, setPlacementOptions] = useState<PlacementOption[]>();
     // The selected placement to update
     const [selectedPlacement, setSelectedPlacement] = useState<SingleValue<PlacementOption>>(null);
+    const [showDelTask, setShowDelTask] = useState(false);
 
     // Fetch list of people from the backend
     const getPeople = async () => {
@@ -70,9 +73,11 @@ export function DeletePlacement(props: DeletePlacementProps) {
                 throw new Error('Failed to load placements from backend');
             }
             const data = await res.json();
-            const options = data.map((p: Placement) => 
-                ({ value: JSON.stringify({ deskId: p.deskId, validFrom: formatDate(p.validFrom) }), 
-                   label: `Desk: ${p.deskId}, Valid from: ${formatDate(p.validFrom)}, Valid to: ${p.validTo === null ? null : formatDate(p.validTo)}` }))
+            const options = data.map((p: Placement) =>
+            ({
+                value: JSON.stringify({ deskId: p.deskId, validFrom: formatDate(p.validFrom) }),
+                label: `Desk: ${p.deskId}, Valid from: ${formatDate(p.validFrom)}, Valid to: ${p.validTo === null ? "" : formatDate(p.validTo)}`
+            }))
             setPlacementOptions(options);
             console.log("getPersonPlacements triggered");
         } catch (err: any) {
@@ -88,7 +93,9 @@ export function DeletePlacement(props: DeletePlacementProps) {
         }
     }, [placement.personId]);
 
-    /** Helper function that defines behavior of form-component when placement is successfully updated */ 
+    
+
+    /** Helper function that defines behavior of form-component when placement is successfully updated */
     function success() {
         // The form is reset
         resetForm();
@@ -96,7 +103,6 @@ export function DeletePlacement(props: DeletePlacementProps) {
         props.onHide();
         // Increments placements version --> triggers rerendering of Desks table
         props.onPlacementDeleted();
-        getPeople(); 
         // Alerts user that the placement was successfully deleted
         alert("Placement deleted");
     }
@@ -108,13 +114,18 @@ export function DeletePlacement(props: DeletePlacementProps) {
         setPlacementOptions([]);
     }
 
+    function handleDeleteConfirmationBox() {
+
+    }
+
+
+
     /**
      * Tries to update the chosen placement with a new validTo date
      * @param event Created event when the submit button is clicked
      */
-    async function submitDelete(event: React.SubmitEvent): Promise<void> {
-        event.preventDefault();
-      
+    async function submitDelete(): Promise<void> {
+        setShowDelTask(false); 
         try {
             const res = await fetch(`${import.meta.env.VITE_API_URL}/placements/`,
                 {
@@ -142,10 +153,10 @@ export function DeletePlacement(props: DeletePlacementProps) {
         }
     }
 
-     /** 
-     * Helper function to handle select input change the form
-     * @param event Created event when an option is selected or cleared
-     */
+    /** 
+    * Helper function to handle select input change the form
+    * @param event Created event when an option is selected or cleared
+    */
     const handleSelectChange = (inputValue: SingleValue<PlacementOption>, actionMeta: ActionMeta<PlacementOption>) => {
 
         // console.log("inputValue: ", inputValue);
@@ -188,64 +199,74 @@ export function DeletePlacement(props: DeletePlacementProps) {
 
     /**
      * Handles closing the form without submitting
-     */ 
+     */
     function handleClose() {
         props.onHide();
         resetForm();
     }
 
+    function handleOpenModal(event:React.SubmitEvent){
+        event.preventDefault();
+        setShowDelTask(true);
+    }
+
     return (
-        <Offcanvas
-            show={props.show}
-            onHide={props.onHide}
-            placement="end"
-            backdrop={false}
-            scroll={false}
-        >
-            <OffcanvasHeader>
-                <OffcanvasTitle>
-                    Delete a Placement
-                </OffcanvasTitle>
-            </OffcanvasHeader>
+        <div>
+            <Offcanvas
+                show={props.show}
+                onHide={props.onHide}
+                placement="end"
+                backdrop={false}
+                scroll={false}
+            >
+                <OffcanvasHeader>
+                    <OffcanvasTitle>
+                        Delete a Placement
+                    </OffcanvasTitle>
+                </OffcanvasHeader>
 
-            <OffcanvasBody>
-                <Form onSubmit={submitDelete}>
-                    <Form.Group className="mb-3">
-                        <Form.Label> Employee:<span className="text-danger">*</span> </Form.Label>
-                        <Select
-                            className="basic-select"
-                            classNamePrefix="select"
-                            isClearable={isClearable}
-                            isSearchable={isSearchable}
-                            options={peopleOptions}
-                            required={true}
-                            name="Person"
-                            onChange={handleSelectChange}
-                        />
-                    </Form.Group>
+                <OffcanvasBody>
+{/* submitDelete */}
+                    <Form onSubmit={handleOpenModal}>
+                        <Form.Group className="mb-3">
+                            <Form.Label> Employee:<span className="text-danger">*</span> </Form.Label>
+                            <Select
+                                className="basic-select"
+                                classNamePrefix="select"
+                                isClearable={isClearable}
+                                isSearchable={isSearchable}
+                                options={peopleOptions}
+                                required={true}
+                                name="Person"
+                                onChange={handleSelectChange}
+                            />
+                        </Form.Group>
 
-                    <Form.Group className="mb-3">
-                        <Form.Label> Chosen employee's placements:<span className="text-danger">*</span> </Form.Label>
-                        <Select
-                            className="basic-select"
-                            classNamePrefix="select"
-                            isClearable={isClearable}
-                            isSearchable={isSearchable}
-                            options={placementOptions}
-                            required={true}
-                            name="Placement"
-                            onChange={handleSelectChange}
-                            value={selectedPlacement}
-                        />
-                    </Form.Group>
-                   
-                    <Form.Group className="mb-3" id="formButtons">
-                        <Button className="formButton" type="submit"> Submit </Button>
-                        <Button className="formButton" onClick={handleClose}> Cancel </Button>
-                    </Form.Group>
-                </Form>
-            </OffcanvasBody>
+                        <Form.Group className="mb-3">
+                            <Form.Label> Chosen employee's placements:<span className="text-danger">*</span> </Form.Label>
+                            <Select
+                                className="basic-select"
+                                classNamePrefix="select"
+                                isClearable={isClearable}
+                                isSearchable={isSearchable}
+                                options={placementOptions}
+                                required={true}
+                                name="Placement"
+                                onChange={handleSelectChange}
+                                value={selectedPlacement}
+                            />
+                        </Form.Group>
 
-        </Offcanvas>
+                        <Form.Group className="mb-3" id="formButtons">
+                            <Button className="formButton" variant="primary" type="submit"> Delete </Button>
+                            <Button className="formButton" variant="secondary"onClick={handleClose}> Cancel </Button>
+                        </Form.Group>
+                    </Form>
+                </OffcanvasBody>
+
+            </Offcanvas>
+            <DialogueBox show={showDelTask} onHide={() => setShowDelTask(false)} onPlacementDeleted={submitDelete}/>
+        </div>
+
     )
 }
