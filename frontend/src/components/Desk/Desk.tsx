@@ -5,7 +5,7 @@ import type {
 import { AllCommunityModule } from 'ag-grid-community';
 import { AgGridProvider, AgGridReact } from 'ag-grid-react';
 import {
-    useEffect, useRef, useState
+    useEffect, useMemo, useRef, useState
 } from "react";
 import {
     TextEditorModule,
@@ -22,6 +22,9 @@ import type { Placement } from '@Shared/Placement';
 // Configuration for AG Grid
 const modules = [AllCommunityModule, TextEditorModule, TooltipModule];
 
+function formatMonth(date: Date): string{
+    return date.toISOString().slice(0, 10);
+}
 /**
  * Checks whether a placement is valid in the given time period
  * @param validFrom Placement's validFrom date
@@ -58,7 +61,7 @@ function personSelector(date: Date, placement: Placement[]): string {
 /**
  * Converts the query data to match the format of the placement information
  * @param placements the query data of desks and placements 
- * @param months the 8 months to be displayed
+ * @param months the months to be displayed
  * @returns placement information to be displayed in the Desk table
  */
 function packPlacementData(placements: PlacResponse[], months: Date[]): PlacementInfo[] {
@@ -78,17 +81,13 @@ function packPlacementData(placements: PlacResponse[], months: Date[]): Placemen
     });
 
     for (const [id, placs] of map.entries()) {
-        const row = {
-            id: id,
-            date1: personSelector(months[0], placs),
-            date2: personSelector(months[1], placs),
-            date3: personSelector(months[2], placs),
-            date4: personSelector(months[3], placs),
-            date5: personSelector(months[4], placs),
-            date6: personSelector(months[5], placs),
-            date7: personSelector(months[6], placs),
-            date8: personSelector(months[7], placs),
-        }
+        const row:PlacementInfo = {
+            id: id
+        };
+        months.forEach(date => {
+            const dateKey = formatMonth(date)
+            row[dateKey] = personSelector(date, placs);
+        })
         irow.push(row);
     }
     return irow;
@@ -139,14 +138,21 @@ function getMonthRange(date: Date, back: number, forward: number): Date[] {
  * @param param0 the "version number" of the table
  * @returns Desk Table (JSX.Element)
  */
-export function DesksTable({ refreshKey }: DeskTableProps) {
+export function DesksTable({refreshKey, viewMonths}: DeskTableProps) {
     const deskDataRef = useRef<IRow[]>([]);
     const month = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
     const [rowData, setRowData] = useState<IRow[]>([]);
-    const [currentDate] = useState(new Date(new Date().setDate(1)));
-    const [months] = useState(getMonthRange(currentDate, 2, 5));
+    //const [currentDate] = useState(new Date(new Date().setDate(1)));
+   /*  const [backCount, setBackCount] = useState(2);
+    const [forwardCount, setForwardCount] = useState(5);
+    const [months, setMonths] = useState(getMonthRange(currentDate, backCount, forwardCount)); */
+    const gridRef = useRef<AgGridReact>(null);
 
-    const hoverColumns = [
+  
+
+    const hoverColumns = viewMonths.map(date => formatMonth(date))
+    /* 
+    [
         "date1",
         "date2",
         "date3",
@@ -155,7 +161,7 @@ export function DesksTable({ refreshKey }: DeskTableProps) {
         "date6",
         "date7",
         "date8"
-    ];
+    ] */;
     const nonHoverColumns = [
         "id",
         "space",
@@ -164,16 +170,8 @@ export function DesksTable({ refreshKey }: DeskTableProps) {
     const allColumns = [
         "id",
         "space",
-        "dep",
-        "date1",
-        "date2",
-        "date3",
-        "date4",
-        "date5",
-        "date6",
-        "date7",
-        "date8"
-    ];
+        "dep"
+    ].concat(hoverColumns);
 
     const columNamesMap = new Map<string, string>();
     columNamesMap.set("id", "Desk");
@@ -181,7 +179,11 @@ export function DesksTable({ refreshKey }: DeskTableProps) {
     columNamesMap.set("space", "Space");
 
 
-    const columnDefs: ColDef<IRow>[] = allColumns.map((col, index) => (
+    function formatDate(date: Date) {
+        return `01 ${month[date.getMonth()]} ${date.getFullYear()}`;
+    }
+
+  /*   const columnDefs: ColDef<IRow>[] = allColumns.map((col, index) => (
         {
             field: col as keyof IRow,
             headerName: (!nonHoverColumns.includes(col)) ? formatDate(months[index - 3]) : columNamesMap.get(col),
@@ -189,18 +191,52 @@ export function DesksTable({ refreshKey }: DeskTableProps) {
             enableCellChangeFlash: true,
             tooltipValueGetter: (p: ITooltipParams) => p.value,
             tooltipComponent: (hoverColumns.includes(col) ? EmployeeInfoCard : undefined)
+        })); */
+
+    const colDefs = useMemo<ColDef<IRow>[]>(()=> {
+        const staticCols: ColDef<IRow>[] = [
+            { field: 'id', headerName: 'Desk', pinned: 'left', flex: 0, 
+        // This tells AG Grid to calculate width based on content
+        initialWidth: 80, 
+        suppressSizeToFit: true},
+            { field: 'space', headerName: 'Space', pinned: 'left', flex: 0, 
+        // This tells AG Grid to calculate width based on content
+        initialWidth: 80, 
+        suppressSizeToFit: true },
+            { field: 'dep', headerName: 'Department', pinned: 'left' }
+        ];
+        
+        const monthCols: ColDef<IRow>[] = viewMonths.map((date:Date) => ({
+            field: formatMonth(date),
+            headerName: formatDate(date),
+            enableCellChangeFlash: true,
+            tooltipComponent: EmployeeInfoCard,
+            tooltipValueGetter: (p: ITooltipParams) => p.value,
+
         }));
-
-    const [colDefs] = useState<ColDef<IRow>[]>(
+        return [...staticCols, ...monthCols];
+       /*  allColumns.map((col, index) => (
+        {
+            field: String(col),
+            headerName: (!nonHoverColumns.includes(col)) ? formatDate(viewMonths[index - 3]) : columNamesMap.get(col),
+            pinned: (nonHoverColumns.includes(col)) ? "left" : undefined,
+            enableCellChangeFlash: true,
+            tooltipValueGetter: (p: ITooltipParams) => p.value,
+            tooltipComponent: (hoverColumns.includes(col) ? EmployeeInfoCard : undefined)
+        })); */
+    }, [viewMonths]) ;
+    /* const colDefs = useState<ColDef<IRow>[]>(
         columnDefs
-    );
-    const from = subtractMonthsToDate(currentDate, 2).toISOString().slice(0, 10);
-    const to = addMonthsToDate(currentDate, 5).toISOString().slice(0, 10);
+    ); */
+    // set start and end date state
 
-    function formatDate(date: Date) {
-        return `01 ${month[date.getMonth()]} ${date.getFullYear()}`;
-    }
+    const from = formatMonth(viewMonths[0]);
+    
+    const to = formatMonth(viewMonths[viewMonths.length-1]);
+
+    
     useEffect(() => {
+        console.log(viewMonths); 
         const fetchAll = async () => {
             try {
                 console.log("fetchAll started");
@@ -215,7 +251,7 @@ export function DesksTable({ refreshKey }: DeskTableProps) {
                 }));
 
                 deskDataRef.current = mappedDesks;
-                const packedRows = packPlacementData(placements, months);
+                const packedRows = packPlacementData(placements, viewMonths);
                 console.log("fetched desks:", desks);
                 console.log("fetched placements:", placements);
                 const merged = deskDataRef.current.map(desk => ({
