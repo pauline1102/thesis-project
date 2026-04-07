@@ -1,4 +1,4 @@
-import { type DeletePlacementProps } from "./Placement/DeletePlacement";
+import { type DeletePlacementProps } from "./DeletePlacement";
 import { Button, Modal } from "react-bootstrap";
 
 export function DialogueBox(props: DeletePlacementProps) {
