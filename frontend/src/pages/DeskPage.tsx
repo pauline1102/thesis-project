@@ -2,7 +2,7 @@ import "bootstrap/dist/css/bootstrap.css";
 import { Container, Row, Col, Button } from 'react-bootstrap';
 import '../styles/App.css';
 import { useRef, useState } from "react";
-import { DesksTable, } from "../components/Desk/Desk";
+import { DesksTable, } from "../components/Desk/DeskTable";
 import { AddPlacement } from "../components/Placement/AddPlacement";
 import SearchBar from "../components/Desk/SearchBar";
 import { UpdatePlacement } from "../components/Placement/UpdatePlacement";
@@ -46,66 +46,48 @@ function subtractMonthsToDate(date: Date, months: number) {
  * @returns The DeskPage component
  */
 function DeskPage() {
+  // States
   const [addPlacementShow, setaddPlacementShow] = useState(false);
   const [placementVersion, setPlacementVersion] = useState(0);
-  const handleClose = () => setaddPlacementShow(false);
-  const handleShow = () => setaddPlacementShow(true);
   const [currentDate] = useState(new Date(new Date().setDate(1)));
-  const [backCount, setBackCount] = useState(2);
-  const [forwardCount, setForwardCount] = useState(5);
+  const [backCount] = useState(2);
+  const [forwardCount] = useState(5);
+  const [showRangeInput, setShowRangeInput] = useState(false);
+  const target = useRef(null);
   const [months, setMonths] = useState<Date[]>(currentDateRange());
 
-  const from = subtractMonthsToDate(currentDate, backCount).toISOString().slice(0, 10);
-    
-  const to = addMonthsToDate(currentDate, forwardCount).toISOString().slice(0, 10);
+  const from = subtractMonthsToDate(currentDate, backCount);
+  const to = addMonthsToDate(currentDate, forwardCount);
 
   const [startDate, setStartDate] = useState<Date>(new Date(from)); 
   const [endDate, setEndDate] = useState<Date>(new Date(to)); 
-  const [showRangeInput, setShowRangeInput] = useState(false);
-  const target = useRef(null);
+  
 
   const handlePlacementAdded = () => {
     setPlacementVersion(v => v + 1);
   }
+  const handleClose = () => setaddPlacementShow(false);
+  const handleShow = () => setaddPlacementShow(true);
 
   const [updatePlacementShow, setUpdatePlacementShow] = useState(false);
-  //const [updatePlacementVersion, setUpdatePlacementVersion] = useState(0);
   const handleUpdateClose = () => setUpdatePlacementShow(false);
   const handleUpdateShow = () => setUpdatePlacementShow(true);
- /* const createNewMonths = useMemo(() => {
-    const newMonths: Date[] = []; 
-    let current = new Date(startDate); 
-    current.setDate(1);
-    while (current <= endDate) {
-     // console.log("first time", current)
-      newMonths.push(new Date(current));
-      current.setMonth(current.getMonth()+1)
-     // console.log("second time", current)
-    }
-    return months; 
-  }, [startDate, endDate]); 
 
- */
   function createNewMonths(newStart: Date, newEnd: Date) {
     const newMonths: Date[] = []; 
     let current = new Date(newStart); 
     current.setDate(1);
     while (current <= newEnd) {
-     // console.log("first time", current)
       newMonths.push(new Date(current));
       current.setMonth(current.getMonth()+1)
-     // console.log("second time", current)
     }
     setMonths(newMonths);
   }
 
   function updateRange(newStartDate: Date, newEndDate: Date){
-    console.log("newStartDate", newStartDate, " newEndDate ", newEndDate);
-    console.log("first time months", months);
     setStartDate(newStartDate); 
     setEndDate(newEndDate);
     createNewMonths(newStartDate, newEndDate);
-    console.log("second time months", months);
   } 
 
   function currentDateRange(): Date[]{
@@ -116,10 +98,6 @@ function DeskPage() {
     setMonths(currentDateRange());
   }
 
-
-  /*  const handlePlacementUpdated = () => {
-     setUpdatePlacementVersion(v => v + 1);
-   } */
   return (
     <>
 
