@@ -1,9 +1,9 @@
 {
-  "name": "mvp-backend",
+  "name": "backend",
   "version": "1.0.0",
   "main": "index.ts",
   "scripts": {
-    "start": "npm run build && node -r tsconfig-paths/register dist/mvp-backend/index.js",
+    "start": "npm run build && node -r tsconfig-paths/register dist/backend/index.js",
     "build": "rm -rf dist && tsc && tsc-alias",
     "test": "echo \"Error: no test specified\" && exit 1"
   },
