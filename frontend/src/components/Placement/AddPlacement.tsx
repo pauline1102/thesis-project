@@ -54,7 +54,7 @@ export function AddPlacement(props: AddPlacementProps) {
     // Fetch list of desks from the backend
     const getDesks = async () => {
         try {
-            const res = await fetch('http://localhost:3000/desks/');
+            const res = await fetch(`${import.meta.env.VITE_API_URL}/desks/`);
             if (!res.ok) {
                 throw new Error('Failed to load desks from backend');
             }
@@ -93,7 +93,7 @@ export function AddPlacement(props: AddPlacementProps) {
             return;
         }
         try {
-            const res = await fetch('http://localhost:3000/placements/',
+            const res = await fetch(`${import.meta.env.VITE_API_URL}/placements/`,
                 {
                     method: 'POST',
                     headers: {

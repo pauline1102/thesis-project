@@ -6,7 +6,25 @@ import { DesksTable, } from "../components/Desk/DeskTable";
 import { AddPlacement } from "../components/Placement/AddPlacement";
 import SearchBar from "../components/Desk/SearchBar";
 import { UpdatePlacement } from "../components/Placement/UpdatePlacement";
-import { MonthRangeInput } from "../components/Desk/MonthRangeInput";
+import { DeletePlacement } from "../components/Placement/DeletePlacement";
+import { type ModalType } from "../types/ModalType";
+
+
+const useModalManager = () => {
+  const [activeModal, setActiveModal] = useState<ModalType>(null);
+  const [version, setVersion] = useState(0);
+
+  return {
+    activeModal,
+    open: (type: ModalType) => setActiveModal(type),
+    close: () => setActiveModal(null),
+    refresh: () => {
+      setVersion(v => v + 1);
+      setActiveModal(null);
+    },
+    version
+  };
+};import { MonthRangeInput } from "../components/Desk/MonthRangeInput";
 
 /**
  * Adds months to the current date
@@ -46,9 +64,8 @@ function subtractMonthsToDate(date: Date, months: number) {
  * @returns The DeskPage component
  */
 function DeskPage() {
-  // States
-  const [addPlacementShow, setaddPlacementShow] = useState(false);
-  const [placementVersion, setPlacementVersion] = useState(0);
+  const modal = useModalManager();
+
   const [currentDate] = useState(new Date(new Date().setDate(1)));
   const [backCount] = useState(2);
   const [forwardCount] = useState(5);
@@ -61,17 +78,6 @@ function DeskPage() {
 
   const [startDate, setStartDate] = useState<Date>(new Date(from)); 
   const [endDate, setEndDate] = useState<Date>(new Date(to)); 
-  
-
-  const handlePlacementAdded = () => {
-    setPlacementVersion(v => v + 1);
-  }
-  const handleClose = () => setaddPlacementShow(false);
-  const handleShow = () => setaddPlacementShow(true);
-
-  const [updatePlacementShow, setUpdatePlacementShow] = useState(false);
-  const handleUpdateClose = () => setUpdatePlacementShow(false);
-  const handleUpdateShow = () => setUpdatePlacementShow(true);
 
   function createNewMonths(newStart: Date, newEnd: Date) {
     const newMonths: Date[] = []; 
@@ -97,8 +103,7 @@ function DeskPage() {
   function clearDynamicView(){
     setMonths(currentDateRange());
   }
-
-  return (
+     return (
     <>
 
       <Container fluid className="custom-border" style={{ height: 650 }}>
@@ -107,8 +112,9 @@ function DeskPage() {
             <h1 className="mb-0">Desks</h1>
           </Col>
           <Col xs="auto" className="d-flex align-items-start gap-2">
-            <Button onClick={handleShow}>Add new placement</Button>
-            <Button onClick={handleUpdateShow}>Update placement</Button>
+            <Button onClick={() => modal.open('ADD')}>Add new placement</Button>
+            <Button onClick={() => modal.open('UPDATE')}>Update placement</Button>
+            <Button onClick={() => modal.open('DELETE')}>Delete placement</Button>
             <SearchBar />
           </Col>
         </Row>
@@ -120,12 +126,13 @@ function DeskPage() {
           <MonthRangeInput show={showRangeInput} target={target} handleNewDate={updateRange} handleClose={()=> setShowRangeInput(!showRangeInput)} startDate={startDate} endDate={endDate}/>
         </Row>
         <Row style={{ height: '90%' }}>
-          <Col className="custom-border2" > <DesksTable refreshKey={placementVersion} viewMonths={months}/> </Col>
+          <Col className="custom-border2" > <DesksTable refreshKey={modal.version} viewMonths={months}/> </Col>
         </Row>
       </Container>
       <div>
-        < AddPlacement show={addPlacementShow} onHide={handleClose} onPlacementAdded={handlePlacementAdded} />
-        < UpdatePlacement show={updatePlacementShow} onHide={handleUpdateClose} onPlacementUpdated={handlePlacementAdded} />
+        < AddPlacement show={modal.activeModal === 'ADD'} onHide={modal.close} onPlacementAdded={modal.refresh} />
+        < UpdatePlacement show={modal.activeModal === 'UPDATE'} onHide={modal.close} onPlacementUpdated={modal.refresh} />
+        < DeletePlacement show={modal.activeModal === 'DELETE'} onHide={modal.close} onPlacementDeleted={modal.refresh} />
       </div>
     </>
   )

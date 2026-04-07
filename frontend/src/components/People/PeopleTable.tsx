@@ -12,6 +12,7 @@ import {
 } from "ag-grid-community";
 import type { Person } from '@Shared/Person';
 import DepartmentRenderer from './DepartmentRenderer';
+import type { DeskTableProps } from 'src/types/DeskTableProps';
 
 // Configuration for AG Grid
 const modules = [AllCommunityModule, TextEditorModule, TooltipModule];
@@ -48,7 +49,7 @@ const columns = [
  * The PeopleTable component
  * @returns A table with information about all people
  */
-function PeopleTable() {
+function PeopleTable({ refreshKey }: DeskTableProps) {
     const [rowData, setRowData] = useState<Person[]>([]);
     const columnsMap = createColumnMap();
     const columnDefs: ColDef<Person>[] = columns.map((col) => ({
@@ -79,13 +80,12 @@ function PeopleTable() {
     };
     useEffect(() => {
         getPeople();
-    }, []);
+    }, [refreshKey]);
 
     return (
         <>
-            <h1 style={{ textAlign: "left" }}> People </h1>
             <AgGridProvider modules={modules}>
-                <div style={{ width: '100%', height: '90%' }}>
+                <div style={{ width: '100%', height: '100%' }}>
                     <AgGridReact domLayout="normal"
                         // ref={gridRef}
                         rowData={rowData}
