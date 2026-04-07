@@ -1,6 +1,8 @@
 import { Button, Col, Container, Row } from 'react-bootstrap';
+
 import { AddPlaceholder } from "../components/Placeholder/AddPlaceholder";
 import { DeletePlaceholder } from "../components/Placeholder/DeletePlaceholder";
+import { AddGuest } from "../components/Guest/AddGuest";
 import { useState } from "react";
 import PeopleTable from '../components/People/PeopleTable';
 
@@ -11,6 +13,7 @@ import PeopleTable from '../components/People/PeopleTable';
 function PeoplePage() {
   const [addPlaceholderShow, setaddPlaceholderShow] = useState(false);
   const [deletePlaceholderShow, setDeletePlaceholderShow] = useState(false);
+  const [addGuestShow, setaddGuestShow] = useState(false);
   const [pageVersion, setPageVersion] = useState(0);
 
   const handlePageVersion = () => {
@@ -27,6 +30,7 @@ function PeoplePage() {
           <Col xs="auto" className="d-flex align-items-start gap-2">
             <Button onClick={() => setaddPlaceholderShow(true)}> Add placeholder </Button>
             <Button onClick={() => setDeletePlaceholderShow(true)}> Delete placeholder </Button>
+            <Button onClick={() => setaddGuestShow(true)}> Add new guest</Button>
           </Col>
         </Row>
         <Row style={{ height: '90%' }}>
@@ -36,6 +40,7 @@ function PeoplePage() {
       <div>
         < AddPlaceholder show={addPlaceholderShow} onHide={() => setaddPlaceholderShow(false)} onPlaceholderAdded={handlePageVersion} />
         < DeletePlaceholder show={deletePlaceholderShow} onHide={()=> setDeletePlaceholderShow(false)} onPlaceholderDeleted={handlePageVersion} refreshKey={pageVersion} />
+        < AddGuest show={addGuestShow} onHide={() => setaddGuestShow(false)} onPlacementAdded={handlePageVersion} />
       </div>
     </>
   );
