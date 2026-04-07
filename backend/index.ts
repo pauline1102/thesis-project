@@ -6,6 +6,8 @@ import { personRouter } from "./Routes/person.route";
 import { placementRouter } from "./Routes/placement.route";
 import { positionRouter } from "./Routes/position.route";
 import { spaceRouter } from "./Routes/space.route";
+
+import { placeholderRouter } from "./Routes/placeholder.route";
 import { guestRouter } from "./Routes/guest.route";
 
 const app = express(); 
@@ -20,6 +22,7 @@ app.use("/persons", personRouter);
 app.use("/placements", placementRouter);
 app.use("/positions", positionRouter);
 app.use("/spaces", spaceRouter);
+app.use("/placeholders", placeholderRouter);
 app.use("/guests", guestRouter);
 
 
