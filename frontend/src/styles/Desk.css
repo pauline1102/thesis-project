@@ -1,0 +1,19 @@
+#monthRangeOverlay {
+    width: max-content;
+}
+
+#monthFormButtons {
+    display: flex;
+    flex-direction: row;
+    justify-content: flex-end;
+}
+.monthDatePickers{
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between;
+}
+
+label {
+    padding-right: 5px;
+    margin-left: -6px;
+}

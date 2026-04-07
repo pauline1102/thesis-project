@@ -1,8 +1,8 @@
 import "bootstrap/dist/css/bootstrap.css";
 import { Container, Row, Col, Button } from 'react-bootstrap';
 import '../styles/App.css';
-import { useState } from "react";
-import { DesksTable, } from "../components/Desk/Desk";
+import { useRef, useState } from "react";
+import { DesksTable, } from "../components/Desk/DeskTable";
 import { AddPlacement } from "../components/Placement/AddPlacement";
 import SearchBar from "../components/Desk/SearchBar";
 import { UpdatePlacement } from "../components/Placement/UpdatePlacement";
@@ -24,19 +24,90 @@ const useModalManager = () => {
     },
     version
   };
-};
+};import { MonthRangeInput } from "../components/Desk/MonthRangeInput";
+
+/**
+ * Adds months to the current date
+ * @param date "Today's date"
+ * @param months Number of months to add to the current one
+ * @returns A new date based on the number of months added to today's date
+ */
+function addMonthsToDate(date: Date, months: number) {
+    let new_date = new Date(date);
+    new_date.setMonth(new_date.getMonth() + months);
+    return new_date;
+}
+/**
+ * Produces a list of dates to view in the Desk table
+ * @param date Today's date
+ * @param back THe number of months to go back
+ * @param forward The number of months to look forward
+ * @returns A list of dates one month apart
+ */
+function getMonthRange(date: Date, back: number, forward: number): Date[] {
+    const months: Date[] = [];
+    for (let i = -back; i <= forward; i++) {
+        months.push(addMonthsToDate(date, i));
+    }
+    return months;
+}
+
+function subtractMonthsToDate(date: Date, months: number) {
+      let new_date = new Date(date);
+      new_date.setMonth(new_date.getMonth() - months);
+      return new_date;
+}
+
+
 /**
  * The desk page component
  * @returns The DeskPage component
  */
 function DeskPage() {
-
   const modal = useModalManager();
-  return (
+
+  const [currentDate] = useState(new Date(new Date().setDate(1)));
+  const [backCount] = useState(2);
+  const [forwardCount] = useState(5);
+  const [showRangeInput, setShowRangeInput] = useState(false);
+  const target = useRef(null);
+  const [months, setMonths] = useState<Date[]>(currentDateRange());
+
+  const from = subtractMonthsToDate(currentDate, backCount);
+  const to = addMonthsToDate(currentDate, forwardCount);
+
+  const [startDate, setStartDate] = useState<Date>(new Date(from)); 
+  const [endDate, setEndDate] = useState<Date>(new Date(to)); 
+
+  function createNewMonths(newStart: Date, newEnd: Date) {
+    const newMonths: Date[] = []; 
+    let current = new Date(newStart); 
+    current.setDate(1);
+    while (current <= newEnd) {
+      newMonths.push(new Date(current));
+      current.setMonth(current.getMonth()+1)
+    }
+    setMonths(newMonths);
+  }
+
+  function updateRange(newStartDate: Date, newEndDate: Date){
+    setStartDate(newStartDate); 
+    setEndDate(newEndDate);
+    createNewMonths(newStartDate, newEndDate);
+  } 
+
+  function currentDateRange(): Date[]{
+    return getMonthRange(currentDate, backCount, forwardCount);
+  }
+  
+  function clearDynamicView(){
+    setMonths(currentDateRange());
+  }
+     return (
     <>
 
       <Container fluid className="custom-border" style={{ height: 650 }}>
-        <Row className="align-items-start mb-3" style={{ height: '10%' }}>
+        <Row className="align-items-start mb-1" style={{ height: '10%' }}>
           <Col>
             <h1 className="mb-0">Desks</h1>
           </Col>
@@ -47,8 +118,15 @@ function DeskPage() {
             <SearchBar />
           </Col>
         </Row>
+        <Row className="flex-row-reverse" >
+          <Col xs="auto" className="d-flex align-items-end gap-1">
+            <Button className="btn-sm" variant="outline-info" ref={target} onClick={() => setShowRangeInput(!showRangeInput)}>Choose months</Button>
+            <Button className="btn-sm" onClick={clearDynamicView} variant="outline-danger">Clear</Button>
+          </Col>
+          <MonthRangeInput show={showRangeInput} target={target} handleNewDate={updateRange} handleClose={()=> setShowRangeInput(!showRangeInput)} startDate={startDate} endDate={endDate}/>
+        </Row>
         <Row style={{ height: '90%' }}>
-          <Col className="custom-border2" > <DesksTable refreshKey={modal.version} /> </Col>
+          <Col className="custom-border2" > <DesksTable refreshKey={modal.version} viewMonths={months}/> </Col>
         </Row>
       </Container>
       <div>
