@@ -30,23 +30,6 @@ const useModalManager = () => {
  * @returns The DeskPage component
  */
 function DeskPage() {
-  /* const [addPlacementShow, setaddPlacementShow] = useState(false);
-  const [placementVersion, setPlacementVersion] = useState(0);
-  const handleClose = () => setaddPlacementShow(false);
-  const handleShow = () => setaddPlacementShow(true);
-
-  const handlePlacementAdded = () => {
-    setPlacementVersion(v => v + 1);
-  }
-
-
-  const [updatePlacementShow, setUpdatePlacementShow] = useState(false);
-  const handleUpdateClose = () => setUpdatePlacementShow(false);
-  const handleUpdateShow = () => setUpdatePlacementShow(true);
-
-  const [deletePlacementShow, setDeletePlacementShow] = useState(false);
-  const handleDeleteClose = () => setDeletePlacementShow(false);
-  const handleDeleteShow = () => setDeletePlacementShow(true); */
 
   const modal = useModalManager();
   return (
