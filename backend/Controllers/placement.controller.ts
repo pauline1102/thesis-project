@@ -125,7 +125,6 @@ type Placement1 = {
 export async function deletePlacement(req: Request, res: Response): Promise<void> {
     try {
         const placement: Placement1 = req.body;
-        console.log("controller: ", placement);
         await model.deletePlacement(placement);
         res.status(200).json(placement);
     } catch (error) {

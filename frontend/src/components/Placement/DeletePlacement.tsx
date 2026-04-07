@@ -2,7 +2,7 @@ import { useEffect, useState } from "react";
 import Select, { type ActionMeta, type SingleValue } from 'react-select';
 import type { PlacementOption } from "src/types/PlacementOption";
 import type { Person } from "@Shared/Person";
-import { Button, Form, Modal, Offcanvas, OffcanvasBody, OffcanvasHeader, OffcanvasTitle } from "react-bootstrap";
+import { Button, Form, Offcanvas, OffcanvasBody, OffcanvasHeader, OffcanvasTitle } from "react-bootstrap";
 import '../../styles/Placement.css';
 import type { Placement } from "@Shared/Placement";
 import { DialogueBox } from "../DialogueBox";
@@ -67,7 +67,6 @@ export function DeletePlacement(props: DeletePlacementProps) {
     // Fetch list of the chosen person's placements from the backend
     const getPersonPlacements = async () => {
         try {
-            console.log("placement.personId: ", placement.personId);
             const res = await fetch(`${import.meta.env.VITE_API_URL}/placements/${placement.personId}`);
             if (!res.ok) {
                 throw new Error('Failed to load placements from backend');
@@ -79,7 +78,6 @@ export function DeletePlacement(props: DeletePlacementProps) {
                 label: `Desk: ${p.deskId}, Valid from: ${formatDate(p.validFrom)}, Valid to: ${p.validTo === null ? "" : formatDate(p.validTo)}`
             }))
             setPlacementOptions(options);
-            console.log("getPersonPlacements triggered");
         } catch (err: any) {
             console.log("Error")
         }
@@ -113,12 +111,6 @@ export function DeletePlacement(props: DeletePlacementProps) {
         setSelectedPlacement(null);
         setPlacementOptions([]);
     }
-
-    function handleDeleteConfirmationBox() {
-
-    }
-
-
 
     /**
      * Tries to update the chosen placement with a new validTo date
@@ -159,8 +151,6 @@ export function DeletePlacement(props: DeletePlacementProps) {
     */
     const handleSelectChange = (inputValue: SingleValue<PlacementOption>, actionMeta: ActionMeta<PlacementOption>) => {
 
-        // console.log("inputValue: ", inputValue);
-        // console.log(actionMeta.action);
         let placementCopy = placement;
 
         // Handles if an option is selected
@@ -178,20 +168,17 @@ export function DeletePlacement(props: DeletePlacementProps) {
 
             setPlacement(placementCopy);
             getPersonPlacements();
-            console.log("after select-change: ", placement);
 
         }
         // Handles if a select field is cleared
         else if (actionMeta.action === 'clear') {
             if (actionMeta.name === 'Person') {
                 resetForm();
-                console.log("after person clear: ", placement);
             }
             else if (actionMeta.name === 'Placement') {
                 placementCopy.deskId = "";
                 setPlacement(placementCopy);
                 setSelectedPlacement(null);
-                console.log("after placement clear: ", placement);
             }
         }
 

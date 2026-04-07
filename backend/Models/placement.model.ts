@@ -8,7 +8,6 @@ import type { Placement } from "../../Shared/Placement";
  * @returns An array of {@link Placement} objects
  */
 export async function getPlacements(from: string, to: string): Promise<Placement[]> {
-  //console.log("from: ", from, ", to: ", to);
   const result = await pool.query<Placement>(
     `WITH Placeholders (Fullname, PersonId) AS (
     SELECT Person.Fullname, Placeholder.PersonId FROM 
@@ -23,7 +22,6 @@ WHERE Placement.ValidFrom  < $1 AND (Placement.ValidTo IS NULL OR Placement.Vali
 OR (Placement.DeskId IS NULL AND Employee.ItuUsername IS NULL)
 ORDER BY Placement.DeskId, Placement.ValidFrom;`, [to, from],
   );
-  //console.log(result.rows);
   return result.rows;
 }
 
@@ -35,12 +33,6 @@ ORDER BY Placement.DeskId, Placement.ValidFrom;`, [to, from],
  */
 export async function createPlacement(placement: Placement): Promise<Placement>{
   const {deskId, personId, validFrom, validTo}: Placement = placement; 
-  console.log("model ", placement);
-  console.log("model, personId ", personId); 
-  console.log("model, deskId ", deskId); 
-  console.log("model, validfrom ", validFrom); 
-  console.log("model, validto ", validTo);
-
   const res = await pool.query(
     `INSERT INTO Placement (PersonId, DeskId, ValidFrom, ValidTo) VALUES ($1, $2, $3, $4)`, [personId, deskId, validFrom, validTo],
   ); 
@@ -74,7 +66,6 @@ export async function getPersonPlacements(personId: string): Promise<Placement[]
     `SELECT personId AS "personId", deskId AS "deskId", validFrom AS "validFrom", validTo AS "validTo" 
     FROM Placement WHERE PersonId = $1`, [personId]
   );
-  console.log("placement model: ",result.rows);
   return result.rows;
 
 };
@@ -90,14 +81,7 @@ export async function getPersonPlacements(personId: string): Promise<Placement[]
     ValidTo: string | null;
 }
 export async function deletePlacement(placement: Placement1): Promise<void>{
- 
-
   const {DeskId, PersonId, ValidFrom, ValidTo}: Placement1 = placement; 
-  console.log("Delete: placment", placement);
-  console.log("Delete: deskId", DeskId);
-  console.log("Delete: personId", PersonId);
-  console.log("Delete: validFrom", ValidFrom);
-  console.log("Delete: validTo", ValidTo);
   await pool.query(
     `DELETE FROM Placement 
       WHERE PersonId = $1 
