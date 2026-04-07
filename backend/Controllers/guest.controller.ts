@@ -6,7 +6,6 @@ import { Person } from "../../Shared/Person";
  * Adds a new guest
  * @param req.body The guest to be added
  * @returns 201 with a created {@link Person} object on success
- * @returns 409 with an error message on conflict
  * @returns 400 with an error message on failure
  */
 export async function addGuest (req: Request, res: Response): Promise<void> {
