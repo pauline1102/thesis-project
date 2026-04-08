@@ -65,7 +65,7 @@ function PeopleTable({ refreshKey }: DeskTableProps) {
     // Fetch list of people from backend
     const getPeople = async () => {
         try {
-            const res = await fetch("http://localhost:3000/persons/");
+            const res = await fetch(`${import.meta.env.VITE_API_URL}/persons/`);
             if (!res.ok) {
                 throw new Error('Failed to load people from backend');
             }

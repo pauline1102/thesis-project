@@ -143,7 +143,7 @@ export function DesksTable({ refreshKey, viewMonths }: DeskTableProps) {
 
     // 2. Fetch static desks once
     useEffect(() => {
-        fetch(`http://localhost:3000/desks/deskinfo/`).then(r => r.json()).then(setDesks);
+        fetch(`${import.meta.env.VITE_API_URL}/desks/deskinfo/`).then(r => r.json()).then(setDesks);
     }, []); // empty dependency array
 
     // 3. Fetch Placements when months change
@@ -151,7 +151,7 @@ export function DesksTable({ refreshKey, viewMonths }: DeskTableProps) {
         // format from and to dates for query
         const from = formatMonth(viewMonths[0]);
         const to = formatMonth(viewMonths[viewMonths.length - 1]);
-        fetch(`http://localhost:3000/placements/range?validFrom=${from}&validTo=${to}`)
+        fetch(`${import.meta.env.VITE_API_URL}/placements/range?validFrom=${from}&validTo=${to}`)
             .then(r => r.json())
             .then(setPlacements);
     }, [viewMonths, refreshKey]);

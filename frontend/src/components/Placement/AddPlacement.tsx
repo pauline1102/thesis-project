@@ -36,7 +36,7 @@ export function AddPlacement(props: AddPlacementProps) {
     // Fetch people from the backend
     const getPeople = async () => {
         try {
-            const res = await fetch('http://localhost:3000/persons/');
+            const res = await fetch(`${import.meta.env.VITE_API_URL}/persons/`);
             if (!res.ok) {
                 throw new Error('Failed to load people from backend');
             }
@@ -135,7 +135,7 @@ export function AddPlacement(props: AddPlacementProps) {
 
     /** Posts the new placement to the backend */ 
     async function submitWithOverride() {
-        const res = await fetch('http://localhost:3000/placements/', {
+        const res = await fetch(`${import.meta.env.VITE_API_URL}/placements/`, {
             method: 'POST',
             headers: {
                 'Content-Type': 'application/json'

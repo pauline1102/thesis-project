@@ -46,7 +46,7 @@ export function UpdatePlacement(props: UpdatePlacementProps) {
     // Fetch list of people from the backend
     const getPeople = async () => {
         try {
-            const res = await fetch('http://localhost:3000/persons/');
+            const res = await fetch(`${import.meta.env.VITE_API_URL}/persons/`);
             if (!res.ok) {
                 throw new Error('Failed to load people from backend');
             }
@@ -65,7 +65,7 @@ export function UpdatePlacement(props: UpdatePlacementProps) {
     const getPersonPlacements = async () => {
         try {
             console.log("placement.personId: ", placement.personId);
-            const res = await fetch(`http://localhost:3000/placements/${placement.personId}`);
+            const res = await fetch(`${import.meta.env.VITE_API_URL}/placements/${placement.personId}`);
             if (!res.ok) {
                 throw new Error('Failed to load placements from backend');
             }
@@ -114,7 +114,7 @@ export function UpdatePlacement(props: UpdatePlacementProps) {
     async function submitUpdate(event: React.SubmitEvent): Promise<void> {
         event.preventDefault();
         try {
-            const res = await fetch('http://localhost:3000/placements/',
+            const res = await fetch(`${import.meta.env.VITE_API_URL}/placements/`,
                 {
                     method: 'PATCH',
                     headers: {
