@@ -132,7 +132,7 @@ function DeskPage() {
       <div>
         < AddPlacement show={modal.activeModal === 'ADD'} onHide={modal.close} onNewVersion={modal.refresh} />
         < UpdatePlacement show={modal.activeModal === 'UPDATE'} onHide={modal.close} onPlacementUpdated={modal.refresh} />
-        < DeletePlacement show={modal.activeModal === 'DELETE'} onHide={modal.close} onPlacementDeleted={modal.refresh} />
+        < DeletePlacement show={modal.activeModal === 'DELETE'} onHide={modal.close} onNewVersion={modal.refresh} />
       </div>
     </>
   )

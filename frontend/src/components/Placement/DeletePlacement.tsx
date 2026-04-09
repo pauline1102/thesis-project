@@ -6,6 +6,8 @@ import { Button, Form, Offcanvas, OffcanvasBody, OffcanvasHeader, OffcanvasTitle
 import '../../styles/Placement.css';
 import type { Placement } from "@Shared/Placement";
 import { DialogueBox } from "./DialogueBox";
+import type { OffCanvasProps } from "src/types/OffCanvasProps";
+import { GenericOffCanvas } from "../OffCanvas/OffCanvas";
 
 /**
  * Helper function to format dates for backend readability
@@ -17,12 +19,6 @@ function formatDate(date: string): string {
     return x.toLocaleDateString('en-CA');
 }
 
-export type DeletePlacementProps = {
-    show: boolean;
-    onHide: () => void;
-    onPlacementDeleted: () => void;
-}
-
 
 // Empty placement - used as initial state and to reset placement state
 const emptyPlacement = { personId: "", deskId: "", validFrom: "", validTo: null };
@@ -32,7 +28,7 @@ const emptyPlacement = { personId: "", deskId: "", validFrom: "", validTo: null 
  * @param props {@link DeletePlacementProps} 
  * @returns UpdatePlacement component
  */
-export function DeletePlacement(props: DeletePlacementProps) {
+export function DeletePlacement(props: OffCanvasProps) {
     const [placement, setPlacement] = useState<Placement>(emptyPlacement);
     // Configuration for Select element - whether it's clearable or not
     const [isClearable] = useState(true);
@@ -100,7 +96,7 @@ export function DeletePlacement(props: DeletePlacementProps) {
         // Hides the form
         props.onHide();
         // Increments placements version --> triggers rerendering of Desks table
-        props.onPlacementDeleted();
+        props.onNewVersion();
         // Alerts user that the placement was successfully deleted
         alert("Placement deleted");
     }
@@ -197,6 +193,52 @@ export function DeletePlacement(props: DeletePlacementProps) {
         setShowDelTask(true);
     }
 
+    return(
+        <div>
+            <GenericOffCanvas
+                show={props.show}
+                onHide={props.onHide}
+                title={"Add new guest"} 
+            >
+                 <Form onSubmit={handleOpenModal}>
+                        <Form.Group className="mb-3">
+                            <Form.Label> Employee:<span className="text-danger">*</span> </Form.Label>
+                            <Select
+                                className="basic-select"
+                                classNamePrefix="select"
+                                isClearable={isClearable}
+                                isSearchable={isSearchable}
+                                options={peopleOptions}
+                                required={true}
+                                name="Person"
+                                onChange={handleSelectChange}
+                            />
+                        </Form.Group>
+
+                        <Form.Group className="mb-3">
+                            <Form.Label> Chosen employee's placements:<span className="text-danger">*</span> </Form.Label>
+                            <Select
+                                className="basic-select"
+                                classNamePrefix="select"
+                                isClearable={isClearable}
+                                isSearchable={isSearchable}
+                                options={placementOptions}
+                                required={true}
+                                name="Placement"
+                                onChange={handleSelectChange}
+                                value={selectedPlacement}
+                            />
+                        </Form.Group>
+
+                        <Form.Group className="mb-3" id="formButtons">
+                            <Button className="formButton" variant="primary" type="submit"> Delete </Button>
+                            <Button className="formButton" variant="secondary"onClick={handleClose}> Cancel </Button>
+                        </Form.Group>
+                    </Form>
+            </GenericOffCanvas>
+            <DialogueBox show={showDelTask} onHide={() => setShowDelTask(false)} onPlacementDeleted={submitDelete}/>
+        </div>
+    )
     return (
         <div>
             <Offcanvas
