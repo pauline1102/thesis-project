@@ -8,6 +8,8 @@ import type { Placement } from "@Shared/Placement";
 import { DialogueBox } from "./DialogueBox";
 import type { OffCanvasProps } from "src/types/OffCanvasProps";
 import { GenericOffCanvas } from "../SidebarForm/OffCanvas";
+import { GenericFormGroup } from "../SidebarForm/FormGroup";
+import { FormActions } from "../SidebarForm/FormActions";
 
 /**
  * Helper function to format dates for backend readability
@@ -147,24 +149,18 @@ export function DeletePlacement(props: OffCanvasProps) {
     */
     const handleSelectChange = (inputValue: SingleValue<PlacementOption>, actionMeta: ActionMeta<PlacementOption>) => {
 
-        let placementCopy = placement;
-
         // Handles if an option is selected
         if (actionMeta.action === 'select-option') {
             if (actionMeta.name === "Person") {
                 setSelectedPlacement(null);
-                placementCopy.personId = String(inputValue!.value);
+                setPlacement({...placement, personId: String(inputValue!.value)})
             }
             else if (actionMeta.name === "Placement") {
                 setSelectedPlacement(inputValue);
                 const { deskId, validFrom } = JSON.parse(inputValue!.value);
-                placementCopy.deskId = deskId;
-                placementCopy.validFrom = formatDate(validFrom);
+                setPlacement({...placement, deskId: deskId, validFrom: formatDate(validFrom)});
             }
-
-            setPlacement(placementCopy);
             getPersonPlacements();
-
         }
         // Handles if a select field is cleared
         else if (actionMeta.action === 'clear') {
@@ -172,8 +168,7 @@ export function DeletePlacement(props: OffCanvasProps) {
                 resetForm();
             }
             else if (actionMeta.name === 'Placement') {
-                placementCopy.deskId = "";
-                setPlacement(placementCopy);
+                setPlacement({...placement, deskId: ""});
                 setSelectedPlacement(null);
             }
         }
@@ -201,8 +196,7 @@ export function DeletePlacement(props: OffCanvasProps) {
                 title={"Delete placement"} 
             >
                  <Form onSubmit={handleOpenModal}>
-                        <Form.Group className="mb-3">
-                            <Form.Label> Employee:<span className="text-danger">*</span> </Form.Label>
+                        <GenericFormGroup label="Person:" required className="mb-3">
                             <Select
                                 className="basic-select"
                                 classNamePrefix="select"
@@ -213,10 +207,9 @@ export function DeletePlacement(props: OffCanvasProps) {
                                 name="Person"
                                 onChange={handleSelectChange}
                             />
-                        </Form.Group>
+                        </GenericFormGroup>
 
-                        <Form.Group className="mb-3">
-                            <Form.Label> Chosen employee's placements:<span className="text-danger">*</span> </Form.Label>
+                        <GenericFormGroup label="Chosen person's placements:" required className="mb-3">
                             <Select
                                 className="basic-select"
                                 classNamePrefix="select"
@@ -228,12 +221,9 @@ export function DeletePlacement(props: OffCanvasProps) {
                                 onChange={handleSelectChange}
                                 value={selectedPlacement}
                             />
-                        </Form.Group>
+                        </GenericFormGroup>
 
-                        <Form.Group className="mb-3" id="formButtons">
-                            <Button className="formButton" variant="primary" type="submit"> Delete </Button>
-                            <Button className="formButton" variant="secondary"onClick={handleClose}> Cancel </Button>
-                        </Form.Group>
+                        <FormActions submitText="Delete placement" onCancel={handleClose}/>
                     </Form>
             </GenericOffCanvas>
             <DialogueBox show={showDelTask} onHide={() => setShowDelTask(false)} onPlacementDeleted={submitDelete}/>
