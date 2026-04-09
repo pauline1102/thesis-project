@@ -5,6 +5,8 @@ import type { Person } from "@Shared/Person";
 import { Button, Form, Offcanvas, OffcanvasBody, OffcanvasHeader, OffcanvasTitle } from "react-bootstrap";
 import '../../styles/Placement.css';
 import type { Placement } from "@Shared/Placement";
+import { GenericOffCanvas } from "../OffCanvas/OffCanvas";
+import type { OffCanvasProps } from "src/types/OffCanvasProps";
 
 /**
  * Helper function to format dates for backend readability
@@ -16,12 +18,6 @@ function formatDate(date: string): string {
     return x.toLocaleDateString('en-CA');
 }
 
-type UpdatePlacementProps = {
-    show: boolean;
-    onHide: () => void;
-    onPlacementUpdated: () => void;
-}
-
 // Empty placement - used as initial state and to reset placement state
 const emptyPlacement = { personId: "", deskId: "", validFrom: "", validTo: null };
 
@@ -30,7 +26,7 @@ const emptyPlacement = { personId: "", deskId: "", validFrom: "", validTo: null 
  * @param props {@link UpdatePlacementProps} 
  * @returns UpdatePlacement component
  */
-export function UpdatePlacement(props: UpdatePlacementProps) {
+export function UpdatePlacement(props: OffCanvasProps) {
     const [placement, setPlacement] = useState<Placement>(emptyPlacement);
     // Configuration for Select element - whether it's clearable or not
     const [isClearable] = useState(true);
@@ -95,7 +91,7 @@ export function UpdatePlacement(props: UpdatePlacementProps) {
         // Hides the form
         props.onHide();
         // Increments placements version --> triggers rerendering of Desks table
-        props.onPlacementUpdated();
+        props.onNewVersion();
         // Alerts user that the placement was successfully updated
         alert("Placement updated");
     }
@@ -209,22 +205,13 @@ export function UpdatePlacement(props: UpdatePlacementProps) {
         resetForm();
     }
 
-    return (
-        <Offcanvas
+    return(
+        <GenericOffCanvas
             show={props.show}
             onHide={props.onHide}
-            placement="end"
-            backdrop={false}
-            scroll={false}
+            title={"Update \"Valid to\" for a placement"} 
         >
-            <OffcanvasHeader>
-                <OffcanvasTitle>
-                    Update "Valid to" for a Placement
-                </OffcanvasTitle>
-            </OffcanvasHeader>
-
-            <OffcanvasBody>
-                <Form onSubmit={submitUpdate}>
+            <Form onSubmit={submitUpdate}>
                     <Form.Group className="mb-3">
                         <Form.Label> Employee:<span className="text-danger">*</span> </Form.Label>
                         <Select
@@ -264,8 +251,6 @@ export function UpdatePlacement(props: UpdatePlacementProps) {
                         <Button className="formButton" onClick={handleClose}> Cancel </Button>
                     </Form.Group>
                 </Form>
-            </OffcanvasBody>
-
-        </Offcanvas>
+        </GenericOffCanvas>
     )
 }

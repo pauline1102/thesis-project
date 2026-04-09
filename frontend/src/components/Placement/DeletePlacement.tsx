@@ -2,7 +2,7 @@ import { useEffect, useState } from "react";
 import Select, { type ActionMeta, type SingleValue } from 'react-select';
 import type { PlacementOption } from "src/types/PlacementOption";
 import type { Person } from "@Shared/Person";
-import { Button, Form, Offcanvas, OffcanvasBody, OffcanvasHeader, OffcanvasTitle } from "react-bootstrap";
+import { Button, Form } from "react-bootstrap";
 import '../../styles/Placement.css';
 import type { Placement } from "@Shared/Placement";
 import { DialogueBox } from "./DialogueBox";
@@ -198,7 +198,7 @@ export function DeletePlacement(props: OffCanvasProps) {
             <GenericOffCanvas
                 show={props.show}
                 onHide={props.onHide}
-                title={"Add new guest"} 
+                title={"Delete placement"} 
             >
                  <Form onSubmit={handleOpenModal}>
                         <Form.Group className="mb-3">
@@ -238,64 +238,5 @@ export function DeletePlacement(props: OffCanvasProps) {
             </GenericOffCanvas>
             <DialogueBox show={showDelTask} onHide={() => setShowDelTask(false)} onPlacementDeleted={submitDelete}/>
         </div>
-    )
-    return (
-        <div>
-            <Offcanvas
-                show={props.show}
-                onHide={props.onHide}
-                placement="end"
-                backdrop={false}
-                scroll={false}
-            >
-                <OffcanvasHeader>
-                    <OffcanvasTitle>
-                        Delete a Placement
-                    </OffcanvasTitle>
-                </OffcanvasHeader>
-
-                <OffcanvasBody>
-{/* submitDelete */}
-                    <Form onSubmit={handleOpenModal}>
-                        <Form.Group className="mb-3">
-                            <Form.Label> Employee:<span className="text-danger">*</span> </Form.Label>
-                            <Select
-                                className="basic-select"
-                                classNamePrefix="select"
-                                isClearable={isClearable}
-                                isSearchable={isSearchable}
-                                options={peopleOptions}
-                                required={true}
-                                name="Person"
-                                onChange={handleSelectChange}
-                            />
-                        </Form.Group>
-
-                        <Form.Group className="mb-3">
-                            <Form.Label> Chosen employee's placements:<span className="text-danger">*</span> </Form.Label>
-                            <Select
-                                className="basic-select"
-                                classNamePrefix="select"
-                                isClearable={isClearable}
-                                isSearchable={isSearchable}
-                                options={placementOptions}
-                                required={true}
-                                name="Placement"
-                                onChange={handleSelectChange}
-                                value={selectedPlacement}
-                            />
-                        </Form.Group>
-
-                        <Form.Group className="mb-3" id="formButtons">
-                            <Button className="formButton" variant="primary" type="submit"> Delete </Button>
-                            <Button className="formButton" variant="secondary"onClick={handleClose}> Cancel </Button>
-                        </Form.Group>
-                    </Form>
-                </OffcanvasBody>
-
-            </Offcanvas>
-            <DialogueBox show={showDelTask} onHide={() => setShowDelTask(false)} onPlacementDeleted={submitDelete}/>
-        </div>
-
     )
 }
