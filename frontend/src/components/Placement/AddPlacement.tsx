@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import Select, { type ActionMeta, type SingleValue } from 'react-select';
-import { Button, Form } from 'react-bootstrap';
+import { Form } from 'react-bootstrap';
 import type { Person } from "@Shared/Person";
 import type { Desk } from '@Shared/IDesk';
 import type { Placement } from '@Shared/Placement';
@@ -8,12 +8,8 @@ import type { PlacementOption } from "src/types/PlacementOption";
 import '../../styles/Placement.css';
 import type { OffCanvasProps } from "src/types/OffCanvasProps";
 import { GenericOffCanvas } from "../SidebarForm/OffCanvas";
-
-/* type AddPlacementProps = {
-    show: boolean;
-    onHide: () => void;
-    onPlacementAdded: () => void;
-} */
+import { GenericFormGroup } from "../SidebarForm/FormGroup";
+import { FormActions } from "../SidebarForm/FormActions";
 
 // Empty placement - used as initial state and to reset placement state
 const emptyPlacement = { personId: "", deskId: "", validFrom: "", validTo: null };
@@ -160,22 +156,18 @@ export function AddPlacement(props: OffCanvasProps) {
      * @param event Created event when a date is inputted in the form
      */
     const handleInputChange = (event: React.ChangeEvent<HTMLInputElement>) => {
-        let placementCopy = placement;
-        const name = event.target.name;
-        const value = event.target.value;
+
+        const {name, value} = event.target;
+    
         if (name === "validFrom") {
-            placementCopy.validFrom = value + "-01";
-            console.log(placementCopy);
+            setPlacement({...placement, validFrom: value + "-01"});            
         }
         else if (name === "validTo") {
             // OBS value === null or '' ?? 
-            placementCopy.validTo = value === null ? null : value + "-01";
-            console.log(placementCopy);
+            const newValidTo = value === null ? null : value + "-01";
+            setPlacement({...placement, validTo: newValidTo + "-01"});
         }
-
-        setPlacement(placementCopy);
         console.log(placement);
-
     }
 
     /** 
@@ -216,8 +208,7 @@ export function AddPlacement(props: OffCanvasProps) {
                 title={"Add placement"} 
             >
                 <Form onSubmit={submitNewPlacement}>
-                    <Form.Group className="mb-3">
-                        <Form.Label> Employee:<span className="text-danger">*</span> </Form.Label>
+                    <GenericFormGroup label="Employee:" required className="mb-3">
                         <Select
                             className="basic-select"
                             classNamePrefix="select"
@@ -228,10 +219,9 @@ export function AddPlacement(props: OffCanvasProps) {
                             name="Person"
                             onChange={handleSelectChange}
                         />
-                    </Form.Group>
-
-                    <Form.Group className="mb-3">
-                        <Form.Label> Desk:<span className="text-danger">*</span> </Form.Label>
+                    </GenericFormGroup>
+                    
+                    <GenericFormGroup label="Desk:" required className="mb-3">
                         <Select
                             className="basic-select"
                             classNamePrefix="select"
@@ -242,22 +232,20 @@ export function AddPlacement(props: OffCanvasProps) {
                             name="Desk"
                             onChange={handleSelectChange}
                         />
-                    </Form.Group>
-                    <div id="dates">
-                        <Form.Group className="mb-3">
-                            <Form.Label> Valid from:<span className="text-danger">*</span> </Form.Label> <br />
-                            <input type="month" name="validFrom" required={true} onChange={handleInputChange} />
-                        </Form.Group>
+                    </GenericFormGroup>
 
-                        <Form.Group className="mb-3">
-                            <Form.Label> Valid to: </Form.Label><br />
-                            <input type="month" name="validTo" onChange={handleInputChange} />
-                        </Form.Group>
+                    <div id="dates">
+                        <GenericFormGroup label="Valid from:" required className="mb-3">
+                            <Form.Control type="month" name="validFrom" required={true} onChange={handleInputChange} />
+                        </GenericFormGroup>
+                        
+                        <GenericFormGroup label="Valid to:" className="mb-3">
+                            <Form.Control type="month" name="validTo" onChange={handleInputChange} />
+                        </GenericFormGroup>
                     </div>
-                    <Form.Group className="mb-3" id="formButtons">
-                        <Button className="formButton" type="submit"> Submit </Button>
-                        <Button className="formButton" onClick={handleClose}> Cancel </Button>
-                    </Form.Group>
+
+                    <FormActions submitText="Add placement" onCancel={handleClose}/>
+
                 </Form>
             </GenericOffCanvas>
     )
