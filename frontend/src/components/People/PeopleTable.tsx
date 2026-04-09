@@ -1,18 +1,11 @@
-import type {
-    ColDef,
-} from 'ag-grid-community';
+import type { ColDef } from 'ag-grid-community';
 import { AllCommunityModule } from 'ag-grid-community';
 import { AgGridProvider, AgGridReact } from 'ag-grid-react';
-import {
-    useEffect, useState
-} from "react";
-import {
-    TextEditorModule,
-    TooltipModule,
-} from "ag-grid-community";
+import { useEffect, useState } from "react";
+import { TextEditorModule, TooltipModule } from "ag-grid-community";
 import type { Person } from '@Shared/Person';
 import DepartmentRenderer from './DepartmentRenderer';
-import type { DeskTableProps } from 'src/types/DeskTableProps';
+import type { TableProps } from 'src/types/TableProps';
 
 // Configuration for AG Grid
 const modules = [AllCommunityModule, TextEditorModule, TooltipModule];
@@ -49,7 +42,7 @@ const columns = [
  * The PeopleTable component
  * @returns A table with information about all people
  */
-function PeopleTable({ refreshKey }: DeskTableProps) {
+function PeopleTable({ refreshKey }: TableProps) {
     const [rowData, setRowData] = useState<Person[]>([]);
     const columnsMap = createColumnMap();
     const columnDefs: ColDef<Person>[] = columns.map((col) => ({

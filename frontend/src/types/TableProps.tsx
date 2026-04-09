@@ -1,4 +1,4 @@
-export type DeskTableProps = {
+export type TableProps = {
     refreshKey: number;
     viewMonths?: Date[];
 };

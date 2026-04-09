@@ -10,7 +10,7 @@ type FormGroupProps = {
 
 export function GenericFormGroup(props: FormGroupProps){
     return (
-        <FormGroup className={props.className}>
+        <FormGroup className={props.className} controlId={props.controlId}>
             <FormLabel> 
                 {props.label} 
                 {props.required && <span className="text-danger">*</span>}
