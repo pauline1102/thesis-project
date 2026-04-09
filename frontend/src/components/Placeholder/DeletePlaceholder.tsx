@@ -2,10 +2,12 @@ import { useEffect, useState } from "react";
 import Select, { type ActionMeta, type SingleValue } from 'react-select';
 import type { PlacementOption } from "src/types/PlacementOption";
 import type { Person } from "@Shared/Person";
-import { Button, Form } from "react-bootstrap";
+import { Form } from "react-bootstrap";
 import '../../styles/Placement.css';
 import type { OffCanvasProps } from "src/types/OffCanvasProps";
 import { GenericOffCanvas } from "../SidebarForm/OffCanvas";
+import { GenericFormGroup } from "../SidebarForm/FormGroup";
+import { FormActions } from "../SidebarForm/FormActions";
 
 
 const emptyPlaceholder: Person = {id: -1, fullname: ""};
@@ -118,8 +120,7 @@ export function DeletePlaceholder(props: OffCanvasProps) {
                 title={"Delete a placeholder"} 
             >
                 <Form onSubmit={submitDeletion}>
-                    <Form.Group className="mb-3">
-                        <Form.Label> Placeholder to delete:<span className="text-danger">*</span> </Form.Label>
+                    <GenericFormGroup label="Placeholder to delete:" required className="mb-3">
                         <Select
                             className="basic-select"
                             classNamePrefix="select"
@@ -130,12 +131,8 @@ export function DeletePlaceholder(props: OffCanvasProps) {
                             name="Placeholder"
                             onChange={handleSelectChange}
                         />
-                    </Form.Group>
-
-                    <Form.Group className="mb-3" id="formButtons">
-                        <Button className="formButton" type="submit"> Submit </Button>
-                        <Button className="formButton" onClick={handleClose}> Cancel </Button>
-                    </Form.Group>
+                    </GenericFormGroup>
+                    <FormActions submitText="Delete placeholder" onCancel={handleClose} />
                 </Form>
             </GenericOffCanvas>
     )
