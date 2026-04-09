@@ -2,7 +2,7 @@ import { useEffect, useState } from "react";
 import Select, { type ActionMeta, type SingleValue } from 'react-select';
 import type { PlacementOption } from "src/types/PlacementOption";
 import type { Person } from "@Shared/Person";
-import { Button, Form } from "react-bootstrap";
+import { Form } from "react-bootstrap";
 import '../../styles/Placement.css';
 import type { Placement } from "@Shared/Placement";
 import { DialogueBox } from "./DialogueBox";
@@ -223,7 +223,7 @@ export function DeletePlacement(props: OffCanvasProps) {
                             />
                         </GenericFormGroup>
 
-                        <FormActions submitText="Delete placement" onCancel={handleClose}/>
+                        <FormActions submitText="Delete" onCancel={handleClose}/>
                     </Form>
             </GenericOffCanvas>
             <DialogueBox show={showDelTask} onHide={() => setShowDelTask(false)} onPlacementDeleted={submitDelete}/>

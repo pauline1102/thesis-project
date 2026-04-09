@@ -80,7 +80,7 @@ export function AddPlaceholder(props: OffCanvasProps) {
                     <GenericFormGroup label="Fullname or alias" required className="mb-3">
                             <Form.Control name="fullname" required={true} onChange={handleInputChange}/>
                     </GenericFormGroup>
-                    <FormActions submitText="Add placeholder" onCancel={handleClose}/>
+                    <FormActions submitText="Add" onCancel={handleClose}/>
                 </Form>
             </GenericOffCanvas>
     )

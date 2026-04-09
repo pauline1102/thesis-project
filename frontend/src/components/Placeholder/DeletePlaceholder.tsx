@@ -132,7 +132,7 @@ export function DeletePlaceholder(props: OffCanvasProps) {
                             onChange={handleSelectChange}
                         />
                     </GenericFormGroup>
-                    <FormActions submitText="Delete placeholder" onCancel={handleClose} />
+                    <FormActions submitText="Delete" onCancel={handleClose} />
                 </Form>
             </GenericOffCanvas>
     )
