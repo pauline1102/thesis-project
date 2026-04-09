@@ -1,18 +1,19 @@
 import { useEffect, useState } from "react";
 import Select, { type ActionMeta, type SingleValue } from 'react-select';
-import { Button, Form, OffcanvasBody, OffcanvasHeader, OffcanvasTitle } from 'react-bootstrap';
+import { Button, Form } from 'react-bootstrap';
 import type { Person } from "@Shared/Person";
-import Offcanvas from 'react-bootstrap/Offcanvas';
 import type { Desk } from '@Shared/IDesk';
 import type { Placement } from '@Shared/Placement';
 import type { PlacementOption } from "src/types/PlacementOption";
 import '../../styles/Placement.css';
+import type { OffCanvasProps } from "src/types/OffCanvasProps";
+import { GenericOffCanvas } from "../OffCanvas/OffCanvas";
 
-type AddPlacementProps = {
+/* type AddPlacementProps = {
     show: boolean;
     onHide: () => void;
     onPlacementAdded: () => void;
-}
+} */
 
 // Empty placement - used as initial state and to reset placement state
 const emptyPlacement = { personId: "", deskId: "", validFrom: "", validTo: null };
@@ -22,7 +23,7 @@ const emptyPlacement = { personId: "", deskId: "", validFrom: "", validTo: null 
  * @param props {@link AddPlacementProps} 
  * @returns AddPlacement component
  */
-export function AddPlacement(props: AddPlacementProps) {
+export function AddPlacement(props: OffCanvasProps) {
     const [placement, setPlacement] = useState<Placement>(emptyPlacement);
     // Configuration for Select element - whether it's clearable or not
     const [isClearable] = useState(true);
@@ -76,7 +77,7 @@ export function AddPlacement(props: AddPlacementProps) {
         // hides the form
         props.onHide();
         // increments placements version --> triggers rerendering of Desks table
-        props.onPlacementAdded();
+        props.onNewVersion();
         // Gives user information that placement was successfully added
         alert("Placement added");
     }
@@ -208,21 +209,12 @@ export function AddPlacement(props: AddPlacementProps) {
         setPlacement(emptyPlacement);
     }
 
-    return (
-        <Offcanvas
-            show={props.show}
-            onHide={props.onHide}
-            placement="end"
-            backdrop={false}
-            scroll={false}
-        >
-            <OffcanvasHeader>
-                <OffcanvasTitle>
-                    Add Placement
-                </OffcanvasTitle>
-            </OffcanvasHeader>
-
-            <OffcanvasBody>
+    return(
+            <GenericOffCanvas
+                show={props.show}
+                onHide={props.onHide}
+                title={"Add placement"} 
+            >
                 <Form onSubmit={submitNewPlacement}>
                     <Form.Group className="mb-3">
                         <Form.Label> Employee:<span className="text-danger">*</span> </Form.Label>
@@ -267,7 +259,6 @@ export function AddPlacement(props: AddPlacementProps) {
                         <Button className="formButton" onClick={handleClose}> Cancel </Button>
                     </Form.Group>
                 </Form>
-            </OffcanvasBody>
-        </Offcanvas>
+            </GenericOffCanvas>
     )
 }
