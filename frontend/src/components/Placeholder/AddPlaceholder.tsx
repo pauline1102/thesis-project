@@ -1,8 +1,11 @@
 import type { Person } from "@Shared/Person";
 import { useState } from "react";
-import { Button, Form } from "react-bootstrap";
+import { Form } from "react-bootstrap";
 import { GenericOffCanvas } from "../SidebarForm/OffCanvas";
 import type { OffCanvasProps } from "src/types/OffCanvasProps";
+import { inputChangeHandler } from "../SidebarForm/InputHandlers";
+import { GenericFormGroup } from "../SidebarForm/FormGroup";
+import { FormActions } from "../SidebarForm/FormActions";
 
 const emptyPlaceholder = { id: -1, fullname: ""};
 
@@ -55,12 +58,7 @@ export function AddPlaceholder(props: OffCanvasProps) {
      * @param event Created event when something is inputted in the form
      */
     const handleInputChange = (event: React.ChangeEvent<HTMLInputElement>) => {
-        //let placeholderCopy = placeholder;
-        const name = event.target.name;
-        const value = event.target.value;
-        if (name === "fullname"){
-            setPlaceholder({...placeholder, fullname: value});
-        }
+        inputChangeHandler(setPlaceholder, event);
         console.log(placeholder);
     }
 
@@ -79,17 +77,10 @@ export function AddPlaceholder(props: OffCanvasProps) {
                 title={"Add new placeholder"} 
             >
                 <Form onSubmit={submitNewPlaceholder}>
-                    <Form.Group className="mb-3">
-                        <Form.Label> Full name or alias:<span className="text-danger">*</span>  </Form.Label>
-                        <div>
-                            <input name="fullname" required={true} onChange={handleInputChange}/>
-                        </div>
-                    </Form.Group>
-
-                    <Form.Group className="mb-3" id="formButtons">
-                        <Button className="formButton" type="submit"> Submit </Button>
-                        <Button className="formButton" onClick={handleClose}> Cancel </Button>
-                    </Form.Group>
+                    <GenericFormGroup label="Fullname or alias" required className="mb-3">
+                            <Form.Control name="fullname" required={true} onChange={handleInputChange}/>
+                    </GenericFormGroup>
+                    <FormActions submitText="Add placeholder" onCancel={handleClose}/>
                 </Form>
             </GenericOffCanvas>
     )
