@@ -1,11 +1,14 @@
 import type { Person } from "@Shared/Person";
 import { useState } from "react";
-import { Button, Form } from "react-bootstrap";
+import { Form } from "react-bootstrap";
 import { GenericOffCanvas } from "../SidebarForm/OffCanvas";
 import type { OffCanvasProps } from "src/types/OffCanvasProps";
+import { GenericFormGroup } from "../SidebarForm/FormGroup";
+import { FormActions } from "../SidebarForm/FormActions";
+import { inputChangeHandler } from "../SidebarForm/InputHandlers";
 
 
-const emptyGuest = { id: -1, fullname: "", email: "", startdate: "", enddate: undefined};
+const emptyGuest = { id: -1, fullname: "", email: "", startdate: "", enddate: undefined };
 
 /**
  * AddGuest form component - used to add a new guest
@@ -15,8 +18,8 @@ const emptyGuest = { id: -1, fullname: "", email: "", startdate: "", enddate: un
 export function AddGuest(props: OffCanvasProps) {
     // States
     const [guest, setGuest] = useState<Person>(emptyGuest);
-    
-    /** Helper function that defines behavior of form-component when a new guest is successfully added */ 
+
+    /** Helper function that defines behavior of form-component when a new guest is successfully added */
     function success() {
         setGuest(emptyGuest);
         // hides the form
@@ -29,7 +32,7 @@ export function AddGuest(props: OffCanvasProps) {
 
     async function submitNewGuest(event: React.SubmitEvent): Promise<void> {
         event.preventDefault();
-           try {
+        try {
             const res = await fetch(`http://localhost:3000/guests/`,
                 {
                     method: 'POST',
@@ -47,77 +50,55 @@ export function AddGuest(props: OffCanvasProps) {
             success();
         } catch (error) {
             console.log("Error adding guest to the database: ", error);
-        }       
+        }
     }
 
     /** 
-     * Helper function to handle input change in the dates input fields 
+     * Helper function to handle input change in the input fields 
      * @param event Created event when a date is inputted in the form
      */
     const handleInputChange = (event: React.ChangeEvent<HTMLInputElement>) => {
-        let guestCopy = guest;
-        const name = event.target.name;
-        const value = event.target.value;
-        if (name === "enddate") {
-            guestCopy.enddate = value === undefined ? undefined : value;
-        }
-        else if (name === "startdate") {
-            // OBS value === null or '' ?? 
-            guestCopy.startdate = value ;
-        } 
-        else if (name === "fullname"){
-            guestCopy.fullname = value ;
-        }
-        else if (name === "email"){
-            guestCopy.email = value ;
-        }
-        setGuest(guestCopy);
+        inputChangeHandler(setGuest, event);
         console.log(guest);
     }
 
     /**
      * Handles closing the form without submitting
-     */ 
+     */
     function handleClose() {
         props.onHide();
         setGuest(emptyGuest);
     }
 
-    return(
+    return (
         <GenericOffCanvas
             show={props.show}
             onHide={props.onHide}
-            title={"Add new guest"} 
+            title={"Add a new guest"}
         >
             <Form onSubmit={submitNewGuest}>
-                    <Form.Group className="mb-3">
-                        <Form.Label> Full name:<span className="text-danger">*</span>  </Form.Label>
-                        <div>
-                            <input name="fullname" required={true} onChange={handleInputChange}/>
-                        </div>
-                    </Form.Group>
-
-                    <Form.Group className="mb-3" controlId="formBasicEmail">
-                        <Form.Label>Email address:<span className="text-danger">*</span>  </Form.Label>
-                        <Form.Control type="email" name="email" onChange={handleInputChange}/>
-                    </Form.Group>
-
-                    <div id="dates">
-                        <Form.Group className="mb-3">
-                            <Form.Label> Start date:<span className="text-danger">*</span> </Form.Label> <br />
-                            <input type="date" name="startdate" required={true} onChange={handleInputChange} />
-                        </Form.Group>
-
-                        <Form.Group className="mb-3">
-                            <Form.Label> End date: </Form.Label><br />
-                            <input type="date" name="enddate" onChange={handleInputChange} />
-                        </Form.Group>
+                <GenericFormGroup label="Full name:" required className="mb-3">
+                    <div>
+                        <Form.Control name="fullname" required={true} onChange={handleInputChange} />
                     </div>
-                    <Form.Group className="mb-3" id="formButtons">
-                        <Button className="formButton" type="submit"> Submit </Button>
-                        <Button className="formButton" onClick={handleClose}> Cancel </Button>
-                    </Form.Group>
-                </Form>
+                </GenericFormGroup>
+
+                <GenericFormGroup label="Email address:" required className="mb-3" controlId="formBasicEmail">
+                    <Form.Control type="email" name="email" onChange={handleInputChange} />
+                </GenericFormGroup>
+
+                <div id="dates">
+                    <GenericFormGroup label="Start date:" required className="mb-3">
+                        <Form.Control type="date" name="startdate" required={true} onChange={handleInputChange} />
+                    </GenericFormGroup>
+
+                    <GenericFormGroup label="End date:" className="mb-3">
+                        <Form.Control type="date" name="enddate" onChange={handleInputChange} />
+                    </GenericFormGroup>
+                </div>
+
+                <FormActions submitText="Add guest" onCancel={handleClose} />
+            </Form>
         </GenericOffCanvas>
     )
 }
