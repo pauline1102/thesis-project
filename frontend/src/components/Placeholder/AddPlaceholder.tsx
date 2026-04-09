@@ -1,12 +1,8 @@
 import type { Person } from "@Shared/Person";
 import { useState } from "react";
-import { Button, Form, Offcanvas, OffcanvasBody, OffcanvasHeader, OffcanvasTitle } from "react-bootstrap";
-
-type AddPlaceholderProps = {
-    show: boolean;
-    onHide: () => void;
-    onPlaceholderAdded: () => void;
-}
+import { Button, Form } from "react-bootstrap";
+import { GenericOffCanvas } from "../OffCanvas/OffCanvas";
+import type { OffCanvasProps } from "src/types/OffCanvasProps";
 
 const emptyPlaceholder = { id: -1, fullname: ""};
 
@@ -15,7 +11,7 @@ const emptyPlaceholder = { id: -1, fullname: ""};
  * @param props {@link AddPlaceholderProps} 
  * @returns AddPlaceholder component
  */
-export function AddPlaceholder(props: AddPlaceholderProps) {
+export function AddPlaceholder(props: OffCanvasProps) {
     // States
     const [placeholder, setPlaceholder] = useState<Person>(emptyPlaceholder);
 
@@ -26,7 +22,7 @@ export function AddPlaceholder(props: AddPlaceholderProps) {
         // hides the form
         props.onHide();
         // increments page version --> triggers rerendering of People table
-        props.onPlaceholderAdded();
+        props.onNewVersion();
         // Gives user information that placeholder was successfully added
         alert("New placeholder added");
     }
@@ -76,21 +72,12 @@ export function AddPlaceholder(props: AddPlaceholderProps) {
         setPlaceholder(emptyPlaceholder);
     }
 
-    return (
-        <Offcanvas
-            show={props.show}
-            onHide={props.onHide}
-            placement="end"
-            backdrop={false}
-            scroll={false}
-        >
-            <OffcanvasHeader>
-                <OffcanvasTitle>
-                    Add new placeholder
-                </OffcanvasTitle>
-            </OffcanvasHeader>
-
-            <OffcanvasBody>
+    return  (
+            <GenericOffCanvas
+                show={props.show}
+                onHide={props.onHide}
+                title={"Add new placeholder"} 
+            >
                 <Form onSubmit={submitNewPlaceholder}>
                     <Form.Group className="mb-3">
                         <Form.Label> Full name or alias:<span className="text-danger">*</span>  </Form.Label>
@@ -104,7 +91,6 @@ export function AddPlaceholder(props: AddPlaceholderProps) {
                         <Button className="formButton" onClick={handleClose}> Cancel </Button>
                     </Form.Group>
                 </Form>
-            </OffcanvasBody>
-        </Offcanvas>
+            </GenericOffCanvas>
     )
 }

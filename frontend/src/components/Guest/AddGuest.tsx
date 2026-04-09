@@ -1,14 +1,9 @@
 import type { Person } from "@Shared/Person";
 import { useState } from "react";
-import { Button, Form, Offcanvas, OffcanvasBody, OffcanvasHeader, OffcanvasTitle } from "react-bootstrap";
+import { Button, Form } from "react-bootstrap";
 import { GenericOffCanvas } from "../OffCanvas/OffCanvas";
 import type { OffCanvasProps } from "src/types/OffCanvasProps";
 
-/* type AddGuestProps = {
-    show: boolean;
-    onHide: () => void;
-    onPlacementAdded: () => void;
-} */
 
 const emptyGuest = { id: -1, fullname: "", email: "", startdate: "", enddate: undefined};
 
