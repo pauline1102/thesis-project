@@ -3,8 +3,9 @@ import { FormGroup, FormLabel } from "react-bootstrap";
 type FormGroupProps = {
     label: string;
     required?: boolean;
-    children: React.ReactNode;
     className?: string;
+    controlId?: string;
+    children: React.ReactNode;
 }
 
 export function GenericFormGroup(props: FormGroupProps){
@@ -14,6 +15,7 @@ export function GenericFormGroup(props: FormGroupProps){
                 {props.label} 
                 {props.required && <span className="text-danger">*</span>}
             </FormLabel>
+            {props.children}
         </FormGroup>
     )
 }
