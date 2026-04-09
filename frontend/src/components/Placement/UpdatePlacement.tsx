@@ -2,7 +2,7 @@ import { useEffect, useState } from "react";
 import Select, { type ActionMeta, type SingleValue } from 'react-select';
 import type { PlacementOption } from "src/types/PlacementOption";
 import type { Person } from "@Shared/Person";
-import { Button, Form } from "react-bootstrap";
+import { Form } from "react-bootstrap";
 import '../../styles/Placement.css';
 import type { Placement } from "@Shared/Placement";
 import { GenericOffCanvas } from "../SidebarForm/OffCanvas";
@@ -163,42 +163,30 @@ export function UpdatePlacement(props: OffCanvasProps) {
     */
     const handleSelectChange = (inputValue: SingleValue<PlacementOption>, actionMeta: ActionMeta<PlacementOption>) => {
 
-        // console.log("inputValue: ", inputValue);
-        // console.log(actionMeta.action);
-        let placementCopy = placement;
-
         // Handles if an option is selected
         if (actionMeta.action === 'select-option') {
             if (actionMeta.name === "Person") {
                 setSelectedPlacement(null);
-                placementCopy.personId = String(inputValue!.value);
+                setPlacement({...placement, personId: String(inputValue!.value)});
             }
             else if (actionMeta.name === "Placement") {
                 setSelectedPlacement(inputValue);
                 const { deskId, validFrom } = JSON.parse(inputValue!.value);
-                placementCopy.deskId = deskId;
-                placementCopy.validFrom = formatDate(validFrom);
+                setPlacement({...placement, deskId: deskId, validFrom: formatDate(validFrom)});
             }
-
-            setPlacement(placementCopy);
             getPersonPlacements();
-            console.log("after select-change: ", placement);
-
         }
+
         // Handles if a select field is cleared
         else if (actionMeta.action === 'clear') {
             if (actionMeta.name === 'Person') {
                 resetForm();
-                console.log("after person clear: ", placement);
             }
             else if (actionMeta.name === 'Placement') {
-                placementCopy.deskId = "";
-                setPlacement(placementCopy);
+                setPlacement({...placement, deskId: ""});
                 setSelectedPlacement(null);
-                console.log("after placement clear: ", placement);
             }
         }
-
     }
 
     /**
