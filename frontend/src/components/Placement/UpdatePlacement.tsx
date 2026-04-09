@@ -1,6 +1,6 @@
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import Select, { type ActionMeta, type SingleValue } from 'react-select';
-import type { PlacementOption } from "src/types/PlacementOption";
+import type { SelectOption } from "src/types/SelectOption";
 import type { Person } from "@Shared/Person";
 import { Form } from "react-bootstrap";
 import '../../styles/Placement.css';
@@ -9,6 +9,7 @@ import { GenericOffCanvas } from "../SidebarForm/OffCanvas";
 import type { OffCanvasProps } from "src/types/OffCanvasProps";
 import { GenericFormGroup } from "../SidebarForm/FormGroup";
 import { FormActions } from "../SidebarForm/FormActions";
+import { useSelectOptions } from "../SidebarForm/useSelectOptions";
 
 /**
  * Helper function to format dates for backend readability
@@ -34,59 +35,26 @@ export function UpdatePlacement(props: OffCanvasProps) {
     const [isClearable] = useState(true);
     // Configuration for Select element - whether it's searchable or not
     const [isSearchable] = useState(true);
-    // The list of people to choose from in the People-Select component
-    const [peopleOptions, setPeopleOptions] = useState<PlacementOption[]>();
-    // The list of the chosen person's placements to choose from in the Placement-Select component
-    const [placementOptions, setPlacementOptions] = useState<PlacementOption[]>();
     // The selected placement to update
-    const [selectedPlacement, setSelectedPlacement] = useState<SingleValue<PlacementOption>>(null);
+    const [selectedPlacement, setSelectedPlacement] = useState<SingleValue<SelectOption>>(null);
 
-    // Fetch list of people from the backend
-    const getPeople = async () => {
-        try {
-            const res = await fetch('http://localhost:3000/persons/');
-            if (!res.ok) {
-                throw new Error('Failed to load people from backend');
-            }
-            const data = await res.json();
-            const options = data.map((p: Person) => ({ value: String(p.id), label: p.fullname + (` (${p.ituusername || p.email || ""})`) }))
-            setPeopleOptions(options);
-        } catch (err: any) {
-            console.log("Error")
-        }
-    };
-    useEffect(() => {
-        getPeople();
-    }, []);
+    // The list of people to choose from in the People-Select component
+    const peopleOptions = useSelectOptions<Person>(
+        '/persons/', 
+        (p) => ({
+            value: String(p.id),
+            label: `${p.fullname} (${p.ituusername || p.email || ""})`
+        })
+    );
 
-    // Fetch list of the chosen person's placements from the backend
-    const getPersonPlacements = async () => {
-        try {
-            console.log("placement.personId: ", placement.personId);
-            const res = await fetch(`http://localhost:3000/placements/${placement.personId}`);
-            if (!res.ok) {
-                throw new Error('Failed to load placements from backend');
-            }
-            const data = await res.json();
-            const options = data.map((p: Placement) =>
-            ({
-                value: JSON.stringify({ deskId: p.deskId, validFrom: formatDate(p.validFrom) }),
-                label: `Desk: ${p.deskId}, Valid from: ${formatDate(p.validFrom)}, Valid to: ${p.validTo === null ? null : formatDate(p.validTo)}`
-            }))
-            setPlacementOptions(options);
-            console.log("getPersonPlacements triggered");
-        } catch (err: any) {
-            console.log("Error")
-        }
-    };
-    // Updates if a new person is selected
-    useEffect(() => {
-        if (placement.personId) {
-            getPersonPlacements();
-        } else {
-            resetForm();
-        }
-    }, [placement.personId]);
+    // The list of the chosen person's placements to choose from in the Placement-Select component
+    const placementOptions = useSelectOptions<Placement>(
+        placement.personId ? `/placements/${placement.personId}/` : "",
+        (pl) => ({ 
+            value: JSON.stringify({ deskId: pl.deskId, validFrom: formatDate(pl.validFrom) }), 
+            label: `Desk: ${pl.deskId}, Valid from: ${formatDate(pl.validFrom)}, Valid to: ${pl.validTo === null ? null : formatDate(pl.validTo)}` 
+        })
+    );
 
     /** Helper function that defines behavior of form-component when placement is successfully updated */
     function success() {
@@ -104,7 +72,6 @@ export function UpdatePlacement(props: OffCanvasProps) {
     function resetForm() {
         setPlacement(emptyPlacement);
         setSelectedPlacement(null);
-        setPlacementOptions([]);
     }
 
     /**
@@ -120,12 +87,7 @@ export function UpdatePlacement(props: OffCanvasProps) {
                     headers: {
                         'Content-Type': 'application/json'
                     },
-                    body: JSON.stringify({
-                        PersonId: placement.personId,
-                        DeskId: placement.deskId,
-                        ValidFrom: placement.validFrom,
-                        ValidTo: placement.validTo
-                    })
+                    body: JSON.stringify(placement)
                 }
             );
             if (!res.ok) {
@@ -146,14 +108,10 @@ export function UpdatePlacement(props: OffCanvasProps) {
      * @param event Created event when a date is inputted in the form
      */
     const handleInputChange = (event: React.ChangeEvent<HTMLInputElement>) => {
-        let placementCopy = placement;
-        const name = event.target.name;
-        const value = event.target.value;
+        const {name, value} = event.target;
         if (name === "validTo") {
-            placementCopy.validTo = value + "-01";
+            setPlacement({...placement, validTo: value + "-01"});
         }
-
-        setPlacement(placementCopy);
         console.log("after valid to select: ", placement);
     }
 
@@ -161,7 +119,7 @@ export function UpdatePlacement(props: OffCanvasProps) {
     * Helper function to handle select input change the form
     * @param event Created event when an option is selected or cleared
     */
-    const handleSelectChange = (inputValue: SingleValue<PlacementOption>, actionMeta: ActionMeta<PlacementOption>) => {
+    const handleSelectChange = (inputValue: SingleValue<SelectOption>, actionMeta: ActionMeta<SelectOption>) => {
 
         // Handles if an option is selected
         if (actionMeta.action === 'select-option') {
@@ -174,7 +132,6 @@ export function UpdatePlacement(props: OffCanvasProps) {
                 const { deskId, validFrom } = JSON.parse(inputValue!.value);
                 setPlacement({...placement, deskId: deskId, validFrom: formatDate(validFrom)});
             }
-            getPersonPlacements();
         }
 
         // Handles if a select field is cleared
@@ -228,11 +185,12 @@ export function UpdatePlacement(props: OffCanvasProps) {
                         name="Placement"
                         onChange={handleSelectChange}
                         value={selectedPlacement}
+                        isDisabled={!placement.personId}
                     />
                 </GenericFormGroup>
 
                 <GenericFormGroup label="New valid to:" className="mb-3">
-                    <Form.Control type="month" name="validTo" onChange={handleInputChange} />
+                    <Form.Control type="month" name="validTo" onChange={handleInputChange} disabled={!placement.personId}/>
                 </GenericFormGroup>
 
                 <FormActions submitText="Update" onCancel={handleClose} />

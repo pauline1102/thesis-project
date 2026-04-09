@@ -1,6 +1,6 @@
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import Select, { type ActionMeta, type SingleValue } from 'react-select';
-import type { PlacementOption } from "src/types/PlacementOption";
+import type { SelectOption } from "src/types/SelectOption";
 import type { Person } from "@Shared/Person";
 import { Form } from "react-bootstrap";
 import '../../styles/Placement.css';
@@ -8,6 +8,7 @@ import type { OffCanvasProps } from "src/types/OffCanvasProps";
 import { GenericOffCanvas } from "../SidebarForm/OffCanvas";
 import { GenericFormGroup } from "../SidebarForm/FormGroup";
 import { FormActions } from "../SidebarForm/FormActions";
+import { useSelectOptions } from "../SidebarForm/useSelectOptions";
 
 
 const emptyPlaceholder: Person = {id: -1, fullname: ""};
@@ -25,26 +26,15 @@ export function DeletePlaceholder(props: OffCanvasProps) {
     const [isClearable] = useState(true);
     // Configuration for Select element - whether it's searchable or not
     const [isSearchable] = useState(true);
-    // The list of people to choose from in the People-Select component
-    const [placeholderOptions, setPlaceholderOptions] = useState<PlacementOption[]>();
 
-    // Fetch list of placeholders from the backend
-    const getPeople = async () => {
-        try {
-            const res = await fetch('http://localhost:3000/placeholders/');
-            if (!res.ok) {
-                throw new Error('Failed to load placeholders from backend');
-            }
-            const data = await res.json();
-            const options = data.map((p: Person) => ({ value: String(p.id), label: p.fullname }))
-            setPlaceholderOptions(options);
-        } catch (err: any) {
-            console.log("Error")
-        }
-    };
-    useEffect(() => {
-        getPeople();
-    }, [props.refreshKey]);
+   const placeholderOptions = useSelectOptions<Person>(
+        '/placeholders/', 
+        (p) => ({
+            value: String(p.id),
+            label: p.fullname,
+        }),
+        props.refreshKey
+    );
 
     /** Helper function that defines behavior of form-component when placeholder is successfully deleted */
     function success() {
@@ -95,7 +85,7 @@ export function DeletePlaceholder(props: OffCanvasProps) {
     * Helper function to handle select input change the form
     * @param event Created event when an option is selected or cleared
     */
-    const handleSelectChange = (inputValue: SingleValue<PlacementOption>, actionMeta: ActionMeta<PlacementOption>) => {
+    const handleSelectChange = (inputValue: SingleValue<SelectOption>, actionMeta: ActionMeta<SelectOption>) => {
 
         // Handles if an option is selected
         if (actionMeta.action === 'select-option') {

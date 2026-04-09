@@ -1,15 +1,16 @@
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import Select, { type ActionMeta, type SingleValue } from 'react-select';
 import { Form } from 'react-bootstrap';
 import type { Person } from "@Shared/Person";
 import type { Desk } from '@Shared/IDesk';
 import type { Placement } from '@Shared/Placement';
-import type { PlacementOption } from "src/types/PlacementOption";
+import type { SelectOption } from "src/types/SelectOption";
 import '../../styles/Placement.css';
 import type { OffCanvasProps } from "src/types/OffCanvasProps";
 import { GenericOffCanvas } from "../SidebarForm/OffCanvas";
 import { GenericFormGroup } from "../SidebarForm/FormGroup";
 import { FormActions } from "../SidebarForm/FormActions";
+import { useSelectOptions } from "../SidebarForm/useSelectOptions";
 
 // Empty placement - used as initial state and to reset placement state
 const emptyPlacement = { personId: "", deskId: "", validFrom: "", validTo: null };
@@ -25,47 +26,24 @@ export function AddPlacement(props: OffCanvasProps) {
     const [isClearable] = useState(true);
     // Configuration for Select element - whether it's searchable or not
     const [isSearchable] = useState(true);
-    // the list of people to choose from in the People-Select component
-    const [peopleOptions, setPeopleOptions] = useState<PlacementOption[]>();
-    // the list of desks to choose from in the Desks-Select component
-    const [deskOptions, setDeskOptions] = useState<PlacementOption[]>();
 
-    // Fetch people from the backend
-    const getPeople = async () => {
-        try {
-            const res = await fetch('http://localhost:3000/persons/');
-            if (!res.ok) {
-                throw new Error('Failed to load people from backend');
-            }
-            const data = await res.json();
-            const options = data.map((p: Person) => ({ value: String(p.id), label: p.fullname + (` (${p.ituusername || p.email || ""})`) }))
-            setPeopleOptions(options);
-        } catch (err: any) {
-            console.log("Error")
-        }
-    };
-    useEffect(() => {
-        getPeople();
-    }, []);
-
-    // Fetch list of desks from the backend
-    const getDesks = async () => {
-        try {
-            const res = await fetch(`${import.meta.env.VITE_API_URL}/desks/`);
-            if (!res.ok) {
-                throw new Error('Failed to load desks from backend');
-            }
-            const data = await res.json();
-            const options = data.map((d: Desk) => ({ value: d.id, label: d.id }))
-            setDeskOptions(options);
-        } catch (err: any) {
-            console.log("Error")
-        }
-    };
-    useEffect(() => {
-        getDesks();
-    }, []);
-
+    // the list of people to choose from in the People-Select component using the custom hook
+    const deskOptions = useSelectOptions<Desk>(
+        '/desks/', 
+        (d) => ({
+            value: d.id,
+            label: d.id
+        })
+    );
+     // the list of people to choose from in the People-Select component using the custom hook
+    const peopleOptions = useSelectOptions<Person>(
+        '/persons/', 
+        (p) => ({
+            value: String(p.id),
+            label: `${p.fullname} (${p.ituusername || p.email || ""})`
+        })
+    );
+    
     /** Helper function that defines behavior of form-component when placement is successfully added */ 
     function success() {
         // placement state is reset
@@ -96,12 +74,7 @@ export function AddPlacement(props: OffCanvasProps) {
                     headers: {
                         'Content-Type': 'application/json'
                     },
-                    body: JSON.stringify({
-                        personId: placement.personId,
-                        deskId: placement.deskId,
-                        validFrom: placement.validFrom,
-                        validTo: placement.validTo
-                    })
+                    body: JSON.stringify(placement)
                 }
             );
             if (!res.ok) {
@@ -174,22 +147,15 @@ export function AddPlacement(props: OffCanvasProps) {
      * Helper function to handle select input change the form
      * @param event Created event when an option is selected
      */
-    const handleSelectChange = (inputValue: SingleValue<PlacementOption>, actionMeta: ActionMeta<PlacementOption>) => {
-
-        console.log("inputValue: ", inputValue);
-        console.log(actionMeta.action);
+    const handleSelectChange = (inputValue: SingleValue<SelectOption>, actionMeta: ActionMeta<SelectOption>) => {
 
         if (actionMeta.action === 'select-option') {
-            let placementCopy = placement;
-
             if (actionMeta.name === "Person") {
-                placementCopy.personId = String(inputValue!.value);
+                setPlacement({...placement, personId: String(inputValue!.value)});
             }
             else if (actionMeta.name === "Desk") {
-                placementCopy.deskId = inputValue!.value;
+                setPlacement({...placement, deskId: inputValue!.value});
             }
-
-            setPlacement(placementCopy);
         }
     }
 
