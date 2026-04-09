@@ -2,15 +2,11 @@ import { useEffect, useState } from "react";
 import Select, { type ActionMeta, type SingleValue } from 'react-select';
 import type { PlacementOption } from "src/types/PlacementOption";
 import type { Person } from "@Shared/Person";
-import { Button, Form, Offcanvas, OffcanvasBody, OffcanvasHeader, OffcanvasTitle } from "react-bootstrap";
+import { Button, Form } from "react-bootstrap";
 import '../../styles/Placement.css';
+import type { OffCanvasProps } from "src/types/OffCanvasProps";
+import { GenericOffCanvas } from "../OffCanvas/OffCanvas";
 
-type DeletePlaceholderProps = {
-    show: boolean;
-    onHide: () => void;
-    onPlaceholderDeleted: () => void;
-    refreshKey: number;
-}
 
 const emptyPlaceholder: Person = {id: -1, fullname: ""};
 
@@ -19,7 +15,7 @@ const emptyPlaceholder: Person = {id: -1, fullname: ""};
  * @param props {@link DeletePlaceholderProps} 
  * @returns DeletePlaceholder component
  */
-export function DeletePlaceholder(props: DeletePlaceholderProps) {
+export function DeletePlaceholder(props: OffCanvasProps) {
     // States
     // Placeholder's personId
     const [placeholder, setPlaceholder] = useState<Person>(emptyPlaceholder);
@@ -55,7 +51,7 @@ export function DeletePlaceholder(props: DeletePlaceholderProps) {
         // Hides the form
         props.onHide();
         // Increments placements version --> triggers rerendering of Desks table
-        props.onPlaceholderDeleted();
+        props.onNewVersion();
         // Alerts user that the placement was successfully updated
         alert("Placeholder deleted");
     }
@@ -115,22 +111,12 @@ export function DeletePlaceholder(props: DeletePlaceholderProps) {
         props.onHide();
 
     }
-
-    return (
-        <Offcanvas
-            show={props.show}
-            onHide={props.onHide}
-            placement="end"
-            backdrop={false}
-            scroll={false}
-        >
-            <OffcanvasHeader>
-                <OffcanvasTitle>
-                    Delete a placeholder
-                </OffcanvasTitle>
-            </OffcanvasHeader>
-
-            <OffcanvasBody>
+    return(
+            <GenericOffCanvas
+                show={props.show}
+                onHide={props.onHide}
+                title={"Delete a placeholder"} 
+            >
                 <Form onSubmit={submitDeletion}>
                     <Form.Group className="mb-3">
                         <Form.Label> Placeholder to delete:<span className="text-danger">*</span> </Form.Label>
@@ -151,8 +137,6 @@ export function DeletePlaceholder(props: DeletePlaceholderProps) {
                         <Button className="formButton" onClick={handleClose}> Cancel </Button>
                     </Form.Group>
                 </Form>
-            </OffcanvasBody>
-
-        </Offcanvas>
+            </GenericOffCanvas>
     )
 }
