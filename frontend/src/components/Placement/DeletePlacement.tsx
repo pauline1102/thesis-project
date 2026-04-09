@@ -92,12 +92,7 @@ export function DeletePlacement(props: OffCanvasProps) {
                     headers: {
                         'Content-Type': 'application/json'
                     },
-                    body: JSON.stringify({
-                        PersonId: placement.personId,
-                        DeskId: placement.deskId,
-                        ValidFrom: placement.validFrom,
-                        ValidTo: placement.validTo
-                    })
+                    body: JSON.stringify(placement)
                 }
             );
             if (!res.ok) {
@@ -188,6 +183,7 @@ export function DeletePlacement(props: OffCanvasProps) {
                             name="Placement"
                             onChange={handleSelectChange}
                             value={selectedPlacement}
+                            isDisabled={!placement.personId}
                         />
                     </GenericFormGroup>
 
