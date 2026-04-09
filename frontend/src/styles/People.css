@@ -1,0 +1,13 @@
+.portraitTable{
+    margin: -1rem;
+    width: 42px;
+}
+
+
+.portraitTooltip{
+    width: 25em;
+    /* For MAKE IT PRETTY, please change border to match our colors hehe */
+    border: 5px solid black;
+    margin-bottom: 10%;
+    filter: drop-shadow(8px 8px 10px);
+}

@@ -9,6 +9,7 @@ export type Person = {
   departmentid?: string;
   email?: string;
   persontype?: string; 
+  portrait?: string; 
 }
 
 

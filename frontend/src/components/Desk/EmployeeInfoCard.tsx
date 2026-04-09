@@ -1,25 +1,28 @@
 import type {
     ITooltipParams
 } from 'ag-grid-community';
-import React, {
+import {
     useEffect, useState
 } from "react";
 import { Card } from 'react-bootstrap';
 import type { Person } from "@Shared/Person";
 import type { Position } from 'src/types/IPosition';
+import '../../styles/Desk.css'
 
 /**
  * Employee Information Card that appears when you hover over a person in the Desk Table
  */
-export const EmployeeInfoCard: React.FC<ITooltipParams> = (props: ITooltipParams) => {
-
+export function EmployeeInfoCard (props: ITooltipParams) {
+    // url for static serving of the portraits
+    // can maybe me changed, if we make an environment variable for the backend endpoints too
+    const baseImageUrl = "http://localhost:3000/portraits/";
     const [person, setPerson] = useState<Person>();
     const [positions, setPositions] = useState<Position[]>();
 
     // fetches a specific person by id from the database and sets the person-state
     const getPerson = async () => {
         try {
-            const res = await fetch(`http://localhost:3000/persons/${props.value}`);
+            const res = await fetch(`${import.meta.env.VITE_API_URL}/persons/${props.value}`);
             if (!res.ok) {
                 throw new Error('Failed to load placements from backend');
             }
@@ -33,7 +36,7 @@ export const EmployeeInfoCard: React.FC<ITooltipParams> = (props: ITooltipParams
     // fetches a person's positions (Professor, etc) and sets positions state
     const getPositionsForPerson = async () => {
         try {
-            const res = await fetch(`http://localhost:3000/positions/${props.value}`);
+            const res = await fetch(`${import.meta.env.VITE_API_URL}/positions/${props.value}`);
             if (!res.ok) {
                 throw new Error('Failed to load placements from backend');
             }
@@ -51,6 +54,12 @@ export const EmployeeInfoCard: React.FC<ITooltipParams> = (props: ITooltipParams
         }
     }, [props.value]);
     if (person) {
+        // checks if the person has a portrait, and if yes, it fetches the portrait from the backend
+        const image = (
+            (person.portrait !== null) ? 
+            <Card.Img className="portrait" src={baseImageUrl+(person.portrait)}/> : 
+            ''
+        );
         return (
             <>
                 <Card style={{ textAlign: "left", padding: "0" }}>
@@ -58,6 +67,7 @@ export const EmployeeInfoCard: React.FC<ITooltipParams> = (props: ITooltipParams
                     <Card.Body >
                         <Card.Subtitle className="text-muted "> {person?.ituusername} </Card.Subtitle>
                         <Card.Title> {person.fullname} </Card.Title> <br />
+                        {image}
                         <Card.Text >
                             <div> Email: <br /> {person.email || person.ituusername + "@itu.dk" || ''} </div> <br />
                             <div> Department: <br /> {person.departmentid} </div> <br />
