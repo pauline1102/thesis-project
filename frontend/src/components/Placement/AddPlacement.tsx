@@ -7,7 +7,7 @@ import type { Placement } from '@Shared/Placement';
 import type { PlacementOption } from "src/types/PlacementOption";
 import '../../styles/Placement.css';
 import type { OffCanvasProps } from "src/types/OffCanvasProps";
-import { GenericOffCanvas } from "../OffCanvas/OffCanvas";
+import { GenericOffCanvas } from "../SidebarForm/OffCanvas";
 
 /* type AddPlacementProps = {
     show: boolean;

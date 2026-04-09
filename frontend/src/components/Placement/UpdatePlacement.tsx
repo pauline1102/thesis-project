@@ -5,7 +5,7 @@ import type { Person } from "@Shared/Person";
 import { Button, Form, Offcanvas, OffcanvasBody, OffcanvasHeader, OffcanvasTitle } from "react-bootstrap";
 import '../../styles/Placement.css';
 import type { Placement } from "@Shared/Placement";
-import { GenericOffCanvas } from "../OffCanvas/OffCanvas";
+import { GenericOffCanvas } from "../SidebarForm/OffCanvas";
 import type { OffCanvasProps } from "src/types/OffCanvasProps";
 
 /**

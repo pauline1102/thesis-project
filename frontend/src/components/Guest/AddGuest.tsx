@@ -1,7 +1,7 @@
 import type { Person } from "@Shared/Person";
 import { useState } from "react";
 import { Button, Form } from "react-bootstrap";
-import { GenericOffCanvas } from "../OffCanvas/OffCanvas";
+import { GenericOffCanvas } from "../SidebarForm/OffCanvas";
 import type { OffCanvasProps } from "src/types/OffCanvasProps";
 
 
@@ -15,7 +15,6 @@ const emptyGuest = { id: -1, fullname: "", email: "", startdate: "", enddate: un
 export function AddGuest(props: OffCanvasProps) {
     // States
     const [guest, setGuest] = useState<Person>(emptyGuest);
-
     
     /** Helper function that defines behavior of form-component when a new guest is successfully added */ 
     function success() {

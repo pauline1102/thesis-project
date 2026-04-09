@@ -7,7 +7,7 @@ import '../../styles/Placement.css';
 import type { Placement } from "@Shared/Placement";
 import { DialogueBox } from "./DialogueBox";
 import type { OffCanvasProps } from "src/types/OffCanvasProps";
-import { GenericOffCanvas } from "../OffCanvas/OffCanvas";
+import { GenericOffCanvas } from "../SidebarForm/OffCanvas";
 
 /**
  * Helper function to format dates for backend readability

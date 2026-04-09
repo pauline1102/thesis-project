@@ -1,7 +1,7 @@
 import type { Person } from "@Shared/Person";
 import { useState } from "react";
 import { Button, Form } from "react-bootstrap";
-import { GenericOffCanvas } from "../OffCanvas/OffCanvas";
+import { GenericOffCanvas } from "../SidebarForm/OffCanvas";
 import type { OffCanvasProps } from "src/types/OffCanvasProps";
 
 const emptyPlaceholder = { id: -1, fullname: ""};
