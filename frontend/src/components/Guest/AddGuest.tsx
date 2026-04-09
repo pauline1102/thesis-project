@@ -1,12 +1,14 @@
 import type { Person } from "@Shared/Person";
 import { useState } from "react";
 import { Button, Form, Offcanvas, OffcanvasBody, OffcanvasHeader, OffcanvasTitle } from "react-bootstrap";
+import { GenericOffCanvas } from "../OffCanvas/OffCanvas";
+import type { OffCanvasProps } from "src/types/OffCanvasProps";
 
-type AddGuestProps = {
+/* type AddGuestProps = {
     show: boolean;
     onHide: () => void;
     onPlacementAdded: () => void;
-}
+} */
 
 const emptyGuest = { id: -1, fullname: "", email: "", startdate: "", enddate: undefined};
 
@@ -15,7 +17,7 @@ const emptyGuest = { id: -1, fullname: "", email: "", startdate: "", enddate: un
  * @param props {@link AddGuestProps} 
  * @returns AddGuest component
  */
-export function AddGuest(props: AddGuestProps) {
+export function AddGuest(props: OffCanvasProps) {
     // States
     const [guest, setGuest] = useState<Person>(emptyGuest);
 
@@ -26,7 +28,7 @@ export function AddGuest(props: AddGuestProps) {
         // hides the form
         props.onHide();
         // increments page version --> triggers rerendering of People table
-        props.onPlacementAdded();
+        props.onNewVersion();
         // Gives user information that placement was successfully added
         alert("New guest added");
     }
@@ -87,22 +89,13 @@ export function AddGuest(props: AddGuestProps) {
         setGuest(emptyGuest);
     }
 
-    return (
-        <Offcanvas
+    return(
+        <GenericOffCanvas
             show={props.show}
             onHide={props.onHide}
-            placement="end"
-            backdrop={false}
-            scroll={false}
+            title={"Add new guest"} 
         >
-            <OffcanvasHeader>
-                <OffcanvasTitle>
-                    Add new guest
-                </OffcanvasTitle>
-            </OffcanvasHeader>
-
-            <OffcanvasBody>
-                <Form onSubmit={submitNewGuest}>
+            <Form onSubmit={submitNewGuest}>
                     <Form.Group className="mb-3">
                         <Form.Label> Full name:<span className="text-danger">*</span>  </Form.Label>
                         <div>
@@ -131,7 +124,6 @@ export function AddGuest(props: AddGuestProps) {
                         <Button className="formButton" onClick={handleClose}> Cancel </Button>
                     </Form.Group>
                 </Form>
-            </OffcanvasBody>
-        </Offcanvas>
+        </GenericOffCanvas>
     )
 }
