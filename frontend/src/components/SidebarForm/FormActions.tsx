@@ -8,8 +8,8 @@ type FormActionProps = {
 export function FormActions(props: FormActionProps) {
     return (
         <FormGroup className="mb-3" id="formButtons">
-            <Button className="formButton" type="submit"> {props.submitText} </Button>
-            <Button className="formButton" onClick={props.onCancel}> Cancel </Button>
+            <Button className="formButton" variant="primary" type="submit"> {props.submitText} </Button>
+            <Button className="formButton" variant="secondary" onClick={props.onCancel}> Cancel </Button>
         </FormGroup>
     )
 }
