@@ -16,6 +16,13 @@ const PORT = 3000;
 app.use(express.json()); 
 app.use(cors());
 
+/**
+ * Serve the portraits on {baseurl (e.g. http://localhost:3000/)} "public"
+ * Since the portraits are saved in the subfolder "portraits", each portrait
+ * can be found at the url http://localhost:3000/portraits/<image_file_name>
+ */  
+app.use(express.static('public'));
+
 // Routes (Could be moved to folder /Routes for a more clean repo)
 app.use("/desks", deskRouter);
 app.use("/persons", personRouter);
@@ -25,6 +32,14 @@ app.use("/spaces", spaceRouter);
 app.use("/placeholders", placeholderRouter);
 app.use("/guests", guestRouter);
 
+/**
+ * "Catch all"-endpoint. If someone makes a request to an endpoint, we haven't defined,
+ * they get this response. 
+ * Source: https://expressjs.com/en/guide/migrating-5.html#path-syntax
+ */
+app.all("/*splat", (req, res) => {
+  res.status(404).send("<div>404 Not Found</div>");
+});
 
 app.listen(PORT, () => {
     console.log("Example app listening on port", PORT); 

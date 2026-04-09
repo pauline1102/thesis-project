@@ -1,5 +1,6 @@
 import type {
     ColDef,
+    ITooltipParams,
 } from 'ag-grid-community';
 import { AllCommunityModule } from 'ag-grid-community';
 import { AgGridProvider, AgGridReact } from 'ag-grid-react';
@@ -12,7 +13,10 @@ import {
 } from "ag-grid-community";
 import type { Person } from '@Shared/Person';
 import DepartmentRenderer from './DepartmentRenderer';
+import PortraitRenderer from './PortraitRenderer';
 import type { DeskTableProps } from 'src/types/DeskTableProps';
+import '../../styles/People.css';
+import { PortraitTooltip } from './PortraitTooltip';
 
 // Configuration for AG Grid
 const modules = [AllCommunityModule, TextEditorModule, TooltipModule];
@@ -34,6 +38,7 @@ const createColumnMap = () => {
 
 // List of columns of the People table
 const columns = [
+    "portrait", 
     "fullname",
     "ituusername",
     "hoursperweek",
@@ -52,27 +57,41 @@ const columns = [
 function PeopleTable({ refreshKey }: DeskTableProps) {
     const [rowData, setRowData] = useState<Person[]>([]);
     const columnsMap = createColumnMap();
+
+    // Column for displaying Employee portraits with PortraitTooltip for enlarged portrait
+    const portraitColumn: ColDef<Person> = {
+        field: 'portrait',
+        headerName: '',
+        pinned: "left",
+        cellRenderer: PortraitRenderer, 
+        initialWidth: 42,
+        tooltipValueGetter: (p: ITooltipParams) => p.value,
+        tooltipComponent: PortraitTooltip
+    }
     const columnDefs: ColDef<Person>[] = columns.map((col) => ({
         field: col as keyof Person,
         headerName: columnsMap.get(col),
         pinned: (col === 'fullname') ? "left" : undefined,
-        cellRenderer: (col === 'departmenthead') ? DepartmentRenderer : undefined
+        cellRenderer: (col === 'departmenthead') ? DepartmentRenderer : undefined,
     }));
     const [colDefs] = useState<ColDef<Person>[]>(
-        columnDefs
+        // ... notation spreads array (iterable) into individual elements
+        [portraitColumn, ...columnDefs]
     );
 
     // Fetch list of people from backend
     const getPeople = async () => {
         try {
-            const res = await fetch("http://localhost:3000/persons/");
+            const res = await fetch(`${import.meta.env.VITE_API_URL}/persons/`);
             if (!res.ok) {
                 throw new Error('Failed to load people from backend');
             }
             const people: Person[] = await res.json();
             people.map((person) => {
-                if (person.persontype === "Employee") person.email = person.ituusername + "@itu.dk";
-            })
+                if (person.persontype === "Employee") {
+                    person.email = person.ituusername + "@itu.dk"
+                };
+            }); 
             setRowData(people);
         } catch (error) {
             console.log(error);
@@ -90,6 +109,7 @@ function PeopleTable({ refreshKey }: DeskTableProps) {
                         // ref={gridRef}
                         rowData={rowData}
                         columnDefs={colDefs}
+                        tooltipShowDelay={500}
                     />
                 </div>
             </AgGridProvider>

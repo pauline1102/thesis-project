@@ -34,7 +34,7 @@ export function AddGuest(props: AddGuestProps) {
     async function submitNewGuest(event: React.SubmitEvent): Promise<void> {
         event.preventDefault();
            try {
-            const res = await fetch(`http://localhost:3000/guests/`,
+            const res = await fetch(`${import.meta.env.VITE_API_URL}/guests/`,
                 {
                     method: 'POST',
                     headers: {

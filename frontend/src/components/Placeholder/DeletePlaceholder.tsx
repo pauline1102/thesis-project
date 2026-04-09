@@ -33,7 +33,7 @@ export function DeletePlaceholder(props: DeletePlaceholderProps) {
     // Fetch list of placeholders from the backend
     const getPeople = async () => {
         try {
-            const res = await fetch('http://localhost:3000/placeholders/');
+            const res = await fetch(`${import.meta.env.VITE_API_URL}/placeholders/`);
             if (!res.ok) {
                 throw new Error('Failed to load placeholders from backend');
             }
@@ -70,7 +70,7 @@ export function DeletePlaceholder(props: DeletePlaceholderProps) {
 
         if (approved) {
             try {
-                const res = await fetch(`http://localhost:3000/placeholders/${placeholder.id}`,
+                const res = await fetch(`${import.meta.env.VITE_API_URL}/placeholders/${placeholder.id}`,
                     {
                         method: 'DELETE',
                         headers: {

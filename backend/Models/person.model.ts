@@ -8,7 +8,7 @@ import type { Placement } from "../../Shared/Placement";
  */
 export async function getAllPeople(): Promise<Person[]> {
   const result = await pool.query<Person>(
-    `SELECT p.Id, p.FullName, e.ItuUsername, e.HoursPerWeek, CONCAT(e.StartDate, g.StartDate) AS StartDate, CONCAT(e.EndDate, g.EndDate) AS EndDate, e.DepartmentHead, e.DepartmentId, g.Email,
+    `SELECT p.Id, p.FullName, e.ItuUsername, e.HoursPerWeek, CONCAT(e.StartDate, g.StartDate) AS StartDate, CONCAT(e.EndDate, g.EndDate) AS EndDate, e.DepartmentHead, e.DepartmentId, g.Email, e.Portrait,
     CASE 
     WHEN e.ItuUsername IS NOT NULL THEN 'Employee'
     WHEN g.PersonId IS NOT NULL THEN 'Guest'
@@ -30,7 +30,7 @@ ORDER BY p.Id; `
  */
 export async function getPerson(id: string): Promise<Person>{
   const result = await pool.query<Person>(
-    `SELECT p.Id, p.FullName, e.ItuUsername, e.HoursPerWeek, CONCAT(e.StartDate, g.StartDate) AS StartDate, CONCAT(e.EndDate, g.EndDate) AS EndDate, e.DepartmentHead, e.DepartmentId, g.Email, po.Position, 
+    `SELECT p.Id, p.FullName, e.ItuUsername, e.HoursPerWeek, CONCAT(e.StartDate, g.StartDate) AS StartDate, CONCAT(e.EndDate, g.EndDate) AS EndDate, e.DepartmentHead, e.DepartmentId, g.Email, po.Position, e.Portrait,
 CASE 
     WHEN e.ItuUsername IS NOT NULL THEN 'Employee'
     WHEN g.PersonId IS NOT NULL THEN 'Guest'

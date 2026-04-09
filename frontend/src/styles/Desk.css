@@ -17,3 +17,9 @@ label {
     padding-right: 5px;
     margin-left: -6px;
 }
+
+.portrait{
+    width: 8em;
+    border-radius: 90%;
+    margin-bottom: 10%;
+}
