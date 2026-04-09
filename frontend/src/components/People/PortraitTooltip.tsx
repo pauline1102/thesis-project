@@ -12,6 +12,6 @@ export function PortraitTooltip(props: ITooltipParams){
     // some of baseurl can be replaced by global env variable, if/when introduced
     const baseUrl = 'http://localhost:3000/portraits/';
     return (
-        <img className="portraitTooltip" src={baseUrl+props.value}/>
+        <img className="portraitTooltip" src={baseUrl+props.value} alt="Employee portrait"/>
     );
 }

@@ -57,7 +57,7 @@ export function EmployeeInfoCard (props: ITooltipParams) {
         // checks if the person has a portrait, and if yes, it fetches the portrait from the backend
         const image = (
             (person.portrait !== null) ? 
-            <Card.Img className="portrait" src={baseImageUrl+(person.portrait)}/> : 
+            <Card.Img className="portrait" src={baseImageUrl+(person.portrait)} alt="Employee portrait"/> : 
             ''
         );
         return (
