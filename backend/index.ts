@@ -9,6 +9,7 @@ import { spaceRouter } from "./Routes/space.route";
 
 import { placeholderRouter } from "./Routes/placeholder.route";
 import { guestRouter } from "./Routes/guest.route";
+import { userRouter } from "./Routes/login.route";
 
 const app = express(); 
 const PORT = 3000; 
@@ -31,6 +32,7 @@ app.use("/positions", positionRouter);
 app.use("/spaces", spaceRouter);
 app.use("/placeholders", placeholderRouter);
 app.use("/guests", guestRouter);
+app.use("/login", userRouter)
 
 /**
  * "Catch all"-endpoint. If someone makes a request to an endpoint, we haven't defined,
