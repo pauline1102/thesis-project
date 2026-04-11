@@ -34,18 +34,29 @@ export function AddGuest(props: AddGuestProps) {
     async function submitNewGuest(event: React.SubmitEvent): Promise<void> {
         event.preventDefault();
            try {
+            const token = localStorage.getItem('token')
+            if(!token) {
+                alert(`You are not logged in`);
+                return; 
+            }
             const res = await fetch(`${import.meta.env.VITE_API_URL}/guests/`,
                 {
                     method: 'POST',
                     headers: {
-                        'Content-Type': 'application/json'
+                        'Content-Type': 'application/json',
+                        'Authorization': `Bearer ${token}`
                     },
                     body: JSON.stringify(guest)
                 }
             );
+            if(res.status === 401){
+                const data = await res.json();
+                alert(`YOU ARE NOT LOGGED IN: ${data.message}`)
+                return;
+            }
             if (!res.ok) {
                 const data = await res.json();
-                alert(data.error);
+                alert(data.error.message);
                 return;
             }
             success();

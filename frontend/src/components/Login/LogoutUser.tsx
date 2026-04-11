@@ -5,6 +5,7 @@ export function LogoutUser(){
     const {setUser} = useContext(AuthContext); 
     function logout(){
         setUser(null); 
+        localStorage.removeItem('token'); 
     }
     return (
     <div>

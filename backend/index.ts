@@ -10,9 +10,17 @@ import { spaceRouter } from "./Routes/space.route";
 import { placeholderRouter } from "./Routes/placeholder.route";
 import { guestRouter } from "./Routes/guest.route";
 import { userRouter } from "./Routes/login.route";
+import dotenv from 'dotenv';
+import path from "path";
+import { authenticateToken } from "middleware/authMiddleware";
 
 const app = express(); 
 const PORT = 3000; 
+
+const env = process.env.NODE_ENV || 'development'; 
+dotenv.config({
+  path: path.resolve(__dirname, `../../.env.${env}`)
+});
 
 app.use(express.json()); 
 app.use(cors());
@@ -44,7 +52,7 @@ app.all("/*splat", (req, res) => {
 });
 
 app.listen(PORT, () => {
-    console.log("Example app listening on port", PORT); 
+    console.log(`${env} app listening on port: ${PORT}`); 
 })
 
 // Tester

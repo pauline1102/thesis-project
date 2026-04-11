@@ -5,7 +5,7 @@ import { ErrorMessage, Field, Form, Formik, type FormikHelpers } from 'formik';
 import { AuthContext } from '../../App';
 import { useNavigate } from 'react-router';
 
-const initialValues = {
+const initialValues:User = {
     email: '',
     password_hash: ''
 };
@@ -15,7 +15,7 @@ export function LoginForm() {
     const {setUser} = auth; 
 
 
-    async function handleLogin(values: User, { setSubmitting, resetForm, setFieldError }: FormikHelpers<User>) {
+    async function handleLogin(values: User, { setSubmitting, resetForm, setFieldError, setFieldTouched }: FormikHelpers<User>) {
   
         setSubmitting(true);
         console.log(values); 
@@ -33,9 +33,11 @@ export function LoginForm() {
                 console.log(message);
                 if (message.includes("Email")) {
                     setFieldError("email", message); 
+                    setFieldTouched("email", true, false);
                 }
                 if (message.includes("password")) {
-                    setFieldError("password", message); 
+                    setFieldError("password_hash", message); 
+                    setFieldTouched("password_hash", true, false);
                 }
                
                 return; 
@@ -43,7 +45,10 @@ export function LoginForm() {
             }
 
             //const user = (await res.json()) as User; 
-            setUser(data); 
+            console.log(`logged in token data: ${data.token}`);
+            console.log(`logged in user data: ${data.user}`);
+            setUser(data.user); 
+            localStorage.setItem('token', data.token);
             resetForm(); 
             navigate("/desks/");
         } catch (error) {
@@ -61,7 +66,7 @@ export function LoginForm() {
             onSubmit={handleLogin}
         >
             {({isSubmitting}) => (
-                <Form noValidate>
+                <Form>
                     <div>
                         <label htmlFor='email' className='form-label'>Email</label>
                         <Field name='email' type='email' className='form-control'/>
