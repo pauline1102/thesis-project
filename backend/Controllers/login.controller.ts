@@ -40,7 +40,7 @@ export async function loginUser(req: Request, res: Response): Promise<void> {
           expiresIn: '1h'
         });
         console.log(userDB);
-        res.status(200).json({ message: "Login successful", token: token, user: userDB })
+        res.status(200).json({ message: "Login successful", token: token })
       } else {
         console.log('Password is incorrect.');
         res.status(401).json({message: 'Invalid password'});

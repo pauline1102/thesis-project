@@ -6,14 +6,15 @@ import PeoplePage from "./pages/PeoplePage";
 import DeskPage from "./pages/DeskPage";
 import NavBar from "./components/NavBar";
 import { HomePage } from "./pages/HomePage";
-import { createContext, useState } from "react";
+import { createContext, useEffect, useState } from "react";
 import type { AuthContextType } from "./types/AuthContextType";
 import type { User } from "@Shared/User";
+import { jwtDecode } from "jwt-decode";
 
 
 export const AuthContext = createContext<AuthContextType>({
-  user: null, 
-  setUser: () => {}
+  user: null,
+  setUser: () => { }
 });
 
 /**
@@ -22,19 +23,43 @@ export const AuthContext = createContext<AuthContextType>({
 
  */
 function App() {
-  const [user, setUser] = useState<User | null>(null); 
+  const [user, setUser] = useState<User | null>(null);
+  const [loading, setLoading] = useState(true); // Added a loading state!
+
+  useEffect(() => {
+    const initializeAuth = () => {
+      const token = localStorage.getItem('token');
+      
+      if (token) {
+        try {
+          const decoded: User = jwtDecode(token);
+          setUser(decoded); 
+        } catch (error) {
+          console.error("Invalid token found", error);
+          localStorage.removeItem('token');
+        }
+      }
+      
+      setLoading(false); 
+    };
+
+    initializeAuth();
+  }, []); 
+
+  // Don't render the app until we know if the user is logged in or not
+  if (loading) return <p>Loading...</p>;
 
   return (
-    <AuthContext.Provider value = {{user, setUser}}>
+    <AuthContext.Provider value={{ user, setUser }}>
       <div>
         <BrowserRouter basename="/~mpthesis/">
           <NavBar />
-           <div style={{ paddingTop: "40px" }}> 
-          <Routes>
-            <Route path="/" element={<HomePage/>}/>
-            <Route path="/people/" element={<PeoplePage />} />
-            <Route path="/desks/" element={<DeskPage />} />
-          </Routes>
+          <div style={{ paddingTop: "40px" }}>
+            <Routes>
+              <Route path="/" element={<HomePage />} />
+              <Route path="/people/" element={<PeoplePage />} />
+              <Route path="/desks/" element={<DeskPage />} />
+            </Routes>
           </div>
         </BrowserRouter>
       </div>
