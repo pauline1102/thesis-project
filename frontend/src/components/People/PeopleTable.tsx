@@ -38,7 +38,6 @@ const createColumnMap = () => {
 
 // List of columns of the People table
 const columns = [
-    "portrait", 
     "fullname",
     "ituusername",
     "hoursperweek",
@@ -70,6 +69,7 @@ function PeopleTable({ refreshKey }: DeskTableProps) {
     }
     const columnDefs: ColDef<Person>[] = columns.map((col) => ({
         field: col as keyof Person,
+        filter: true,
         headerName: columnsMap.get(col),
         pinned: (col === 'fullname') ? "left" : undefined,
         cellRenderer: (col === 'departmenthead') ? DepartmentRenderer : undefined,
