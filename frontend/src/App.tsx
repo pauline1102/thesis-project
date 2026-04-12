@@ -8,8 +8,10 @@ import NavBar from "./components/NavBar";
 import { HomePage } from "./pages/HomePage";
 import { createContext, useEffect, useState } from "react";
 import type { AuthContextType } from "./types/AuthContextType";
-import type { User } from "@Shared/User";
 import { jwtDecode } from "jwt-decode";
+import type { UserPayload } from "@Shared/UserPayload";
+import type { Token } from "@Shared/Token";
+import { Loading } from "./components/Login/Loading";
 
 
 export const AuthContext = createContext<AuthContextType>({
@@ -23,16 +25,21 @@ export const AuthContext = createContext<AuthContextType>({
 
  */
 function App() {
-  const [user, setUser] = useState<User | null>(null);
+  const [user, setUser] = useState<UserPayload | null>(null);
   const [loading, setLoading] = useState(true); // Added a loading state!
 
+  function logout(){
+        setUser(null); 
+        localStorage.removeItem('token'); 
+    };
   useEffect(() => {
     const initializeAuth = () => {
       const token = localStorage.getItem('token');
       
       if (token) {
         try {
-          const decoded: User = jwtDecode(token);
+          const decoded: Token = jwtDecode(token);
+          if (decoded.exp * 1000 < Date.now()) logout();
           setUser(decoded); 
         } catch (error) {
           console.error("Invalid token found", error);
@@ -47,7 +54,7 @@ function App() {
   }, []); 
 
   // Don't render the app until we know if the user is logged in or not
-  if (loading) return <p>Loading...</p>;
+  if (loading) return <Loading/>;
 
   return (
     <AuthContext.Provider value={{ user, setUser }}>

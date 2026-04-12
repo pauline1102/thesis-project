@@ -5,6 +5,7 @@ import { ErrorMessage, Field, Form, Formik, type FormikHelpers } from 'formik';
 import { AuthContext } from '../../App';
 import { useNavigate } from 'react-router';
 import { jwtDecode } from "jwt-decode";
+import { type UserPayload } from '@Shared/UserPayload';
 
 const initialValues: User = {
     email: '',
@@ -13,7 +14,7 @@ const initialValues: User = {
 export function LoginForm() {
     const navigate = useNavigate();
     const auth = useContext(AuthContext);
-    const { setUser } = auth;
+    const { user, setUser } = auth;
 
 
     async function handleLogin(values: User, { setSubmitting, resetForm, setFieldError }: FormikHelpers<User>) {
@@ -41,10 +42,10 @@ export function LoginForm() {
                 return;
             }
 
-
+            console.log(data);
             const token = data.token;
-            const decodedUser: User = jwtDecode(token);
-            setUser(decodedUser);
+            const decodedUser: UserPayload = jwtDecode(token);
+            setUser({ ...user, email: decodedUser.email });
             localStorage.setItem('token', token);
             resetForm();
             navigate("/desks/");
@@ -64,26 +65,29 @@ export function LoginForm() {
             onSubmit={handleLogin}
         >
             {({ isSubmitting }) => (
-                <Form>
-                    <div>
-                        <label htmlFor='email' className='form-label'>Email</label>
-                        <Field name='email' type='email' className='form-control' required />
+                    <Form className='loginform'>
+                        <div>
+                            <div>
+                                <label htmlFor='email' className='form-label'>Email</label>
+                                <Field name='email' type='email' className='form-control' required />
 
-                        <div className='text-danger'>
-                            {/* Doens't work atm :( */}
-                            <ErrorMessage name='email' />
+                                <div className='text-danger'>
+                                    {/* Doens't work atm :( */}
+                                    <ErrorMessage name='email' />
+                                </div>
+                            </div>
+                            <div>
+                                <label htmlFor='password_hash' className='form-label'>Password</label>
+                                <Field type='password' name='password_hash' className='form-control' required />
+                                <div className='text-danger'>
+                                    {/* Doens't work atm :( */}
+                                    <ErrorMessage name='password_hash' />
+                                </div>
+                            </div>
+
                         </div>
-                    </div>
-                    <div>
-                        <label htmlFor='password_hash' className='form-label'>Password</label>
-                        <Field name='password_hash' className='form-control' required />
-                        <div className='text-danger'>
-                            {/* Doens't work atm :( */}
-                            <ErrorMessage name='password_hash' />
-                        </div>
-                    </div>
-                    <button type='submit' disabled={isSubmitting}>{isSubmitting ? 'Logging in...' : 'Login'}</button>
-                </Form>
+                        <button className="login-button-form" type='submit' disabled={isSubmitting}>{isSubmitting ? 'Logging in...' : 'Login'}</button>
+                    </Form>
             )}
 
 

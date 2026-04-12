@@ -1,6 +1,6 @@
-import type { User } from "@Shared/User"
+import type { UserPayload } from "@Shared/UserPayload";
 
 export type AuthContextType = {
-    user: User | null; 
-    setUser: React.Dispatch<React.SetStateAction<User|null>>; 
+    user: UserPayload | null; 
+    setUser: React.Dispatch<React.SetStateAction<UserPayload|null>>; 
 }
