@@ -23,3 +23,17 @@ label {
     border-radius: 90%;
     margin-bottom: 10%;
 }
+#searchBarMain{
+    position-anchor: inherit;
+}
+
+#search{
+    margin-left: 10px;
+}
+#search-icon {
+    margin-right: 10px;
+}
+
+#search-input{
+    background: transparent;
+}

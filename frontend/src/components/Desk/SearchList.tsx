@@ -1,8 +1,9 @@
 import type { Person } from "@Shared/Person";
+import { ListGroup, Overlay, Popover, PopoverBody } from "react-bootstrap";
 
 interface ListProps {
   input: string;
-  people: Person[]; 
+  people: Person[];
 };
 
 /**
@@ -10,17 +11,27 @@ interface ListProps {
  * @param param0 {@link ListProps} - Input and people. Used to filter the people data.
  * @returns SearchList component
  */
-export function SearchList ({ input, people }: ListProps)  {
+export function SearchList({ input, people }: ListProps) {
+  
   const filteredData = people.filter((person) => {
     if (input === '') return;
     else {
-      return person.fullname?.toLowerCase().includes(input); 
+      return person.fullname?.toLowerCase().includes(input) || person.ituusername?.toLowerCase().includes(input);
     }
-  }); 
+  });
   return (
-    <ul style={{height: '50px'}}>
-      {filteredData.map((item, index) =>
-        <li key={index}> {item.ituusername}, {item.fullname} </li>)}
-    </ul>
+    <Overlay target={document.getElementById("search-input")} show={input !== '' && filteredData.length !== 0} placement="bottom">
+      <Popover>
+        <PopoverBody>
+
+
+          <ListGroup variant="flush">
+            {filteredData.map((item, index) =>
+              <ListGroup.Item key={index}><strong>{item.fullname}</strong> {(item.ituusername) ? `(${item.ituusername})` : `(${item.persontype})`} </ListGroup.Item>
+            )}
+          </ListGroup>
+        </PopoverBody>
+      </Popover>
+    </Overlay>
   )
 }
