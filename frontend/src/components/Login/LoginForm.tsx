@@ -6,18 +6,18 @@ import { AuthContext } from '../../App';
 import { useNavigate } from 'react-router';
 import { jwtDecode } from "jwt-decode";
 
-const initialValues:User = {
+const initialValues: User = {
     email: '',
     password_hash: ''
 };
 export function LoginForm() {
-    const navigate = useNavigate(); 
+    const navigate = useNavigate();
     const auth = useContext(AuthContext);
-    const {setUser} = auth; 
+    const { setUser } = auth;
 
 
-    async function handleLogin(values: User, { setSubmitting, resetForm, setFieldError, setFieldTouched }: FormikHelpers<User>) {
-  
+    async function handleLogin(values: User, { setSubmitting, resetForm, setFieldError }: FormikHelpers<User>) {
+
         setSubmitting(true);
         //console.log(values); 
         try {
@@ -27,35 +27,34 @@ export function LoginForm() {
                 body: JSON.stringify(values),
             });
 
-            const data = await res.json(); 
+            const data = await res.json();
             if (!res.ok) {
-                const message = data.message || ""; 
-                if (message.includes("Email")) {
-                    setFieldError("email", message); 
-                    setFieldTouched("email", true, false);
+                const message: string = data.message;
+                if (message.includes("User")) {
+                    setFieldError('email', message);
+                    return;
                 }
-                if (message.includes("password")) {
-                    setFieldError("password_hash", message); 
-                    setFieldTouched("password_hash", true, false);
+                if (message.includes("Invalid password")) {
+                    setFieldError("password_hash", message);
+                    return;
                 }
-               
-                return; 
+                return;
             }
 
-            
+
             const token = data.token;
-            const decodedUser:User = jwtDecode(token);
-            setUser(decodedUser); 
+            const decodedUser: User = jwtDecode(token);
+            setUser(decodedUser);
             localStorage.setItem('token', token);
-            resetForm(); 
+            resetForm();
             navigate("/desks/");
 
         } catch (error) {
-            console.log(error); 
+            console.log(error);
         } finally {
-             setSubmitting(false);
+            setSubmitting(false);
         }
-       
+
     };
 
 
@@ -64,29 +63,30 @@ export function LoginForm() {
             initialValues={initialValues}
             onSubmit={handleLogin}
         >
-            {({isSubmitting}) => (
+            {({ isSubmitting }) => (
                 <Form>
                     <div>
                         <label htmlFor='email' className='form-label'>Email</label>
-                        <Field name='email' type='email' className='form-control'/>
+                        <Field name='email' type='email' className='form-control' required />
+
                         <div className='text-danger'>
                             {/* Doens't work atm :( */}
-                            <ErrorMessage name='email'/>
+                            <ErrorMessage name='email' />
                         </div>
                     </div>
                     <div>
-                        <label htmlFor='password' className='form-label'>Password</label>
-                        <Field name='password_hash' className='form-control'/>
-                        <div>
+                        <label htmlFor='password_hash' className='form-label'>Password</label>
+                        <Field name='password_hash' className='form-control' required />
+                        <div className='text-danger'>
                             {/* Doens't work atm :( */}
-                            <ErrorMessage name='password_hash'/>
+                            <ErrorMessage name='password_hash' />
                         </div>
                     </div>
                     <button type='submit' disabled={isSubmitting}>{isSubmitting ? 'Logging in...' : 'Login'}</button>
                 </Form>
             )}
 
-            
+
         </Formik>
     );
 };

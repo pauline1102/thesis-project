@@ -7,6 +7,7 @@ import jwt from 'jsonwebtoken';
 import dotenv from 'dotenv';
 import path from "path";
 import { UserPayload } from "middleware/UserPayload";
+import { error } from "console";
 
 const env = process.env.NODE_ENV || 'development'; 
 dotenv.config({

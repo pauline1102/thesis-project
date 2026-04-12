@@ -12,7 +12,6 @@ import { guestRouter } from "./Routes/guest.route";
 import { userRouter } from "./Routes/login.route";
 import dotenv from 'dotenv';
 import path from "path";
-import { authenticateToken } from "middleware/authMiddleware";
 
 const app = express(); 
 const PORT = 3000; 
