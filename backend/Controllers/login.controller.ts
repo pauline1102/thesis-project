@@ -19,9 +19,7 @@ export async function loginUser(req: Request, res: Response): Promise<void> {
 
   try {
     const user: User = req.body; 
-    console.log("user", user);
     const userDB: User | null = await model.getUser(user);
-    console.log("userDB", userDB);
 
     if(userDB === undefined) {
         res.status(401).json({message: "User not found"}); 
