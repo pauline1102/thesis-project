@@ -12,7 +12,7 @@ type DeletePlaceholderProps = {
     refreshKey: number;
 }
 
-const emptyPlaceholder: Person = {id: -1, fullname: ""};
+const emptyPlaceholder: Person = { id: -1, fullname: "" };
 
 /**
  * DeletePlaceholder form component - used to delete a placeholder
@@ -80,7 +80,11 @@ export function DeletePlaceholder(props: DeletePlaceholderProps) {
                 );
                 if (!res.ok) {
                     const data = await res.json();
-                    alert(data.error);
+                    if (res.status === 404) {
+                        alert("Couldn't find the chosen placeholder, please refresh the page and try again");
+                    } else {
+                        alert(data.error ?? "Failed to delete placeholder");
+                    }
                     return;
                 }
                 success();
@@ -103,7 +107,7 @@ export function DeletePlaceholder(props: DeletePlaceholderProps) {
         if (actionMeta.action === 'select-option') {
             if (actionMeta.name === "Placeholder") {
                 const id = Number(inputValue!.value);
-                setPlaceholder({id: id, fullname: inputValue!.label});
+                setPlaceholder({ id: id, fullname: inputValue!.label });
             }
         }
     }

@@ -136,7 +136,7 @@ export function DeletePlacement(props: DeletePlacementProps) {
             if (!res.ok) {
                 const data = await res.json();
                 if (res.status === 404) {
-                    alert("This placement no longer exists, please refresh the page");
+                    alert("Couldn't find the chosen placement, please refresh the page and try again");
                 } else {
                     alert(data.error ?? "Failed to delete placement");
                 }

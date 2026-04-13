@@ -49,8 +49,8 @@ export async function deletePlaceholder(req: Request, res: Response): Promise<vo
         res.status(200).json(personId);
     } catch (error) {
         if (error instanceof Error) {
-            console.log(error);
-            res.status(400).send(error.message);
+            const status = error.message === "Placeholder not found" ? 404 : 400;
+            res.status(status).json({ error: error.message });
         } else {
             res.status(400).send("Unknown error occurred");
         }
