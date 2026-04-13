@@ -1,0 +1,27 @@
+import type { OffCanvasProps } from "src/types/OffCanvasProps";
+import { Offcanvas, OffcanvasBody, OffcanvasHeader, OffcanvasTitle } from 'react-bootstrap';
+
+
+export function GenericOffCanvas(props: Partial<OffCanvasProps>) {
+    return (
+        <Offcanvas 
+            show={props.show}
+            onHide={props.onHide}
+            placement="end"
+            backdrop={false}
+            scroll={false}
+        > 
+
+            <OffcanvasHeader>
+                <OffcanvasTitle>
+                    {props.title}
+                </OffcanvasTitle>
+            </OffcanvasHeader>
+            
+            <OffcanvasBody>
+                    {props.children}
+            </OffcanvasBody>
+
+        </Offcanvas>
+    )
+}
