@@ -33,7 +33,7 @@ export function AddPlaceholder(props: OffCanvasProps) {
     async function submitNewPlaceholder(event: React.SubmitEvent): Promise<void> {
         event.preventDefault();
            try {
-            const res = await fetch(`http://localhost:3000/placeholders/`,
+            const res = await fetch(`${import.meta.env.VITE_API_URL}/placeholders/`,
                 {
                     method: 'POST',
                     headers: {

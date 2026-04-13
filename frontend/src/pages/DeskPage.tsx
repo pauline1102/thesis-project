@@ -106,7 +106,7 @@ function DeskPage() {
      return (
     <>
 
-      <Container fluid className="custom-border" style={{ height: 650 }}>
+      <Container fluid style={{ height: 650 }}>
         <Row className="align-items-start mb-1" style={{ height: '10%' }}>
           <Col>
             <h1 className="mb-0">Desks</h1>
@@ -126,7 +126,7 @@ function DeskPage() {
           <MonthRangeInput show={showRangeInput} target={target} handleNewDate={updateRange} handleClose={()=> setShowRangeInput(!showRangeInput)} startDate={startDate} endDate={endDate}/>
         </Row>
         <Row style={{ height: '90%' }}>
-          <Col className="custom-border2" > <DesksTable refreshKey={modal.version} viewMonths={months}/> </Col>
+          <Col > <DesksTable refreshKey={modal.version} viewMonths={months}/> </Col>
         </Row>
       </Container>
       <div>

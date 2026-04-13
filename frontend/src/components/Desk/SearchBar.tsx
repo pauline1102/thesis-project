@@ -14,7 +14,7 @@ function SearchBar() {
   // fetches people from the backend and sets the people state
   const getPeople = async () => {
     try {
-      const res = await fetch('http://localhost:3000/persons/');
+      const res = await fetch(`${import.meta.env.VITE_API_URL}/persons/`);
       if(!res.ok){
         throw new Error('Failed to load people from backend');
       }

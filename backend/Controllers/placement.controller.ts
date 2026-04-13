@@ -77,8 +77,7 @@ export async function addPlacement(req: Request, res: Response): Promise<void> {
  */
 export async function updatePlacement(req: Request, res: Response): Promise<void> {
     try {
-        const placement: Placement = req.body;
-        console.log("controller: ", placement);
+        const placement: Placement1 = req.body;
         await model.updatePlacement(placement);
         res.status(200).json(placement);
     } catch (error) {

@@ -32,8 +32,8 @@ export function AddGuest(props: OffCanvasProps) {
 
     async function submitNewGuest(event: React.SubmitEvent): Promise<void> {
         event.preventDefault();
-        try {
-            const res = await fetch(`http://localhost:3000/guests/`,
+           try {
+            const res = await fetch(`${import.meta.env.VITE_API_URL}/guests/`,
                 {
                     method: 'POST',
                     headers: {

@@ -117,22 +117,30 @@ export function DesksTable({ refreshKey, viewMonths }: TableProps) {
             {
                 field: 'id', headerName: 'Desk', pinned: 'left', flex: 0,
                 // This tells AG Grid to calculate width based on content
-                initialWidth: 80,
-                suppressSizeToFit: true
+                initialWidth: 100,
+                suppressSizeToFit: true,
+                filter: true
             },
             {
                 field: 'space', headerName: 'Space', pinned: 'left', flex: 0,
                 // This tells AG Grid to calculate width based on content
-                initialWidth: 80,
-                suppressSizeToFit: true
+                initialWidth: 100,
+                suppressSizeToFit: true,
+                filter: true
             },
-            { field: 'dep', headerName: 'Department', pinned: 'left' }
+            { 
+                field: 'dep', 
+                headerName: 'Department', 
+                pinned: 'left',
+                filter: true
+            }
         ];
 
         const monthCols: ColDef<IRow>[] = viewMonths.map((date: Date) => ({
             field: formatMonth(date),
             headerName: formatDate(date),
             enableCellChangeFlash: true,
+            filter: true,
             tooltipComponent: EmployeeInfoCard,
             tooltipValueGetter: (p: ITooltipParams) => p.value,
 
@@ -143,7 +151,7 @@ export function DesksTable({ refreshKey, viewMonths }: TableProps) {
 
     // 2. Fetch static desks once
     useEffect(() => {
-        fetch(`http://localhost:3000/desks/deskinfo/`).then(r => r.json()).then(setDesks);
+        fetch(`${import.meta.env.VITE_API_URL}/desks/deskinfo/`).then(r => r.json()).then(setDesks);
     }, []); // empty dependency array
 
     // 3. Fetch Placements when months change
@@ -151,7 +159,7 @@ export function DesksTable({ refreshKey, viewMonths }: TableProps) {
         // format from and to dates for query
         const from = formatMonth(viewMonths[0]);
         const to = formatMonth(viewMonths[viewMonths.length - 1]);
-        fetch(`http://localhost:3000/placements/range?validFrom=${from}&validTo=${to}`)
+        fetch(`${import.meta.env.VITE_API_URL}/placements/range?validFrom=${from}&validTo=${to}`)
             .then(r => r.json())
             .then(setPlacements);
     }, [viewMonths, refreshKey]);
