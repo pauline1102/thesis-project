@@ -117,22 +117,30 @@ export function DesksTable({ refreshKey, viewMonths }: DeskTableProps) {
             {
                 field: 'id', headerName: 'Desk', pinned: 'left', flex: 0,
                 // This tells AG Grid to calculate width based on content
-                initialWidth: 80,
-                suppressSizeToFit: true
+                initialWidth: 100,
+                suppressSizeToFit: true,
+                filter: true
             },
             {
                 field: 'space', headerName: 'Space', pinned: 'left', flex: 0,
                 // This tells AG Grid to calculate width based on content
-                initialWidth: 80,
-                suppressSizeToFit: true
+                initialWidth: 100,
+                suppressSizeToFit: true,
+                filter: true
             },
-            { field: 'dep', headerName: 'Department', pinned: 'left' }
+            { 
+                field: 'dep', 
+                headerName: 'Department', 
+                pinned: 'left',
+                filter: true
+            }
         ];
 
         const monthCols: ColDef<IRow>[] = viewMonths.map((date: Date) => ({
             field: formatMonth(date),
             headerName: formatDate(date),
             enableCellChangeFlash: true,
+            filter: true,
             tooltipComponent: EmployeeInfoCard,
             tooltipValueGetter: (p: ITooltipParams) => p.value,
 
