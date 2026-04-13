@@ -20,7 +20,7 @@ FULL JOIN Guest g ON p.Id = g.PersonId
 FULL JOIN Employee e ON p.Id = e.PersonId
 ORDER BY p.Id; `
   );
-  return result.rows; 
+  return result.rows;
 }
 
 /**
@@ -28,7 +28,7 @@ ORDER BY p.Id; `
  * @param id An ituusername/fullname/email depending on person type
  * @returns A {@link Person} object
  */
-export async function getPerson(id: string): Promise<Person>{
+export async function getPerson(id: string): Promise<Person> {
   const result = await pool.query<Person>(
     `SELECT p.Id, p.FullName, e.ItuUsername, e.HoursPerWeek, CONCAT(e.StartDate, g.StartDate) AS StartDate, CONCAT(e.EndDate, g.EndDate) AS EndDate, e.DepartmentHead, e.DepartmentId, g.Email, po.Position, e.Portrait,
 CASE 
@@ -44,7 +44,7 @@ FULL JOIN Positions po ON e.ItuUsername = po.ItuUsername
 WHERE e.ItuUsername = $1 OR (p.FullName = $1 AND ph.id IS NOT NULL) OR g.email = $1
 ORDER BY p.Id; `, [id],
   );
-  return result.rows[0]; 
+  return result.rows[0];
 }
 
 /**
@@ -52,8 +52,8 @@ ORDER BY p.Id; `, [id],
  * @param potentialPlacement The potential placement specifying personId and time period
  * @returns True if the person is available in the potential placement's time period
  */
-export async function isPersonAvailable(potentialPlacement: Placement): Promise<boolean>{
-  const {deskId, personId, validFrom, validTo}: Placement = potentialPlacement; 
+export async function isPersonAvailable(potentialPlacement: Placement): Promise<boolean> {
+  const { deskId, personId, validFrom, validTo }: Placement = potentialPlacement;
   //console.log("isDeskAvailable", DeskId, ValidTo, ValidFrom); 
   const conflict = await pool.query(`SELECT Placement.PersonId, Placement.ValidFrom, Placement.ValidTo
 FROM Placement
@@ -67,8 +67,34 @@ AND (
 
 )
 ORDER BY Placement.ValidFrom;`, [personId, validFrom, validTo],)
-    console.log("Conflict person? ", conflict.rowCount === 0)
-    console.log(conflict.rows); 
-  return conflict.rowCount === 0; 
+  console.log("Conflict person? ", conflict.rowCount === 0)
+  console.log(conflict.rows);
+  return conflict.rowCount === 0;
 };
 
+type Placement1 = {
+  PersonId: string;
+  DeskId?: string;
+  ValidFrom: string;
+  ValidTo: string | null;
+}
+/**
+ * Queries if a person is available in a given time period excluding a specific placement
+ * @param potentialPlacement The potential placement specifying personId and time period
+ * @returns True if the person is available in the potential placement's time period
+ */
+export async function isPersonAvailableUpdate(potentialPlacement: Placement1): Promise<boolean> {
+  const { DeskId, PersonId, ValidFrom, ValidTo }: Placement1 = potentialPlacement;
+  console.log("isDeskAvailable", DeskId, ValidTo, ValidFrom); 
+  const conflict = await pool.query(
+    `SELECT PersonId, ValidFrom, ValidTo
+      FROM Placement
+      WHERE PersonId = $1
+      AND ValidFrom != $2  
+      AND ValidFrom <= $3  
+      AND (ValidTo >= $2 OR ValidTo IS NULL)  
+      ORDER BY ValidFrom`, [PersonId, ValidFrom, ValidTo],)
+  console.log("Conflict person? ", conflict.rowCount === 0)
+  console.log(conflict.rows);
+  return conflict.rowCount === 0;
+};

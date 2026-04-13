@@ -1,8 +1,8 @@
 import { Request, Response } from "express";
 import * as model from "../Models/placement.model";
 import { Placement } from "../../Shared/Placement";
-import { isDeskAvailable } from "../Models/desk.model";
-import { isPersonAvailable } from "../Models/person.model";
+import { isDeskAvailable, isDeskAvailableUpdate } from "../Models/desk.model";
+import { isPersonAvailable, isPersonAvailableUpdate } from "../Models/person.model";
 
 /**
  * Retrieves all placements in a given time period
@@ -71,16 +71,36 @@ export async function addPlacement(req: Request, res: Response): Promise<void> {
 
 /**
  * Updates a placement
- * @param req.body The placement to be updated
+ * @param req.body The placement to be updated with the new validTo value
  * @returns 200 with an updated {@link Placement} object on success
+ * @returns 409 with an error message on conflict
  * @returns 400 with an error message on failure
  */
 export async function updatePlacement(req: Request, res: Response): Promise<void> {
     try {
         const placement: Placement1 = req.body;
-        await model.updatePlacement(placement);
-        res.status(200).json(placement);
+        console.log("Update controller: ", placement)
+        // Checks if the desk and person is available in the given time period
+        const deskAvailable = await isDeskAvailableUpdate(placement);
+        const personAvailable = await isPersonAvailableUpdate(placement);
+        
+        if (!deskAvailable) {
+            res.status(409).json({ error: 'Desk is not available in that time period' });
+            return;
+        }
+        if (!personAvailable && !req.body.overrideWarning) {
+            res.status(409).json({
+                warning: true,
+                message: 'Person already has a desk in this time period',
+                requiresConfirmation: true
+            });
+            return;
+        }
+
+        const assignment = await model.updatePlacement(placement);
+        res.status(200).json(assignment);
     } catch (error) {
+        console.log("Caught error:", error); 
         if (error instanceof Error) {
             res.status(400).send(error.message);
         } else {

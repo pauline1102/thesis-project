@@ -113,6 +113,10 @@ export function UpdatePlacement(props: UpdatePlacementProps) {
      */
     async function submitUpdate(event: React.SubmitEvent): Promise<void> {
         event.preventDefault();
+        if (placement.validTo !== null && placement.validFrom > placement.validTo) {
+            alert("Valid from is later than Valid to");
+            return;
+        }
         try {
             const res = await fetch(`${import.meta.env.VITE_API_URL}/placements/`,
                 {
@@ -130,6 +134,18 @@ export function UpdatePlacement(props: UpdatePlacementProps) {
             );
             if (!res.ok) {
                 const data = await res.json();
+                // if Person in the placement already has a desk in the given timeperiod, 
+                // the user is asked to confirm the current placement
+                if (data.requiresConfirmation) {
+                    const approved = window.confirm(data.message);
+
+                    if (approved) {
+                        // if user approves the placement, submitWithOverride is called, that updates placements as usual
+                        await submitWithOverride();
+                    }
+                    return;
+                }
+                console.log(data.error);
                 alert(data.error);
                 return;
             }
@@ -138,6 +154,26 @@ export function UpdatePlacement(props: UpdatePlacementProps) {
             console.log("Error updating placement");
         } finally {
             console.log("updatePlacement triggered");
+        }
+    }
+
+    async function submitWithOverride() {
+        const res = await fetch(`${import.meta.env.VITE_API_URL}/placements/`, {
+            method: 'PATCH',
+            headers: {
+                'Content-Type': 'application/json'
+            },
+            body: JSON.stringify({
+                PersonId: placement.personId,
+                DeskId: placement.deskId,
+                ValidFrom: placement.validFrom,
+                ValidTo: placement.validTo,
+                overrideWarning: true
+            })
+        });
+        if (res.ok) {
+            console.log(res.body);
+            success();
         }
     }
 
