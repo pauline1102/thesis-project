@@ -5,7 +5,7 @@ import type { Person } from "@Shared/Person";
 import Offcanvas from 'react-bootstrap/Offcanvas';
 import type { Desk } from '@Shared/IDesk';
 import type { Placement } from '@Shared/Placement';
-import type { PlacementOption } from "src/types/PlacementOption";
+import type { PlacementOption } from "../../types/PlacementOption";
 import '../../styles/Placement.css';
 
 type AddPlacementProps = {
