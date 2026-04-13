@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import Select, { type ActionMeta, type SingleValue } from 'react-select';
-import type { PlacementOption } from "src/types/PlacementOption";
+import type { PlacementOption } from "../../types/PlacementOption";
 import type { Person } from "@Shared/Person";
 import { Button, Form, Offcanvas, OffcanvasBody, OffcanvasHeader, OffcanvasTitle } from "react-bootstrap";
 import '../../styles/Placement.css';
@@ -91,7 +91,7 @@ export function DeletePlacement(props: DeletePlacementProps) {
         }
     }, [placement.personId]);
 
-    
+
 
     /** Helper function that defines behavior of form-component when placement is successfully updated */
     function success() {
@@ -117,7 +117,7 @@ export function DeletePlacement(props: DeletePlacementProps) {
      * @param event Created event when the submit button is clicked
      */
     async function submitDelete(): Promise<void> {
-        setShowDelTask(false); 
+        setShowDelTask(false);
         try {
             const res = await fetch(`${import.meta.env.VITE_API_URL}/placements/`,
                 {
@@ -134,7 +134,12 @@ export function DeletePlacement(props: DeletePlacementProps) {
                 }
             );
             if (!res.ok) {
-                alert(res.statusText);
+                const data = await res.json();
+                if (res.status === 404) {
+                    alert("This placement no longer exists, please refresh the page");
+                } else {
+                    alert(data.error ?? "Failed to delete placement");
+                }
                 return;
             }
             success();
@@ -192,7 +197,7 @@ export function DeletePlacement(props: DeletePlacementProps) {
         resetForm();
     }
 
-    function handleOpenModal(event:React.SubmitEvent){
+    function handleOpenModal(event: React.SubmitEvent) {
         event.preventDefault();
         setShowDelTask(true);
     }
@@ -213,7 +218,7 @@ export function DeletePlacement(props: DeletePlacementProps) {
                 </OffcanvasHeader>
 
                 <OffcanvasBody>
-{/* submitDelete */}
+                    {/* submitDelete */}
                     <Form onSubmit={handleOpenModal}>
                         <Form.Group className="mb-3">
                             <Form.Label> Employee:<span className="text-danger">*</span> </Form.Label>
@@ -241,18 +246,19 @@ export function DeletePlacement(props: DeletePlacementProps) {
                                 name="Placement"
                                 onChange={handleSelectChange}
                                 value={selectedPlacement}
+                                isDisabled={!placement.personId}
                             />
                         </Form.Group>
 
                         <Form.Group className="mb-3" id="formButtons">
                             <Button className="formButton" variant="primary" type="submit"> Delete </Button>
-                            <Button className="formButton" variant="secondary"onClick={handleClose}> Cancel </Button>
+                            <Button className="formButton" variant="secondary" onClick={handleClose}> Cancel </Button>
                         </Form.Group>
                     </Form>
                 </OffcanvasBody>
 
             </Offcanvas>
-            <DialogueBox show={showDelTask} onHide={() => setShowDelTask(false)} onPlacementDeleted={submitDelete}/>
+            <DialogueBox show={showDelTask} onHide={() => setShowDelTask(false)} onPlacementDeleted={submitDelete} />
         </div>
 
     )

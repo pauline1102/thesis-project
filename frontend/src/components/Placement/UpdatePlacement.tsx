@@ -287,12 +287,13 @@ export function UpdatePlacement(props: UpdatePlacementProps) {
                             name="Placement"
                             onChange={handleSelectChange}
                             value={selectedPlacement}
+                            isDisabled={!placement.personId}
                         />
                     </Form.Group>
                     
                         <Form.Group className="mb-3">
                             <Form.Label> New valid to:<span className="text-danger">*</span> </Form.Label> <br />
-                            <input type="month" name="validTo" onChange={handleInputChange} />
+                            <input type="month" name="validTo" onChange={handleInputChange} disabled={!placement.personId}/>
                         </Form.Group>
                    
                     <Form.Group className="mb-3" id="formButtons">
