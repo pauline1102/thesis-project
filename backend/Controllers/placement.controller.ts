@@ -148,7 +148,8 @@ export async function deletePlacement(req: Request, res: Response): Promise<void
         res.status(200).json(placement);
     } catch (error) {
         if (error instanceof Error) {
-            res.status(404).send(error.message);
+            const status = error.message === "Placement not found" ? 404 : 400;
+            res.status(status).json({ error: error.message });
         } else {
             res.status(400).send("Unknown error occurred");
         }
