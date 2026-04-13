@@ -1,16 +1,15 @@
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import Select, { type ActionMeta, type SingleValue } from 'react-select';
-import type { PlacementOption } from "src/types/PlacementOption";
+import type { SelectOption } from "src/types/SelectOption";
 import type { Person } from "@Shared/Person";
-import { Button, Form, Offcanvas, OffcanvasBody, OffcanvasHeader, OffcanvasTitle } from "react-bootstrap";
+import { Form } from "react-bootstrap";
 import '../../styles/Placement.css';
+import type { OffCanvasProps } from "src/types/OffCanvasProps";
+import { GenericOffCanvas } from "../SidebarForm/OffCanvas";
+import { GenericFormGroup } from "../SidebarForm/FormGroup";
+import { FormActions } from "../SidebarForm/FormActions";
+import { useSelectOptions } from "../SidebarForm/useSelectOptions";
 
-type DeletePlaceholderProps = {
-    show: boolean;
-    onHide: () => void;
-    onPlaceholderDeleted: () => void;
-    refreshKey: number;
-}
 
 const emptyPlaceholder: Person = { id: -1, fullname: "" };
 
@@ -19,7 +18,7 @@ const emptyPlaceholder: Person = { id: -1, fullname: "" };
  * @param props {@link DeletePlaceholderProps} 
  * @returns DeletePlaceholder component
  */
-export function DeletePlaceholder(props: DeletePlaceholderProps) {
+export function DeletePlaceholder(props: OffCanvasProps) {
     // States
     // Placeholder's personId
     const [placeholder, setPlaceholder] = useState<Person>(emptyPlaceholder);
@@ -27,26 +26,15 @@ export function DeletePlaceholder(props: DeletePlaceholderProps) {
     const [isClearable] = useState(true);
     // Configuration for Select element - whether it's searchable or not
     const [isSearchable] = useState(true);
-    // The list of people to choose from in the People-Select component
-    const [placeholderOptions, setPlaceholderOptions] = useState<PlacementOption[]>();
 
-    // Fetch list of placeholders from the backend
-    const getPeople = async () => {
-        try {
-            const res = await fetch(`${import.meta.env.VITE_API_URL}/placeholders/`);
-            if (!res.ok) {
-                throw new Error('Failed to load placeholders from backend');
-            }
-            const data = await res.json();
-            const options = data.map((p: Person) => ({ value: String(p.id), label: p.fullname }))
-            setPlaceholderOptions(options);
-        } catch (err: any) {
-            console.log("Error")
-        }
-    };
-    useEffect(() => {
-        getPeople();
-    }, [props.refreshKey]);
+   const placeholderOptions = useSelectOptions<Person>(
+        '/placeholders/', 
+        (p) => ({
+            value: String(p.id),
+            label: p.fullname,
+        }),
+        props.refreshKey
+    );
 
     /** Helper function that defines behavior of form-component when placeholder is successfully deleted */
     function success() {
@@ -55,7 +43,7 @@ export function DeletePlaceholder(props: DeletePlaceholderProps) {
         // Hides the form
         props.onHide();
         // Increments placements version --> triggers rerendering of Desks table
-        props.onPlaceholderDeleted();
+        props.onNewVersion();
         // Alerts user that the placement was successfully updated
         alert("Placeholder deleted");
     }
@@ -101,7 +89,7 @@ export function DeletePlaceholder(props: DeletePlaceholderProps) {
     * Helper function to handle select input change the form
     * @param event Created event when an option is selected or cleared
     */
-    const handleSelectChange = (inputValue: SingleValue<PlacementOption>, actionMeta: ActionMeta<PlacementOption>) => {
+    const handleSelectChange = (inputValue: SingleValue<SelectOption>, actionMeta: ActionMeta<SelectOption>) => {
 
         // Handles if an option is selected
         if (actionMeta.action === 'select-option') {
@@ -119,25 +107,14 @@ export function DeletePlaceholder(props: DeletePlaceholderProps) {
         props.onHide();
 
     }
-
-    return (
-        <Offcanvas
-            show={props.show}
-            onHide={props.onHide}
-            placement="end"
-            backdrop={false}
-            scroll={false}
-        >
-            <OffcanvasHeader>
-                <OffcanvasTitle>
-                    Delete a placeholder
-                </OffcanvasTitle>
-            </OffcanvasHeader>
-
-            <OffcanvasBody>
+    return(
+            <GenericOffCanvas
+                show={props.show}
+                onHide={props.onHide}
+                title={"Delete a placeholder"} 
+            >
                 <Form onSubmit={submitDeletion}>
-                    <Form.Group className="mb-3">
-                        <Form.Label> Placeholder to delete:<span className="text-danger">*</span> </Form.Label>
+                    <GenericFormGroup label="Placeholder to delete:" required className="mb-3">
                         <Select
                             className="basic-select"
                             classNamePrefix="select"
@@ -148,15 +125,9 @@ export function DeletePlaceholder(props: DeletePlaceholderProps) {
                             name="Placeholder"
                             onChange={handleSelectChange}
                         />
-                    </Form.Group>
-
-                    <Form.Group className="mb-3" id="formButtons">
-                        <Button className="formButton" type="submit"> Submit </Button>
-                        <Button className="formButton" onClick={handleClose}> Cancel </Button>
-                    </Form.Group>
+                    </GenericFormGroup>
+                    <FormActions submitText="Delete" onCancel={handleClose} />
                 </Form>
-            </OffcanvasBody>
-
-        </Offcanvas>
+            </GenericOffCanvas>
     )
 }

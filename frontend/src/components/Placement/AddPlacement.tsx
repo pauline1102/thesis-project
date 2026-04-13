@@ -1,18 +1,16 @@
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import Select, { type ActionMeta, type SingleValue } from 'react-select';
-import { Button, Form, OffcanvasBody, OffcanvasHeader, OffcanvasTitle } from 'react-bootstrap';
+import { Form } from 'react-bootstrap';
 import type { Person } from "@Shared/Person";
-import Offcanvas from 'react-bootstrap/Offcanvas';
 import type { Desk } from '@Shared/IDesk';
 import type { Placement } from '@Shared/Placement';
-import type { PlacementOption } from "../../types/PlacementOption";
+import type { SelectOption } from "../../types/SelectOption";
 import '../../styles/Placement.css';
-
-type AddPlacementProps = {
-    show: boolean;
-    onHide: () => void;
-    onPlacementAdded: () => void;
-}
+import type { OffCanvasProps } from "../../types/OffCanvasProps";
+import { GenericOffCanvas } from "../SidebarForm/OffCanvas";
+import { GenericFormGroup } from "../SidebarForm/FormGroup";
+import { FormActions } from "../SidebarForm/FormActions";
+import { useSelectOptions } from "../SidebarForm/useSelectOptions";
 
 // Empty placement - used as initial state and to reset placement state
 const emptyPlacement = { personId: "", deskId: "", validFrom: "", validTo: null };
@@ -22,53 +20,30 @@ const emptyPlacement = { personId: "", deskId: "", validFrom: "", validTo: null 
  * @param props {@link AddPlacementProps} 
  * @returns AddPlacement component
  */
-export function AddPlacement(props: AddPlacementProps) {
+export function AddPlacement(props: OffCanvasProps) {
     const [placement, setPlacement] = useState<Placement>(emptyPlacement);
     // Configuration for Select element - whether it's clearable or not
     const [isClearable] = useState(true);
     // Configuration for Select element - whether it's searchable or not
     const [isSearchable] = useState(true);
-    // the list of people to choose from in the People-Select component
-    const [peopleOptions, setPeopleOptions] = useState<PlacementOption[]>();
-    // the list of desks to choose from in the Desks-Select component
-    const [deskOptions, setDeskOptions] = useState<PlacementOption[]>();
 
-    // Fetch people from the backend
-    const getPeople = async () => {
-        try {
-            const res = await fetch(`${import.meta.env.VITE_API_URL}/persons/`);
-            if (!res.ok) {
-                throw new Error('Failed to load people from backend');
-            }
-            const data = await res.json();
-            const options = data.map((p: Person) => ({ value: String(p.id), label: p.fullname + (` (${p.ituusername || p.email || ""})`) }))
-            setPeopleOptions(options);
-        } catch (err: any) {
-            console.log("Error")
-        }
-    };
-    useEffect(() => {
-        getPeople();
-    }, []);
-
-    // Fetch list of desks from the backend
-    const getDesks = async () => {
-        try {
-            const res = await fetch(`${import.meta.env.VITE_API_URL}/desks/`);
-            if (!res.ok) {
-                throw new Error('Failed to load desks from backend');
-            }
-            const data = await res.json();
-            const options = data.map((d: Desk) => ({ value: d.id, label: d.id }))
-            setDeskOptions(options);
-        } catch (err: any) {
-            console.log("Error")
-        }
-    };
-    useEffect(() => {
-        getDesks();
-    }, []);
-
+    // the list of people to choose from in the People-Select component using the custom hook
+    const deskOptions = useSelectOptions<Desk>(
+        '/desks/', 
+        (d) => ({
+            value: d.id,
+            label: d.id
+        })
+    );
+     // the list of people to choose from in the People-Select component using the custom hook
+    const peopleOptions = useSelectOptions<Person>(
+        '/persons/', 
+        (p) => ({
+            value: String(p.id),
+            label: `${p.fullname} (${p.ituusername || p.email || ""})`
+        })
+    );
+    
     /** Helper function that defines behavior of form-component when placement is successfully added */ 
     function success() {
         // placement state is reset
@@ -76,7 +51,7 @@ export function AddPlacement(props: AddPlacementProps) {
         // hides the form
         props.onHide();
         // increments placements version --> triggers rerendering of Desks table
-        props.onPlacementAdded();
+        props.onNewVersion();
         // Gives user information that placement was successfully added
         alert("Placement added");
     }
@@ -99,12 +74,7 @@ export function AddPlacement(props: AddPlacementProps) {
                     headers: {
                         'Content-Type': 'application/json'
                     },
-                    body: JSON.stringify({
-                        personId: placement.personId,
-                        deskId: placement.deskId,
-                        validFrom: placement.validFrom,
-                        validTo: placement.validTo
-                    })
+                    body: JSON.stringify(placement)
                 }
             );
             if (!res.ok) {
@@ -159,44 +129,33 @@ export function AddPlacement(props: AddPlacementProps) {
      * @param event Created event when a date is inputted in the form
      */
     const handleInputChange = (event: React.ChangeEvent<HTMLInputElement>) => {
-        let placementCopy = placement;
-        const name = event.target.name;
-        const value = event.target.value;
+
+        const {name, value} = event.target;
+    
         if (name === "validFrom") {
-            placementCopy.validFrom = value + "-01";
-            console.log(placementCopy);
+            setPlacement({...placement, validFrom: value + "-01"});            
         }
         else if (name === "validTo") {
             // OBS value === null or '' ?? 
-            placementCopy.validTo = value === null ? null : value + "-01";
-            console.log(placementCopy);
+            const newValidTo = value === null ? null : value + "-01";
+            setPlacement({...placement, validTo: newValidTo});
         }
-
-        setPlacement(placementCopy);
         console.log(placement);
-
     }
 
     /** 
      * Helper function to handle select input change the form
      * @param event Created event when an option is selected
      */
-    const handleSelectChange = (inputValue: SingleValue<PlacementOption>, actionMeta: ActionMeta<PlacementOption>) => {
-
-        console.log("inputValue: ", inputValue);
-        console.log(actionMeta.action);
+    const handleSelectChange = (inputValue: SingleValue<SelectOption>, actionMeta: ActionMeta<SelectOption>) => {
 
         if (actionMeta.action === 'select-option') {
-            let placementCopy = placement;
-
             if (actionMeta.name === "Person") {
-                placementCopy.personId = String(inputValue!.value);
+                setPlacement({...placement, personId: String(inputValue!.value)});
             }
             else if (actionMeta.name === "Desk") {
-                placementCopy.deskId = inputValue!.value;
+                setPlacement({...placement, deskId: inputValue!.value});
             }
-
-            setPlacement(placementCopy);
         }
     }
 
@@ -208,24 +167,14 @@ export function AddPlacement(props: AddPlacementProps) {
         setPlacement(emptyPlacement);
     }
 
-    return (
-        <Offcanvas
-            show={props.show}
-            onHide={props.onHide}
-            placement="end"
-            backdrop={false}
-            scroll={false}
-        >
-            <OffcanvasHeader>
-                <OffcanvasTitle>
-                    Add Placement
-                </OffcanvasTitle>
-            </OffcanvasHeader>
-
-            <OffcanvasBody>
+    return(
+            <GenericOffCanvas
+                show={props.show}
+                onHide={props.onHide}
+                title={"Add placement"} 
+            >
                 <Form onSubmit={submitNewPlacement}>
-                    <Form.Group className="mb-3">
-                        <Form.Label> Employee:<span className="text-danger">*</span> </Form.Label>
+                    <GenericFormGroup label="Employee:" required className="mb-3">
                         <Select
                             className="basic-select"
                             classNamePrefix="select"
@@ -236,10 +185,9 @@ export function AddPlacement(props: AddPlacementProps) {
                             name="Person"
                             onChange={handleSelectChange}
                         />
-                    </Form.Group>
-
-                    <Form.Group className="mb-3">
-                        <Form.Label> Desk:<span className="text-danger">*</span> </Form.Label>
+                    </GenericFormGroup>
+                    
+                    <GenericFormGroup label="Desk:" required className="mb-3">
                         <Select
                             className="basic-select"
                             classNamePrefix="select"
@@ -250,24 +198,21 @@ export function AddPlacement(props: AddPlacementProps) {
                             name="Desk"
                             onChange={handleSelectChange}
                         />
-                    </Form.Group>
-                    <div id="dates">
-                        <Form.Group className="mb-3">
-                            <Form.Label> Valid from:<span className="text-danger">*</span> </Form.Label> <br />
-                            <input type="month" name="validFrom" required={true} onChange={handleInputChange} />
-                        </Form.Group>
+                    </GenericFormGroup>
 
-                        <Form.Group className="mb-3">
-                            <Form.Label> Valid to: </Form.Label><br />
-                            <input type="month" name="validTo" onChange={handleInputChange} />
-                        </Form.Group>
+                    <div id="dates">
+                        <GenericFormGroup label="Valid from:" required className="mb-3">
+                            <Form.Control type="month" name="validFrom" required={true} onChange={handleInputChange} />
+                        </GenericFormGroup>
+                        
+                        <GenericFormGroup label="Valid to:" className="mb-3">
+                            <Form.Control type="month" name="validTo" onChange={handleInputChange} />
+                        </GenericFormGroup>
                     </div>
-                    <Form.Group className="mb-3" id="formButtons">
-                        <Button className="formButton" type="submit"> Submit </Button>
-                        <Button className="formButton" onClick={handleClose}> Cancel </Button>
-                    </Form.Group>
+
+                    <FormActions submitText="Add" onCancel={handleClose}/>
+
                 </Form>
-            </OffcanvasBody>
-        </Offcanvas>
+            </GenericOffCanvas>
     )
 }

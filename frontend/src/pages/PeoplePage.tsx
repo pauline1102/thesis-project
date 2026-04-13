@@ -30,17 +30,17 @@ function PeoplePage() {
           <Col xs="auto" className="d-flex align-items-start gap-2">
             <Button onClick={() => setaddPlaceholderShow(true)}> Add placeholder </Button>
             <Button onClick={() => setDeletePlaceholderShow(true)}> Delete placeholder </Button>
-            <Button onClick={() => setaddGuestShow(true)}> Add new guest</Button>
+            <Button onClick={() => setaddGuestShow(true)}> Add guest</Button>
           </Col>
         </Row>
         <Row style={{ height: '90%' }}>
-          <PeopleTable refreshKey={pageVersion} />
+          <PeopleTable refreshKey={pageVersion}/>
         </Row>
       </Container>
       <div>
-        < AddPlaceholder show={addPlaceholderShow} onHide={() => setaddPlaceholderShow(false)} onPlaceholderAdded={handlePageVersion} />
-        < DeletePlaceholder show={deletePlaceholderShow} onHide={()=> setDeletePlaceholderShow(false)} onPlaceholderDeleted={handlePageVersion} refreshKey={pageVersion} />
-        < AddGuest show={addGuestShow} onHide={() => setaddGuestShow(false)} onPlacementAdded={handlePageVersion} />
+        < AddPlaceholder show={addPlaceholderShow} onHide={() => setaddPlaceholderShow(false)} onNewVersion={handlePageVersion} />
+        < DeletePlaceholder show={deletePlaceholderShow} onHide={()=> setDeletePlaceholderShow(false)} onNewVersion={handlePageVersion} refreshKey={pageVersion} />
+        < AddGuest show={addGuestShow} onHide={() => setaddGuestShow(false)} onNewVersion={handlePageVersion} />
       </div>
     </>
   );
