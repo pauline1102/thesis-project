@@ -5,6 +5,7 @@ import { BrowserRouter, Routes, Route } from "react-router-dom";
 import PeoplePage from "./pages/PeoplePage";
 import DeskPage from "./pages/DeskPage";
 import NavBar from "./components/NavBar";
+import NavBarITU from "./components/NavBar";
 
 /**
  * Handles the routing between pages for the app
@@ -17,7 +18,7 @@ function App() {
     <>
       <div>
         <BrowserRouter basename="/~mpthesis">
-          <NavBar />
+          <NavBarITU />
            <div style={{ paddingTop: "40px" }}> 
           <Routes>
             <Route path="/"/>
