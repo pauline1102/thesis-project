@@ -8,9 +8,14 @@ import { Person } from "../../Shared/Person";
  * @returns 201 with a created {@link Person} object on success
  * @returns 400 with an error message on failure
  */
-export async function addPlaceholder (req: Request, res: Response): Promise<void> {
+export async function addPlaceholder(req: Request, res: Response): Promise<void> {
     try {
         const placeholder: Person = req.body;
+        const nameUnique: boolean = await model.placeholderNameUnique(placeholder.fullname);
+        if (!nameUnique) {
+            res.status(409).json({ error: 'The placeholder already exists in the system' })
+            return;
+        }
         //console.log("controller: ", placeholder);
         const assignment = await model.createPlaceholder(placeholder);
         res.status(201).json(placeholder);
@@ -28,13 +33,13 @@ export async function getPlaceholders(req: Request, res: Response): Promise<void
     try {
         const placeholders: Person[] = await model.getPlaceholders();
         res.json(placeholders);
-      } catch (error) {
+    } catch (error) {
         if (error instanceof Error) {
-          res.status(400).send(error.message);
+            res.status(400).send(error.message);
         } else {
-          res.status(400).send("Unknown error occurred");
+            res.status(400).send("Unknown error occurred");
         }
-      }
+    }
 }
 
 export async function deletePlaceholder(req: Request, res: Response): Promise<void> {

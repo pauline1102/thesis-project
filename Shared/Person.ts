@@ -4,7 +4,7 @@ export type Person = {
   ituusername?: string;
   hoursperweek?: number;
   startdate?: string | null;
-  enddate?: string | null;
+  enddate?: string;
   departmenthead?: boolean;
   departmentid?: string;
   email?: string;
