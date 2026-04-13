@@ -229,7 +229,7 @@ export function UpdatePlacement(props: OffCanvasProps) {
                     <Form.Control type="month" name="validTo" onChange={handleInputChange} disabled={!placement.personId}/>
                 </GenericFormGroup>
 
-                <FormActions submitText="Update" onCancel={handleClose} />
+                <FormActions submitText="Update" onCancel={handleClose} disableSubmit={!placement.deskId || !placement.personId || !placement.validFrom}/>
 
 
             </Form>

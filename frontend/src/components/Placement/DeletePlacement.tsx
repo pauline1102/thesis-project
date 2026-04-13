@@ -192,7 +192,7 @@ export function DeletePlacement(props: OffCanvasProps) {
                         />
                     </GenericFormGroup>
 
-                    <FormActions submitText="Delete" onCancel={handleClose} />
+                    <FormActions submitText="Delete" onCancel={handleClose} disableSubmit={!selectedPlacement}/>
                 </Form>
             </GenericOffCanvas>
             <DialogueBox show={showDelTask} onHide={() => setShowDelTask(false)} onPlacementDeleted={submitDelete} />

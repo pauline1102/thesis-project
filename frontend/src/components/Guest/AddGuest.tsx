@@ -57,7 +57,7 @@ export function AddGuest(props: OffCanvasProps) {
             console.log("Error adding guest to the database: ", error);
         }
         }
-    }
+    
 
     /** 
      * Helper function to handle input change in the input fields 
@@ -103,7 +103,7 @@ export function AddGuest(props: OffCanvasProps) {
                     </GenericFormGroup>
                 </div>
 
-                <FormActions submitText="Add guest" onCancel={handleClose} />
+                <FormActions submitText="Add" onCancel={handleClose} disableSubmit={(!guest.fullname || !guest.startdate || !guest.email)} />
             </Form>
         </GenericOffCanvas>
     )

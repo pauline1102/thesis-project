@@ -210,7 +210,7 @@ export function AddPlacement(props: OffCanvasProps) {
                         </GenericFormGroup>
                     </div>
 
-                    <FormActions submitText="Add" onCancel={handleClose}/>
+                    <FormActions submitText="Add" onCancel={handleClose} disableSubmit={!placement.deskId || !placement.personId || !placement.validFrom}/>
 
                 </Form>
             </GenericOffCanvas>

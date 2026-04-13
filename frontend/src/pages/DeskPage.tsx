@@ -112,7 +112,7 @@ function DeskPage() {
             <h1 className="mb-0">Desks</h1>
           </Col>
           <Col xs="auto" className="d-flex align-items-start gap-2">
-            <Button onClick={() => modal.open('ADD')}>Add new placement</Button>
+            <Button onClick={() => modal.open('ADD')}>Add placement</Button>
             <Button onClick={() => modal.open('UPDATE')}>Update placement</Button>
             <Button onClick={() => modal.open('DELETE')}>Delete placement</Button>
             <SearchBar />
