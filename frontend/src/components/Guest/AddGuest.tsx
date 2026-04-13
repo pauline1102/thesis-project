@@ -8,7 +8,7 @@ type AddGuestProps = {
     onPlacementAdded: () => void;
 }
 
-const emptyGuest = { id: -1, fullname: "", email: "", startdate: "", enddate: undefined};
+const emptyGuest = { id: -1, fullname: "", email: "", startdate: "", enddate: undefined };
 
 /**
  * AddGuest form component - used to add a new guest
@@ -19,8 +19,8 @@ export function AddGuest(props: AddGuestProps) {
     // States
     const [guest, setGuest] = useState<Person>(emptyGuest);
 
-    
-    /** Helper function that defines behavior of form-component when a new guest is successfully added */ 
+
+    /** Helper function that defines behavior of form-component when a new guest is successfully added */
     function success() {
         setGuest(emptyGuest);
         // hides the form
@@ -33,7 +33,11 @@ export function AddGuest(props: AddGuestProps) {
 
     async function submitNewGuest(event: React.SubmitEvent): Promise<void> {
         event.preventDefault();
-           try {
+        if (guest.enddate !== null && guest.startdate! > guest.enddate!) {
+            alert("The start date is later than the end date");
+            return;
+        }
+        try {
             const res = await fetch(`${import.meta.env.VITE_API_URL}/guests/`,
                 {
                     method: 'POST',
@@ -51,7 +55,7 @@ export function AddGuest(props: AddGuestProps) {
             success();
         } catch (error) {
             console.log("Error adding guest to the database: ", error);
-        }       
+        }
     }
 
     /** 
@@ -67,13 +71,13 @@ export function AddGuest(props: AddGuestProps) {
         }
         else if (name === "startdate") {
             // OBS value === null or '' ?? 
-            guestCopy.startdate = value ;
-        } 
-        else if (name === "fullname"){
-            guestCopy.fullname = value ;
+            guestCopy.startdate = value;
         }
-        else if (name === "email"){
-            guestCopy.email = value ;
+        else if (name === "fullname") {
+            guestCopy.fullname = value;
+        }
+        else if (name === "email") {
+            guestCopy.email = value;
         }
         setGuest(guestCopy);
         console.log(guest);
@@ -81,7 +85,7 @@ export function AddGuest(props: AddGuestProps) {
 
     /**
      * Handles closing the form without submitting
-     */ 
+     */
     function handleClose() {
         props.onHide();
         setGuest(emptyGuest);
@@ -106,13 +110,13 @@ export function AddGuest(props: AddGuestProps) {
                     <Form.Group className="mb-3">
                         <Form.Label> Full name:<span className="text-danger">*</span>  </Form.Label>
                         <div>
-                            <input name="fullname" required={true} onChange={handleInputChange}/>
+                            <input name="fullname" required={true} onChange={handleInputChange} />
                         </div>
                     </Form.Group>
 
                     <Form.Group className="mb-3" controlId="formBasicEmail">
                         <Form.Label>Email address:<span className="text-danger">*</span>  </Form.Label>
-                        <Form.Control type="email" name="email" onChange={handleInputChange}/>
+                        <Form.Control type="email" name="email" onChange={handleInputChange} />
                     </Form.Group>
 
                     <div id="dates">
