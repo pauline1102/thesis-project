@@ -1,4 +1,4 @@
-import { Button, Col, Container, Row } from 'react-bootstrap';
+import { Button, Col, Container, DropdownButton, DropdownItem, Row } from 'react-bootstrap';
 
 import { AddPlaceholder } from "../components/Placeholder/AddPlaceholder";
 import { DeletePlaceholder } from "../components/Placeholder/DeletePlaceholder";
@@ -22,24 +22,28 @@ function PeoplePage() {
 
   return (
     <>
-      <Container fluid style={{ height: 650 }}>
-        <Row className="align-items-start mb-3" style={{ height: '10%' }}>
+      <Container fluid className="px-4" style={{ height: 650 }}>
+        <Row className="align-items-center mb-1 mt-1">
           <Col>
             <h1 className="mb-0">People</h1>
           </Col>
           <Col xs="auto" className="d-flex align-items-start gap-2">
-            <Button onClick={() => setaddPlaceholderShow(true)}> Add placeholder </Button>
-            <Button onClick={() => setDeletePlaceholderShow(true)}> Delete placeholder </Button>
-            <Button onClick={() => setaddGuestShow(true)}> Add guest</Button>
+            <div className="d-grid">
+              <DropdownButton className={"text-end"} id={"dropdown-button"} title={"Manage people"} variant={"itu"} >
+                <DropdownItem onClick={() => setaddPlaceholderShow(true)}> Add placeholder </DropdownItem>
+                <DropdownItem onClick={() => setDeletePlaceholderShow(true)}> Delete placeholder </DropdownItem>
+                <DropdownItem onClick={() => setaddGuestShow(true)}> Add guest</DropdownItem>
+              </DropdownButton>
+            </div>
           </Col>
         </Row>
         <Row style={{ height: '90%' }}>
-          <PeopleTable refreshKey={pageVersion}/>
+          <PeopleTable refreshKey={pageVersion} />
         </Row>
       </Container>
       <div>
         < AddPlaceholder show={addPlaceholderShow} onHide={() => setaddPlaceholderShow(false)} onNewVersion={handlePageVersion} />
-        < DeletePlaceholder show={deletePlaceholderShow} onHide={()=> setDeletePlaceholderShow(false)} onNewVersion={handlePageVersion} refreshKey={pageVersion} />
+        < DeletePlaceholder show={deletePlaceholderShow} onHide={() => setDeletePlaceholderShow(false)} onNewVersion={handlePageVersion} refreshKey={pageVersion} />
         < AddGuest show={addGuestShow} onHide={() => setaddGuestShow(false)} onNewVersion={handlePageVersion} />
       </div>
     </>

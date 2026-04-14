@@ -17,6 +17,7 @@ import type { PlacResponse } from '../../types/IPlacResponse';
 import type { PlacementInfo } from '../../types/IPlacementInfo';
 import type { IRow } from '../../types/IRow';
 import type { Placement } from '@Shared/Placement';
+import { ITUTheme } from '../../styles/TableTheme';
 
 // Configuration for AG Grid
 const modules = [AllCommunityModule, TextEditorModule, TooltipModule];
@@ -186,6 +187,7 @@ export function DesksTable({ refreshKey, viewMonths }: TableProps) {
                         rowData={rowData}
                         columnDefs={colDefs}
                         tooltipShowDelay={500}
+                        theme={ITUTheme}
                     />
                 </div>
             </AgGridProvider>

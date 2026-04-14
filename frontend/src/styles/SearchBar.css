@@ -3,7 +3,7 @@
     border-color: rgb(181, 159, 184); /* Bootstrap Primary Blue */
     outline: 0;
     /* This creates the 'glow' effect using your primary color with some transparency */
-    box-shadow: 0 0 0 0.25rem rgba(13, 110, 253, 0.25);
+    box-shadow: 0 0 0 0.25rem rgba(181, 159, 184, 0.25);
 }
 /* If you want the magnifying glass box to also highlight when typing */
 .search-bar-wrapper .input-group:focus-within .input-group-text {
