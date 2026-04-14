@@ -4,3 +4,25 @@
   line-height: 1.5;
   border-radius: 0.2rem;
 }
+
+.btn-itu {
+  background-color: rgb(250, 221, 253);
+  color: rgb(29, 22, 22);
+  border: none;
+}
+
+.btn-itu:hover {
+  background-color: rgb(181, 159, 184);
+  color: rgb(29, 22, 22);
+}
+
+.btn-outline-itu {
+  background-color: white;
+  color: rgb(29, 22, 22);
+  border-color: rgb(250, 221, 253);
+}
+
+.btn-outline-itu:hover {
+  color: rgb(29, 22, 22);
+  border-color: rgb(181, 159, 184);
+}

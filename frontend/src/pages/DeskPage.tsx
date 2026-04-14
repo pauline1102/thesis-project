@@ -115,7 +115,7 @@ function DeskPage() {
           <Col xs="auto" className="d-flex align-items-start gap-2">
             <Stack gap={2}>
               <div className="d-grid">
-                <DropdownButton className={"text-end"} id={"dropdown-button"} title={"Manage placements"} variant={"primary"} >
+                <DropdownButton className={"text-end"} id={"dropdown-button"} title={"Manage placements"} variant={"itu"} >
                   <DropdownItem onClick={() => modal.open('ADD')}> Add placement </DropdownItem>
                   <DropdownItem onClick={() => modal.open('UPDATE')}>Update placement</DropdownItem>
                   <DropdownItem onClick={() => modal.open('DELETE')}>Delete placement</DropdownItem>
@@ -124,8 +124,8 @@ function DeskPage() {
               <div className="d-flex gap-3 mb-2">
                 <SearchBar />
                 <ButtonGroup className="mb-2" size="sm">
-                  <Button className="btn-sm" variant="primary" ref={target} onClick={() => setShowRangeInput(!showRangeInput)}> <i className="bi bi-calendar-range"></i> </Button>
-                  <Button className="btn-sm" onClick={clearDynamicView} variant="outline-primary">Default</Button>
+                  <Button className="btn-sm" variant="itu" ref={target} onClick={() => setShowRangeInput(!showRangeInput)}> <i className="bi bi-calendar-range"></i> </Button>
+                  <Button className="btn-sm" onClick={clearDynamicView} variant="outline-itu">Default</Button>
                 </ButtonGroup>
               </div>
             </Stack>
