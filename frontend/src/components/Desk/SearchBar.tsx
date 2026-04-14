@@ -2,6 +2,7 @@ import React, { useEffect,  useState } from "react";
 import type { Person } from "@Shared/Person";
 import { SearchList } from "./SearchList";
 import { FaSearch } from "react-icons/fa";
+import "../../styles/SearchBar.css";
 
 
 /**
@@ -35,22 +36,46 @@ function SearchBar() {
     setInputText(lowerCase);
   };
 
-  return (
-    <div className="searchBarMain">
+   /* return (
+    <div className="search-bar-wrapper">
       <div id="search">
         <FaSearch id="search-icon"/>
         <input
           id="search-input"
-          placeholder="Type to search..."
+          placeholder="Search person..."
           onChange={inputHandler}
         />
       </div>
-      <div style={{height: '80px'}}>
+      <div>
         <SearchList input={inputText} people={peopleData}/>
       </div>
       
     </div>
-  );
+  );  */
+
+  return (
+  <div className="search-bar-wrapper">
+    {/* InputGroup makes the icon and input act as one unit */}
+    <div id="search" className="input-group input-group-sm"> 
+      <span className="input-group-text bg-white border-end-0">
+        <FaSearch className="text-muted" />
+      </span>
+      <input
+        type="text"
+        id="search-input"
+        className="form-control border-start-0 ps-0"
+        placeholder="Search person..."
+        onChange={inputHandler}
+        style={{ boxShadow: 'none' }} // Prevents blue glow from looking weird with the icon
+      />
+    </div>
+
+    {/* Search List remains below */}
+    <div className="position-relative">
+      <SearchList input={inputText} people={peopleData} />
+    </div>
+  </div>
+);
 }
 
 

@@ -31,9 +31,13 @@ body {
   padding-top: 20px;
 }
 
-h1 {
-  font-size: 3.2em;
-  line-height: 1.1;
+
+/* Adding 'body' makes this selector more 'specific' than Bootstrap's */
+body h1 {
+  font-weight: 500 !important;
+  color: #000000 !important;
+  font-size: 65px;
+  letter-spacing: -1px;
 }
 
 button {

@@ -1,7 +1,8 @@
 import "bootstrap/dist/css/bootstrap.css";
-import { Container, Row, Col, Button, DropdownButton, DropdownItem, ButtonGroup, ButtonToolbar, Stack } from 'react-bootstrap';
+import { Container, Row, Col, Button, DropdownButton, DropdownItem, ButtonGroup, Stack } from 'react-bootstrap';
 import '../styles/App.css';
 import '../styles/Buttons.css';
+import '../styles/index.css';
 import { useRef, useState } from "react";
 import { DesksTable, } from "../components/Desk/DeskTable";
 import { AddPlacement } from "../components/Placement/AddPlacement";
@@ -9,7 +10,6 @@ import SearchBar from "../components/Desk/SearchBar";
 import { UpdatePlacement } from "../components/Placement/UpdatePlacement";
 import { DeletePlacement } from "../components/Placement/DeletePlacement";
 import { type ModalType } from "../types/ModalType";
-
 
 
 const useModalManager = () => {
@@ -107,24 +107,25 @@ function DeskPage() {
   }
   return (
     <>
-      <Container fluid style={{ height: 650 }}>
-        <Row className="align-items-center mb-4" style={{ height: '20%' }}>
+      <Container fluid style={{ height: 650 }} >
+        <Row className="align-items-center mb-4" style={{ height: '10%' }}>
           <Col>
-            <h1 className="mb-0">Desks</h1>
+            <h1 className="mp-3">Desks</h1>
           </Col>
           <Col xs="auto" className="d-flex align-items-start gap-2">
             <Stack gap={2}>
-              <DropdownButton id={"dropdown-button"} title={"Manage placements"} variant={"primary"}>
-                <DropdownItem onClick={() => modal.open('ADD')}> Add placement </DropdownItem>
-                <DropdownItem onClick={() => modal.open('UPDATE')}>Update placement</DropdownItem>
-                <DropdownItem onClick={() => modal.open('DELETE')}>Delete placement</DropdownItem>
-              </DropdownButton>
-
-              <div className="d-flex gap-2 mb-2">
+              <div className="d-grid">
+                <DropdownButton className={"text-end"} id={"dropdown-button"} title={"Manage placements"} variant={"primary"} >
+                  <DropdownItem onClick={() => modal.open('ADD')}> Add placement </DropdownItem>
+                  <DropdownItem onClick={() => modal.open('UPDATE')}>Update placement</DropdownItem>
+                  <DropdownItem onClick={() => modal.open('DELETE')}>Delete placement</DropdownItem>
+                </DropdownButton>
+              </div>
+              <div className="d-flex gap-3 mb-2">
                 <SearchBar />
-                <ButtonGroup className="mb-2" size="sm"> 
-                  <Button className="btn-xs" variant="primary" ref={target} onClick={() => setShowRangeInput(!showRangeInput)}> <i className="bi bi-calendar-range"></i> </Button>
-                  <Button className="btn-xs"  onClick={clearDynamicView} variant="outline-primary">Default</Button>
+                <ButtonGroup className="mb-2" size="sm">
+                  <Button className="btn-sm" variant="primary" ref={target} onClick={() => setShowRangeInput(!showRangeInput)}> <i className="bi bi-calendar-range"></i> </Button>
+                  <Button className="btn-sm" onClick={clearDynamicView} variant="outline-primary">Default</Button>
                 </ButtonGroup>
               </div>
             </Stack>
