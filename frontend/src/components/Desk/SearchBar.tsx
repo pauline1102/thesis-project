@@ -1,6 +1,7 @@
 import React, { useEffect,  useState } from "react";
 import type { Person } from "@Shared/Person";
 import { SearchList } from "./SearchList";
+import { FaSearch } from "react-icons/fa";
 
 
 /**
@@ -36,9 +37,11 @@ function SearchBar() {
 
   return (
     <div className="searchBarMain">
-      <div className="search">
+      <div id="search">
+        <FaSearch id="search-icon"/>
         <input
-          id="outlined-basic"
+          id="search-input"
+          placeholder="Type to search..."
           onChange={inputHandler}
         />
       </div>
