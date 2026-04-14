@@ -111,10 +111,12 @@ export function AddPlacement(props: OffCanvasProps) {
 
     /** Posts the new placement to the backend */
     async function submitWithOverride() {
+        const token = localStorage.getItem('token');
         const res = await fetch(`${import.meta.env.VITE_API_URL}/placements/`, {
             method: 'POST',
             headers: {
-                'Content-Type': 'application/json'
+                'Content-Type': 'application/json',
+                'Authorization': `Bearer ${token}`
             },
             body: JSON.stringify({
                 personId: placement.personId,
@@ -125,7 +127,6 @@ export function AddPlacement(props: OffCanvasProps) {
             })
         });
         if (res.ok) {
-            console.log(res.body);
             success();
         }
     }
