@@ -32,6 +32,11 @@
   font-size: 1.4rem; /* Adjusted slightly to match larger ITU */
 }
 
+.navbar-toggler-icon{
+    font-size: 1.0em;
+    padding: 1.4em;
+}
+
 .custom-navbar {
   /* This sets a slightly transparent white. 
      Use rgba(0, 0, 0, 0.7) for a dark translucent bar instead */

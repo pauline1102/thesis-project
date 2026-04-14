@@ -107,10 +107,10 @@ function DeskPage() {
   }
   return (
     <>
-      <Container fluid style={{ height: 650 }} >
-        <Row className="align-items-center mb-4" style={{ height: '10%' }}>
+      <Container fluid className="px-4" style={{ height: 650 }} >
+        <Row className="align-items-center mb-1 mt-1" >
           <Col>
-            <h1 className="mp-3">Desks</h1>
+            <h1>Desks</h1>
           </Col>
           <Col xs="auto" className="d-flex align-items-start gap-2">
             <Stack gap={2}>
