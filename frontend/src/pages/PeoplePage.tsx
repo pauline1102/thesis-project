@@ -23,7 +23,7 @@ function PeoplePage() {
   return (
     <>
       <Container fluid className="px-4" style={{ height: 650 }}>
-        <Row className="align-items-center mb-1 mt-1">
+        <Row className="align-items-center mb-3 mt-1">
           <Col>
             <h1 className="mb-0">People</h1>
           </Col>
