@@ -12,7 +12,7 @@ import {
     TooltipModule,
 } from "ag-grid-community";
 import { EmployeeInfoCard } from './EmployeeInfoCard';
-import type { DeskTableProps } from '../../types/DeskTableProps';
+import type { TableProps } from '../../types/TableProps';
 import type { DeskInfo } from '../../../../Shared/DeskInfo';
 import type { PlacResponse } from '../../types/IPlacResponse';
 import type { PlacementInfo } from '../../types/IPlacementInfo';
@@ -105,7 +105,7 @@ function packPlacementData(placements: PlacResponse[], months: Date[]): Placemen
  * @param param0 the "version number" of the table
  * @returns Desk Table (JSX.Element)
  */
-export function DesksTable({ refreshKey, viewMonths }: DeskTableProps) {
+export function DesksTable({ refreshKey, viewMonths }: TableProps) {
 
     // change suggestion
     // 1. Keep track of our raw data separately
@@ -117,22 +117,30 @@ export function DesksTable({ refreshKey, viewMonths }: DeskTableProps) {
             {
                 field: 'id', headerName: 'Desk', pinned: 'left', flex: 0,
                 // This tells AG Grid to calculate width based on content
-                initialWidth: 80,
-                suppressSizeToFit: true
+                initialWidth: 100,
+                suppressSizeToFit: true,
+                filter: true
             },
             {
                 field: 'space', headerName: 'Space', pinned: 'left', flex: 0,
                 // This tells AG Grid to calculate width based on content
-                initialWidth: 80,
-                suppressSizeToFit: true
+                initialWidth: 100,
+                suppressSizeToFit: true,
+                filter: true
             },
-            { field: 'dep', headerName: 'Department', pinned: 'left' }
+            { 
+                field: 'dep', 
+                headerName: 'Department', 
+                pinned: 'left',
+                filter: true
+            }
         ];
 
         const monthCols: ColDef<IRow>[] = viewMonths.map((date: Date) => ({
             field: formatMonth(date),
             headerName: formatDate(date),
             enableCellChangeFlash: true,
+            filter: true,
             tooltipComponent: EmployeeInfoCard,
             tooltipValueGetter: (p: ITooltipParams) => p.value,
 

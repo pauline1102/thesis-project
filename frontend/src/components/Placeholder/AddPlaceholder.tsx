@@ -1,12 +1,11 @@
 import type { Person } from "@Shared/Person";
 import { useState } from "react";
-import { Button, Form, Offcanvas, OffcanvasBody, OffcanvasHeader, OffcanvasTitle } from "react-bootstrap";
-
-type AddPlaceholderProps = {
-    show: boolean;
-    onHide: () => void;
-    onPlaceholderAdded: () => void;
-}
+import { Form } from "react-bootstrap";
+import { GenericOffCanvas } from "../SidebarForm/OffCanvas";
+import type { OffCanvasProps } from "src/types/OffCanvasProps";
+import { inputChangeHandler } from "../SidebarForm/InputHandlers";
+import { GenericFormGroup } from "../SidebarForm/FormGroup";
+import { FormActions } from "../SidebarForm/FormActions";
 
 const emptyPlaceholder = { id: -1, fullname: ""};
 
@@ -15,7 +14,7 @@ const emptyPlaceholder = { id: -1, fullname: ""};
  * @param props {@link AddPlaceholderProps} 
  * @returns AddPlaceholder component
  */
-export function AddPlaceholder(props: AddPlaceholderProps) {
+export function AddPlaceholder(props: OffCanvasProps) {
     // States
     const [placeholder, setPlaceholder] = useState<Person>(emptyPlaceholder);
 
@@ -26,7 +25,7 @@ export function AddPlaceholder(props: AddPlaceholderProps) {
         // hides the form
         props.onHide();
         // increments page version --> triggers rerendering of People table
-        props.onPlaceholderAdded();
+        props.onNewVersion();
         // Gives user information that placeholder was successfully added
         alert("New placeholder added");
     }
@@ -59,12 +58,7 @@ export function AddPlaceholder(props: AddPlaceholderProps) {
      * @param event Created event when something is inputted in the form
      */
     const handleInputChange = (event: React.ChangeEvent<HTMLInputElement>) => {
-        //let placeholderCopy = placeholder;
-        const name = event.target.name;
-        const value = event.target.value;
-        if (name === "fullname"){
-            setPlaceholder({...placeholder, fullname: value});
-        }
+        inputChangeHandler(setPlaceholder, event);
         console.log(placeholder);
     }
 
@@ -76,35 +70,18 @@ export function AddPlaceholder(props: AddPlaceholderProps) {
         setPlaceholder(emptyPlaceholder);
     }
 
-    return (
-        <Offcanvas
-            show={props.show}
-            onHide={props.onHide}
-            placement="end"
-            backdrop={false}
-            scroll={false}
-        >
-            <OffcanvasHeader>
-                <OffcanvasTitle>
-                    Add new placeholder
-                </OffcanvasTitle>
-            </OffcanvasHeader>
-
-            <OffcanvasBody>
+    return  (
+            <GenericOffCanvas
+                show={props.show}
+                onHide={props.onHide}
+                title={"Add new placeholder"} 
+            >
                 <Form onSubmit={submitNewPlaceholder}>
-                    <Form.Group className="mb-3">
-                        <Form.Label> Full name or alias:<span className="text-danger">*</span>  </Form.Label>
-                        <div>
-                            <input name="fullname" required={true} onChange={handleInputChange}/>
-                        </div>
-                    </Form.Group>
-
-                    <Form.Group className="mb-3" id="formButtons">
-                        <Button className="formButton" type="submit"> Submit </Button>
-                        <Button className="formButton" onClick={handleClose}> Cancel </Button>
-                    </Form.Group>
+                    <GenericFormGroup label="Fullname or alias" required className="mb-3">
+                            <Form.Control name="fullname" required={true} onChange={handleInputChange}/>
+                    </GenericFormGroup>
+                    <FormActions submitText="Add" onCancel={handleClose}/>
                 </Form>
-            </OffcanvasBody>
-        </Offcanvas>
+            </GenericOffCanvas>
     )
 }

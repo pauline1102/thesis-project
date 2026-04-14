@@ -1,20 +1,12 @@
-import type {
-    ColDef,
-    ITooltipParams,
-} from 'ag-grid-community';
+import type { ColDef, ITooltipParams } from 'ag-grid-community';
 import { AllCommunityModule } from 'ag-grid-community';
 import { AgGridProvider, AgGridReact } from 'ag-grid-react';
-import {
-    useEffect, useState
-} from "react";
-import {
-    TextEditorModule,
-    TooltipModule,
-} from "ag-grid-community";
+import { useEffect, useState } from "react";
+import { TextEditorModule, TooltipModule } from "ag-grid-community";
 import type { Person } from '@Shared/Person';
 import DepartmentRenderer from './DepartmentRenderer';
 import PortraitRenderer from './PortraitRenderer';
-import type { DeskTableProps } from 'src/types/DeskTableProps';
+import type { TableProps } from 'src/types/TableProps';
 import '../../styles/People.css';
 import { PortraitTooltip } from './PortraitTooltip';
 
@@ -38,7 +30,6 @@ const createColumnMap = () => {
 
 // List of columns of the People table
 const columns = [
-    "portrait", 
     "fullname",
     "ituusername",
     "hoursperweek",
@@ -54,7 +45,7 @@ const columns = [
  * The PeopleTable component
  * @returns A table with information about all people
  */
-function PeopleTable({ refreshKey }: DeskTableProps) {
+function PeopleTable({ refreshKey }: TableProps) {
     const [rowData, setRowData] = useState<Person[]>([]);
     const columnsMap = createColumnMap();
 
@@ -70,6 +61,7 @@ function PeopleTable({ refreshKey }: DeskTableProps) {
     }
     const columnDefs: ColDef<Person>[] = columns.map((col) => ({
         field: col as keyof Person,
+        filter: true,
         headerName: columnsMap.get(col),
         pinned: (col === 'fullname') ? "left" : undefined,
         cellRenderer: (col === 'departmenthead') ? DepartmentRenderer : undefined,

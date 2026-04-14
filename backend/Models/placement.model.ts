@@ -47,12 +47,12 @@ export async function createPlacement(placement: Placement): Promise<Placement>{
  * @param placement The placement to update
  * @returns The updated {@link Placement} on success
  */
-export async function updatePlacement(placement: Placement): Promise<void>{
-  const {deskId, personId, validFrom, validTo}: Placement = placement; 
+export async function updatePlacement(placement: Placement1): Promise<void>{
+  const {DeskId, PersonId, ValidFrom, ValidTo}: Placement1 = placement; 
   await pool.query(
     `UPDATE Placement 
     SET ValidTo = $1 
-    WHERE PersonId = $2 AND DeskId = $3 AND ValidFrom = $4`, [validTo, personId, deskId, validFrom],
+    WHERE PersonId = $2 AND DeskId = $3 AND ValidFrom = $4`, [ValidTo, PersonId, DeskId, ValidFrom],
   );
 };
 
