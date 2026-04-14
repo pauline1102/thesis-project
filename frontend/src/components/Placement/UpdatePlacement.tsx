@@ -81,11 +81,17 @@ export function UpdatePlacement(props: OffCanvasProps) {
     async function submitUpdate(event: React.SubmitEvent): Promise<void> {
         event.preventDefault();
         try {
+            const token = localStorage.getItem('token');
+            if(!token) {
+                alert(`You are not logged in`);
+                return; 
+            };
             const res = await fetch(`${import.meta.env.VITE_API_URL}/placements/`,
                 {
                     method: 'PATCH',
                     headers: {
-                        'Content-Type': 'application/json'
+                        'Content-Type': 'application/json',
+                        'Authorization': `Bearer ${token}`
                     },
                     body: JSON.stringify(placement)
                 }

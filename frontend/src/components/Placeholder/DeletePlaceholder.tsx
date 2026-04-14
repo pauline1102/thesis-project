@@ -11,7 +11,7 @@ import { FormActions } from "../SidebarForm/FormActions";
 import { useSelectOptions } from "../SidebarForm/useSelectOptions";
 
 
-const emptyPlaceholder: Person = {id: -1, fullname: ""};
+const emptyPlaceholder: Person = { id: -1, fullname: "" };
 
 /**
  * DeletePlaceholder form component - used to delete a placeholder
@@ -27,8 +27,8 @@ export function DeletePlaceholder(props: OffCanvasProps) {
     // Configuration for Select element - whether it's searchable or not
     const [isSearchable] = useState(true);
 
-   const placeholderOptions = useSelectOptions<Person>(
-        '/placeholders/', 
+    const placeholderOptions = useSelectOptions<Person>(
+        '/placeholders/',
         (p) => ({
             value: String(p.id),
             label: p.fullname,
@@ -54,6 +54,11 @@ export function DeletePlaceholder(props: OffCanvasProps) {
      */
     async function submitDeletion(event: React.SubmitEvent): Promise<void> {
         event.preventDefault();
+        const token = localStorage.getItem('token');
+        if (!token) {
+            alert(`You are not logged in`);
+            return;
+        };
         const approved = window.confirm(`Delete placeholder "${placeholder.fullname}" and all its placements`);
 
         if (approved) {
@@ -62,7 +67,8 @@ export function DeletePlaceholder(props: OffCanvasProps) {
                     {
                         method: 'DELETE',
                         headers: {
-                            'Content-Type': 'application/json'
+                            'Content-Type': 'application/json',
+                            'Authorization': `Bearer ${token}`
                         }
                     }
                 );
@@ -91,7 +97,7 @@ export function DeletePlaceholder(props: OffCanvasProps) {
         if (actionMeta.action === 'select-option') {
             if (actionMeta.name === "Placeholder") {
                 const id = Number(inputValue!.value);
-                setPlaceholder({id: id, fullname: inputValue!.label});
+                setPlaceholder({ id: id, fullname: inputValue!.label });
             }
         }
     }
@@ -103,27 +109,27 @@ export function DeletePlaceholder(props: OffCanvasProps) {
         props.onHide();
 
     }
-    return(
-            <GenericOffCanvas
-                show={props.show}
-                onHide={props.onHide}
-                title={"Delete a placeholder"} 
-            >
-                <Form onSubmit={submitDeletion}>
-                    <GenericFormGroup label="Placeholder to delete:" required className="mb-3">
-                        <Select
-                            className="basic-select"
-                            classNamePrefix="select"
-                            isClearable={isClearable}
-                            isSearchable={isSearchable}
-                            options={placeholderOptions}
-                            required={true}
-                            name="Placeholder"
-                            onChange={handleSelectChange}
-                        />
-                    </GenericFormGroup>
-                    <FormActions submitText="Delete" onCancel={handleClose} />
-                </Form>
-            </GenericOffCanvas>
+    return (
+        <GenericOffCanvas
+            show={props.show}
+            onHide={props.onHide}
+            title={"Delete a placeholder"}
+        >
+            <Form onSubmit={submitDeletion}>
+                <GenericFormGroup label="Placeholder to delete:" required className="mb-3">
+                    <Select
+                        className="basic-select"
+                        classNamePrefix="select"
+                        isClearable={isClearable}
+                        isSearchable={isSearchable}
+                        options={placeholderOptions}
+                        required={true}
+                        name="Placeholder"
+                        onChange={handleSelectChange}
+                    />
+                </GenericFormGroup>
+                <FormActions submitText="Delete" onCancel={handleClose} />
+            </Form>
+        </GenericOffCanvas>
     )
 }

@@ -85,12 +85,18 @@ export function DeletePlacement(props: OffCanvasProps) {
      */
     async function submitDelete(): Promise<void> {
         setShowDelTask(false);
+        const token = localStorage.getItem('token');
+        if (!token) {
+            alert(`You are not logged in`);
+            return;
+        };
         try {
             const res = await fetch(`${import.meta.env.VITE_API_URL}/placements/`,
                 {
                     method: 'DELETE',
                     headers: {
-                        'Content-Type': 'application/json'
+                        'Content-Type': 'application/json',
+                        'Authorization': `Bearer ${token}`
                     },
                     body: JSON.stringify(placement)
                 }

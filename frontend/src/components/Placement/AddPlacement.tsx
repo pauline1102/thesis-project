@@ -29,22 +29,22 @@ export function AddPlacement(props: OffCanvasProps) {
 
     // the list of people to choose from in the People-Select component using the custom hook
     const deskOptions = useSelectOptions<Desk>(
-        '/desks/', 
+        '/desks/',
         (d) => ({
             value: d.id,
             label: d.id
         })
     );
-     // the list of people to choose from in the People-Select component using the custom hook
+    // the list of people to choose from in the People-Select component using the custom hook
     const peopleOptions = useSelectOptions<Person>(
-        '/persons/', 
+        '/persons/',
         (p) => ({
             value: String(p.id),
             label: `${p.fullname} (${p.ituusername || p.email || ""})`
         })
     );
-    
-    /** Helper function that defines behavior of form-component when placement is successfully added */ 
+
+    /** Helper function that defines behavior of form-component when placement is successfully added */
     function success() {
         // placement state is reset
         setPlacement(emptyPlacement);
@@ -62,17 +62,23 @@ export function AddPlacement(props: OffCanvasProps) {
      */
     async function submitNewPlacement(event: React.SubmitEvent): Promise<void> {
         event.preventDefault();
+        const token = localStorage.getItem('token');
+        if (!token) {
+            alert(`You are not logged in`);
+            return;
+        };
         console.log(placement.validFrom, placement.validTo);
         if (placement.validTo !== null && placement.validFrom > placement.validTo) {
             alert("Valid from is later than Valid to");
             return;
-        }
+        };
         try {
             const res = await fetch(`${import.meta.env.VITE_API_URL}/placements/`,
                 {
                     method: 'POST',
                     headers: {
-                        'Content-Type': 'application/json'
+                        'Content-Type': 'application/json',
+                        'Authorization': `Bearer ${token}`
                     },
                     body: JSON.stringify(placement)
                 }
@@ -103,7 +109,7 @@ export function AddPlacement(props: OffCanvasProps) {
         }
     }
 
-    /** Posts the new placement to the backend */ 
+    /** Posts the new placement to the backend */
     async function submitWithOverride() {
         const res = await fetch(`${import.meta.env.VITE_API_URL}/placements/`, {
             method: 'POST',
@@ -130,15 +136,15 @@ export function AddPlacement(props: OffCanvasProps) {
      */
     const handleInputChange = (event: React.ChangeEvent<HTMLInputElement>) => {
 
-        const {name, value} = event.target;
-    
+        const { name, value } = event.target;
+
         if (name === "validFrom") {
-            setPlacement({...placement, validFrom: value + "-01"});            
+            setPlacement({ ...placement, validFrom: value + "-01" });
         }
         else if (name === "validTo") {
             // OBS value === null or '' ?? 
             const newValidTo = value === null ? null : value + "-01";
-            setPlacement({...placement, validTo: newValidTo});
+            setPlacement({ ...placement, validTo: newValidTo });
         }
         console.log(placement);
     }
@@ -151,68 +157,68 @@ export function AddPlacement(props: OffCanvasProps) {
 
         if (actionMeta.action === 'select-option') {
             if (actionMeta.name === "Person") {
-                setPlacement({...placement, personId: String(inputValue!.value)});
+                setPlacement({ ...placement, personId: String(inputValue!.value) });
             }
             else if (actionMeta.name === "Desk") {
-                setPlacement({...placement, deskId: inputValue!.value});
+                setPlacement({ ...placement, deskId: inputValue!.value });
             }
         }
     }
 
     /**
      * Handles closing the form without submitting
-     */ 
+     */
     function handleClose() {
         props.onHide();
         setPlacement(emptyPlacement);
     }
 
-    return(
-            <GenericOffCanvas
-                show={props.show}
-                onHide={props.onHide}
-                title={"Add placement"} 
-            >
-                <Form onSubmit={submitNewPlacement}>
-                    <GenericFormGroup label="Employee:" required className="mb-3">
-                        <Select
-                            className="basic-select"
-                            classNamePrefix="select"
-                            isClearable={isClearable}
-                            isSearchable={isSearchable}
-                            options={peopleOptions}
-                            required={true}
-                            name="Person"
-                            onChange={handleSelectChange}
-                        />
+    return (
+        <GenericOffCanvas
+            show={props.show}
+            onHide={props.onHide}
+            title={"Add placement"}
+        >
+            <Form onSubmit={submitNewPlacement}>
+                <GenericFormGroup label="Employee:" required className="mb-3">
+                    <Select
+                        className="basic-select"
+                        classNamePrefix="select"
+                        isClearable={isClearable}
+                        isSearchable={isSearchable}
+                        options={peopleOptions}
+                        required={true}
+                        name="Person"
+                        onChange={handleSelectChange}
+                    />
+                </GenericFormGroup>
+
+                <GenericFormGroup label="Desk:" required className="mb-3">
+                    <Select
+                        className="basic-select"
+                        classNamePrefix="select"
+                        isClearable={isClearable}
+                        isSearchable={isSearchable}
+                        options={deskOptions}
+                        required={true}
+                        name="Desk"
+                        onChange={handleSelectChange}
+                    />
+                </GenericFormGroup>
+
+                <div id="dates">
+                    <GenericFormGroup label="Valid from:" required className="mb-3">
+                        <Form.Control type="month" name="validFrom" required={true} onChange={handleInputChange} />
                     </GenericFormGroup>
-                    
-                    <GenericFormGroup label="Desk:" required className="mb-3">
-                        <Select
-                            className="basic-select"
-                            classNamePrefix="select"
-                            isClearable={isClearable}
-                            isSearchable={isSearchable}
-                            options={deskOptions}
-                            required={true}
-                            name="Desk"
-                            onChange={handleSelectChange}
-                        />
+
+                    <GenericFormGroup label="Valid to:" className="mb-3">
+                        <Form.Control type="month" name="validTo" onChange={handleInputChange} />
                     </GenericFormGroup>
+                </div>
 
-                    <div id="dates">
-                        <GenericFormGroup label="Valid from:" required className="mb-3">
-                            <Form.Control type="month" name="validFrom" required={true} onChange={handleInputChange} />
-                        </GenericFormGroup>
-                        
-                        <GenericFormGroup label="Valid to:" className="mb-3">
-                            <Form.Control type="month" name="validTo" onChange={handleInputChange} />
-                        </GenericFormGroup>
-                    </div>
+                <FormActions submitText="Add" onCancel={handleClose} />
 
-                    <FormActions submitText="Add" onCancel={handleClose}/>
-
-                </Form>
-            </GenericOffCanvas>
+            </Form>
+        </GenericOffCanvas>
     )
 }

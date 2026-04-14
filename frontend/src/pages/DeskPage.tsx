@@ -66,7 +66,7 @@ function subtractMonthsToDate(date: Date, months: number) {
  * @returns The DeskPage component
  */
 function DeskPage() {
-  const {user} = useContext(AuthContext); 
+  const { user } = useContext(AuthContext); 
   const modal = useModalManager();
 
   const [currentDate] = useState(new Date(new Date().setDate(1)));
@@ -115,10 +115,10 @@ function DeskPage() {
             <h1 className="mb-0">Desks</h1>
           </Col>
           <Col xs="auto" className="d-flex align-items-start gap-2">
-          {user ? <div><Button onClick={() => modal.open('ADD')}>Add new placement</Button>
+          {user ? <div  className="d-flex align-items-start gap-2"><Button onClick={() => modal.open('ADD')}>Add new placement</Button>
             <Button onClick={() => modal.open('UPDATE')}>Update placement</Button>
             <Button onClick={() => modal.open('DELETE')}>Delete placement</Button> </div>: 
-            ''}
+            null}
             
             <SearchBar />
           </Col>

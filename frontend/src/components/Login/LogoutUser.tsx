@@ -14,7 +14,6 @@ export function LogoutUser(){
             <FaUser/>
             Logout
         </button>
-        
     </div>
     );
 };

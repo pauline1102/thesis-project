@@ -3,14 +3,16 @@ import { Button, Col, Container, Row } from 'react-bootstrap';
 import { AddPlaceholder } from "../components/Placeholder/AddPlaceholder";
 import { DeletePlaceholder } from "../components/Placeholder/DeletePlaceholder";
 import { AddGuest } from "../components/Guest/AddGuest";
-import { useState } from "react";
+import { useContext, useState } from "react";
 import PeopleTable from '../components/People/PeopleTable';
+import { AuthContext } from '../App';
 
 /**
  * The people page component
  * @returns The PeoplePage component
  */
 function PeoplePage() {
+  const { user } = useContext(AuthContext);
   const [addPlaceholderShow, setaddPlaceholderShow] = useState(false);
   const [deletePlaceholderShow, setDeletePlaceholderShow] = useState(false);
   const [addGuestShow, setaddGuestShow] = useState(false);
@@ -28,9 +30,13 @@ function PeoplePage() {
             <h1 className="mb-0">People</h1>
           </Col>
           <Col xs="auto" className="d-flex align-items-start gap-2">
+          { user ? <div className="d-flex align-items-start gap-2">
             <Button onClick={() => setaddPlaceholderShow(true)}> Add placeholder </Button>
             <Button onClick={() => setDeletePlaceholderShow(true)}> Delete placeholder </Button>
             <Button onClick={() => setaddGuestShow(true)}> Add guest</Button>
+            </div>
+            : null
+          }
           </Col>
         </Row>
         <Row style={{ height: '90%' }}>
