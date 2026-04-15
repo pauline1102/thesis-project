@@ -1,7 +1,6 @@
-import type {
-    ColDef,
-    ITooltipParams
-} from 'ag-grid-community';
+import {
+    type ColDef,
+    type ITooltipParams} from 'ag-grid-community';
 import { AllCommunityModule } from 'ag-grid-community';
 import { AgGridProvider, AgGridReact } from 'ag-grid-react';
 import {
@@ -13,11 +12,12 @@ import {
 } from "ag-grid-community";
 import { EmployeeInfoCard } from './EmployeeInfoCard';
 import type { TableProps } from '../../types/TableProps';
-import type { DeskInfo } from '../../../../Shared/DeskInfo';
+import type { DeskInfo } from '@Shared/DeskInfo';
 import type { PlacResponse } from '../../types/IPlacResponse';
 import type { PlacementInfo } from '../../types/IPlacementInfo';
 import type { IRow } from '../../types/IRow';
 import type { Placement } from '@Shared/Placement';
+import { ITUTheme } from '../../styles/TableTheme';
 
 // Configuration for AG Grid
 const modules = [AllCommunityModule, TextEditorModule, TooltipModule];
@@ -136,7 +136,7 @@ export function DesksTable({ refreshKey, viewMonths }: TableProps) {
             }
         ];
 
-        const monthCols: ColDef<IRow>[] = viewMonths.map((date: Date) => ({
+        const monthCols: ColDef<IRow>[] = viewMonths!.map((date: Date) => ({
             field: formatMonth(date),
             headerName: formatDate(date),
             enableCellChangeFlash: true,
@@ -157,8 +157,8 @@ export function DesksTable({ refreshKey, viewMonths }: TableProps) {
     // 3. Fetch Placements when months change
     useEffect(() => {
         // format from and to dates for query
-        const from = formatMonth(viewMonths[0]);
-        const to = formatMonth(viewMonths[viewMonths.length - 1]);
+        const from = formatMonth(viewMonths![0]);
+        const to = formatMonth(viewMonths![viewMonths!.length - 1]);
         fetch(`${import.meta.env.VITE_API_URL}/placements/range?validFrom=${from}&validTo=${to}`)
             .then(r => r.json())
             .then(setPlacements);
@@ -169,7 +169,7 @@ export function DesksTable({ refreshKey, viewMonths }: TableProps) {
         if (desks.length === 0) return [];
 
         // pre-calculate the packed placement data
-        const packedRows = packPlacementData(placements, viewMonths);
+        const packedRows = packPlacementData(placements, viewMonths!);
 
         return desks.map(desk => ({
             id: desk.id,
@@ -187,6 +187,7 @@ export function DesksTable({ refreshKey, viewMonths }: TableProps) {
                         rowData={rowData}
                         columnDefs={colDefs}
                         tooltipShowDelay={500}
+                        theme={ITUTheme}
                     />
                 </div>
             </AgGridProvider>

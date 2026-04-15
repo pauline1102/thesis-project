@@ -4,6 +4,7 @@ import type { SelectOption } from "../../types/SelectOption";
 import type { Person } from "@Shared/Person";
 import { Form } from "react-bootstrap";
 import '../../styles/Placement.css';
+import '../../styles/Buttons.css';
 import type { OffCanvasProps } from "../../types/OffCanvasProps";
 import { GenericOffCanvas } from "../SidebarForm/OffCanvas";
 import { GenericFormGroup } from "../SidebarForm/FormGroup";
@@ -132,7 +133,7 @@ export function DeletePlaceholder(props: OffCanvasProps) {
                         onChange={handleSelectChange}
                     />
                 </GenericFormGroup>
-                <FormActions submitText="Delete" onCancel={handleClose} disableSubmit={!placeholder}/>
+                <FormActions submitText="Delete" submitVariant="delete" onCancel={handleClose} disableSubmit={!placeholder}/>
             </Form>
         </GenericOffCanvas>
     )

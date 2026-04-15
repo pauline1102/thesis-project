@@ -28,11 +28,16 @@ body {
   place-items: center;
   min-width: 320px;
   min-height: 100vh;
+  padding-top: 30px;
 }
 
-h1 {
-  font-size: 3.2em;
-  line-height: 1.1;
+
+/* Adding 'body' makes this selector more 'specific' than Bootstrap's */
+body h1 {
+  font-weight: 500 !important;
+  color: #000000 !important;
+  font-size: 65px;
+  letter-spacing: -1px;
 }
 
 button {
@@ -54,6 +59,12 @@ button:focus-visible {
   outline: 4px auto -webkit-focus-ring-color;
 }
 
+.popover-header {
+  background-color: rgb(250, 221, 253) !important;
+    color: rgb(29, 22, 29); 
+    border-bottom: 1px solid rgb(141, 124, 143); 
+}
+
 @media (prefers-color-scheme: light) {
   :root {
     color: #213547;
@@ -66,3 +77,5 @@ button:focus-visible {
     background-color: #f9f9f9;
   }
 }
+
+

@@ -4,6 +4,7 @@ import type { SelectOption } from "../../types/SelectOption";
 import type { Person } from "@Shared/Person";
 import { Form } from "react-bootstrap";
 import '../../styles/Placement.css';
+import '../../styles/Buttons.css';
 import type { Placement } from "@Shared/Placement";
 import { GenericOffCanvas } from "../SidebarForm/OffCanvas";
 import type { OffCanvasProps } from "../../types/OffCanvasProps";
@@ -235,7 +236,7 @@ export function UpdatePlacement(props: OffCanvasProps) {
                     <Form.Control type="month" name="validTo" onChange={handleInputChange} disabled={!placement.personId}/>
                 </GenericFormGroup>
 
-                <FormActions submitText="Update" onCancel={handleClose} disableSubmit={!placement.deskId || !placement.personId || !placement.validFrom}/>
+                <FormActions submitText="Update" submitVariant="add" onCancel={handleClose} disableSubmit={!placement.deskId || !placement.personId || !placement.validFrom}/>
 
 
             </Form>

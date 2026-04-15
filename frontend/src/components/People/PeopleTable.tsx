@@ -6,9 +6,10 @@ import { TextEditorModule, TooltipModule } from "ag-grid-community";
 import type { Person } from '@Shared/Person';
 import DepartmentRenderer from './DepartmentRenderer';
 import PortraitRenderer from './PortraitRenderer';
-import type { TableProps } from 'src/types/TableProps';
+import type { TableProps } from '../../types/TableProps';
 import '../../styles/People.css';
 import { PortraitTooltip } from './PortraitTooltip';
+import { ITUTheme } from '../../styles/TableTheme';
 
 // Configuration for AG Grid
 const modules = [AllCommunityModule, TextEditorModule, TooltipModule];
@@ -102,6 +103,7 @@ function PeopleTable({ refreshKey }: TableProps) {
                         rowData={rowData}
                         columnDefs={colDefs}
                         tooltipShowDelay={500}
+                        theme={ITUTheme}
                     />
                 </div>
             </AgGridProvider>

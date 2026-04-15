@@ -1,0 +1,24 @@
+/* Target the input inside your search bar when it is clicked/focused */
+.search-bar-wrapper .form-control:focus {
+    border-color: rgb(181, 159, 184); /* Bootstrap Primary Blue */
+    outline: 0;
+    /* This creates the 'glow' effect using your primary color with some transparency */
+    box-shadow: 0 0 0 0.25rem rgba(181, 159, 184, 0.25);
+}
+/* If you want the magnifying glass box to also highlight when typing */
+.search-bar-wrapper .input-group:focus-within .input-group-text {
+    border-color: rgb(181, 159, 184);
+
+}
+
+/* 1. Normal state (Not in focus) */
+.search-bar-wrapper .input-group-text,
+.search-bar-wrapper .form-control {
+    border-color: rgb(250, 221, 253); /* Your light purple */
+    background-color: #fff;           /* Ensure background is white */
+}
+
+/* 2. Optional: Style the icon color to match */
+.search-bar-wrapper .input-group-text {
+    color: rgb(181, 159, 184); 
+}

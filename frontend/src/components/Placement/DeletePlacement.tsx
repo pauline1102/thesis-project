@@ -4,6 +4,7 @@ import type { SelectOption } from "../../types/SelectOption";
 import type { Person } from "@Shared/Person";
 import { Form } from "react-bootstrap";
 import '../../styles/Placement.css';
+import '../../styles/Buttons.css';
 import type { Placement } from "@Shared/Placement";
 import { DialogueBox } from "./DialogueBox";
 import type { OffCanvasProps } from "../../types/OffCanvasProps";
@@ -198,7 +199,7 @@ export function DeletePlacement(props: OffCanvasProps) {
                         />
                     </GenericFormGroup>
 
-                    <FormActions submitText="Delete" onCancel={handleClose} disableSubmit={!selectedPlacement}/>
+                    <FormActions submitText="Delete" submitVariant={"delete"} onCancel={handleClose} disableSubmit={!selectedPlacement}/>
                 </Form>
             </GenericOffCanvas>
             <DialogueBox show={showDelTask} onHide={() => setShowDelTask(false)} onPlacementDeleted={submitDelete} />
