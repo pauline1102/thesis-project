@@ -9,9 +9,17 @@ import { spaceRouter } from "./Routes/space.route";
 
 import { placeholderRouter } from "./Routes/placeholder.route";
 import { guestRouter } from "./Routes/guest.route";
+import { userRouter } from "./Routes/login.route";
+import dotenv from 'dotenv';
+import path from "path";
 
 const app = express(); 
 const PORT = 3000; 
+
+const env = process.env.NODE_ENV || 'development'; 
+dotenv.config({
+  path: path.resolve(__dirname, `../../.env.${env}`)
+});
 
 app.use(express.json()); 
 app.use(cors());
@@ -31,6 +39,7 @@ app.use("/positions", positionRouter);
 app.use("/spaces", spaceRouter);
 app.use("/placeholders", placeholderRouter);
 app.use("/guests", guestRouter);
+app.use("/login", userRouter)
 
 /**
  * "Catch all"-endpoint. If someone makes a request to an endpoint, we haven't defined,
@@ -42,7 +51,7 @@ app.all("/*splat", (req, res) => {
 });
 
 app.listen(PORT, () => {
-    console.log("Example app listening on port", PORT); 
+    console.log(`${env} app listening on port: ${PORT}`); 
 })
 
 // Tester

@@ -7,7 +7,7 @@ import { inputChangeHandler } from "../SidebarForm/InputHandlers";
 import { GenericFormGroup } from "../SidebarForm/FormGroup";
 import { FormActions } from "../SidebarForm/FormActions";
 
-const emptyPlaceholder = { id: -1, fullname: ""};
+const emptyPlaceholder = { id: -1, fullname: "" };
 
 /**
  * AddPlaceholder form component - used to add a new placeholder
@@ -18,8 +18,8 @@ export function AddPlaceholder(props: OffCanvasProps) {
     // States
     const [placeholder, setPlaceholder] = useState<Person>(emptyPlaceholder);
 
-    
-    /** Helper function that defines behavior of form-component when a new placeholder is successfully added */ 
+
+    /** Helper function that defines behavior of form-component when a new placeholder is successfully added */
     function success() {
         setPlaceholder(emptyPlaceholder);
         // hides the form
@@ -32,12 +32,18 @@ export function AddPlaceholder(props: OffCanvasProps) {
 
     async function submitNewPlaceholder(event: React.SubmitEvent): Promise<void> {
         event.preventDefault();
-           try {
+        try {
+            const token = localStorage.getItem('token');
+            if (!token) {
+                alert(`You are not logged in`);
+                return;
+            };
             const res = await fetch(`${import.meta.env.VITE_API_URL}/placeholders/`,
                 {
                     method: 'POST',
                     headers: {
-                        'Content-Type': 'application/json'
+                        'Content-Type': 'application/json',
+                        'Authorization': `Bearer ${token}`
                     },
                     body: JSON.stringify(placeholder)
                 }
@@ -50,7 +56,7 @@ export function AddPlaceholder(props: OffCanvasProps) {
             success();
         } catch (error) {
             console.log("Error adding placeholder to the database: ", error);
-        }       
+        }
     }
 
     /** 
@@ -64,24 +70,24 @@ export function AddPlaceholder(props: OffCanvasProps) {
 
     /**
      * Handles closing the form without submitting
-     */ 
+     */
     function handleClose() {
         props.onHide();
         setPlaceholder(emptyPlaceholder);
     }
 
-    return  (
-            <GenericOffCanvas
-                show={props.show}
-                onHide={props.onHide}
-                title={"Add new placeholder"} 
-            >
-                <Form onSubmit={submitNewPlaceholder}>
-                    <GenericFormGroup label="Fullname or alias" required className="mb-3">
-                            <Form.Control name="fullname" required={true} onChange={handleInputChange}/>
-                    </GenericFormGroup>
-                    <FormActions submitText="Add" onCancel={handleClose}/>
-                </Form>
-            </GenericOffCanvas>
+    return (
+        <GenericOffCanvas
+            show={props.show}
+            onHide={props.onHide}
+            title={"Add new placeholder"}
+        >
+            <Form onSubmit={submitNewPlaceholder}>
+                <GenericFormGroup label="Fullname or alias" required className="mb-3">
+                    <Form.Control name="fullname" required={true} onChange={handleInputChange} />
+                </GenericFormGroup>
+                <FormActions submitText="Add" onCancel={handleClose} />
+            </Form>
+        </GenericOffCanvas>
     )
 }

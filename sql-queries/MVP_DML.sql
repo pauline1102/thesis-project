@@ -479,3 +479,6 @@ FULL JOIN Employee ON Placement.PersonId = Employee.PersonId
 WHERE Placement.ValidFrom  < '2026-10-01' AND (Placement.ValidTo IS NULL OR Placement.ValidTo >= '2025-07-01')
 OR (Placement.DeskId IS NULL AND Employee.ItuUsername IS NULL)
 ORDER BY Placement.DeskId, Placement.ValidFrom;
+
+insert into users (email, password_hash) values ('majkj@itu.dk', '$2a$12$REnxATFR4AKFpP/LpX4q0OEdJ4.H5lV8nS5fr80fPLv/9ODaF5zBC');
+insert into users (email, password_hash) values ('palh@itu.dk', '$2a$12$FW6ritJce5judX.X.lc3HO2oUrCAVbTIIiQEgBokapXOiKF5qsxsq');

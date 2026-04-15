@@ -1,13 +1,15 @@
 import "bootstrap/dist/css/bootstrap.css";
 import { Container, Row, Col, Button } from 'react-bootstrap';
 import '../styles/App.css';
-import { useRef, useState } from "react";
+import { useContext, useRef, useState } from "react";
 import { DesksTable, } from "../components/Desk/DeskTable";
 import { AddPlacement } from "../components/Placement/AddPlacement";
 import SearchBar from "../components/Desk/SearchBar";
 import { UpdatePlacement } from "../components/Placement/UpdatePlacement";
 import { DeletePlacement } from "../components/Placement/DeletePlacement";
 import { type ModalType } from "../types/ModalType";
+import { MonthRangeInput } from "../components/Desk/MonthRangeInput";
+import { AuthContext } from "../App";
 
 
 const useModalManager = () => {
@@ -24,7 +26,7 @@ const useModalManager = () => {
     },
     version
   };
-};import { MonthRangeInput } from "../components/Desk/MonthRangeInput";
+};
 
 /**
  * Adds months to the current date
@@ -64,6 +66,7 @@ function subtractMonthsToDate(date: Date, months: number) {
  * @returns The DeskPage component
  */
 function DeskPage() {
+  const { user } = useContext(AuthContext); 
   const modal = useModalManager();
 
   const [currentDate] = useState(new Date(new Date().setDate(1)));
@@ -112,9 +115,11 @@ function DeskPage() {
             <h1 className="mb-0">Desks</h1>
           </Col>
           <Col xs="auto" className="d-flex align-items-start gap-2">
-            <Button onClick={() => modal.open('ADD')}>Add new placement</Button>
+          {user ? <div  className="d-flex align-items-start gap-2"><Button onClick={() => modal.open('ADD')}>Add new placement</Button>
             <Button onClick={() => modal.open('UPDATE')}>Update placement</Button>
-            <Button onClick={() => modal.open('DELETE')}>Delete placement</Button>
+            <Button onClick={() => modal.open('DELETE')}>Delete placement</Button> </div>: 
+            null}
+            
             <SearchBar />
           </Col>
         </Row>
