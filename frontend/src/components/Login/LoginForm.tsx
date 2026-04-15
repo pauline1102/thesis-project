@@ -80,7 +80,6 @@ export function LoginForm() {
                                 <label htmlFor='password_hash' className='form-label'>Password</label>
                                 <Field type='password' name='password_hash' className='form-control' required />
                                 <div className='text-danger'>
-                                    {/* Doens't work atm :( */}
                                     <ErrorMessage name='password_hash' />
                                 </div>
                             </div>
