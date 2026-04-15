@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { Button, Overlay, Popover, PopoverBody, PopoverHeader } from "react-bootstrap"
 import '../../styles/Desk.css';
+import '../../styles/Buttons.css';
 
 type MonthRangeTypeProps = {
     show: boolean;
@@ -49,8 +50,8 @@ export function MonthRangeInput({ show, target, handleNewDate, handleClose, star
                             <input type="month" name="toDate" required={true} onChange={handleNewEndDate} />
                         </p>
                         <div id="monthFormButtons">
-                            <Button disabled={!isChanged || !isValid} onClick={handleSaving} className="btn-sm m-1">Save</Button>
-                            <Button onClick={handleClose} className="btn-sm m-1" variant="outline-danger">Cancel</Button>
+                            <Button disabled={!isChanged || !isValid} onClick={handleSaving} className="btn-sm m-1" variant="add" >Save</Button>
+                            <Button onClick={handleClose} className="btn-sm m-1" variant="secondary">Cancel</Button>
                         </div>
 
 

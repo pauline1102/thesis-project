@@ -6,6 +6,7 @@ import type { OffCanvasProps } from "src/types/OffCanvasProps";
 import { inputChangeHandler } from "../SidebarForm/InputHandlers";
 import { GenericFormGroup } from "../SidebarForm/FormGroup";
 import { FormActions } from "../SidebarForm/FormActions";
+import '../../styles/Buttons.css';
 
 const emptyPlaceholder = { id: -1, fullname: ""};
 
@@ -80,7 +81,7 @@ export function AddPlaceholder(props: OffCanvasProps) {
                     <GenericFormGroup label="Fullname or alias" required className="mb-3">
                             <Form.Control name="fullname" required={true} onChange={handleInputChange}/>
                     </GenericFormGroup>
-                    <FormActions submitText="Add" onCancel={handleClose}/>
+                    <FormActions submitText="Add" submitVariant="add" onCancel={handleClose}/>
                 </Form>
             </GenericOffCanvas>
     )

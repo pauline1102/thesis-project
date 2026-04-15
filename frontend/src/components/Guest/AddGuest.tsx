@@ -3,6 +3,7 @@ import { useState } from "react";
 import { Form } from "react-bootstrap";
 import { GenericOffCanvas } from "../SidebarForm/OffCanvas";
 import type { OffCanvasProps } from "src/types/OffCanvasProps";
+import '../../styles/Buttons.css';
 import { GenericFormGroup } from "../SidebarForm/FormGroup";
 import { FormActions } from "../SidebarForm/FormActions";
 import { inputChangeHandler } from "../SidebarForm/InputHandlers";
@@ -97,7 +98,7 @@ export function AddGuest(props: OffCanvasProps) {
                     </GenericFormGroup>
                 </div>
 
-                <FormActions submitText="Add guest" onCancel={handleClose} />
+                <FormActions submitText="Add guest" submitVariant="add" onCancel={handleClose} />
             </Form>
         </GenericOffCanvas>
     )

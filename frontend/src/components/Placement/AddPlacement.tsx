@@ -6,6 +6,7 @@ import type { Desk } from '@Shared/IDesk';
 import type { Placement } from '@Shared/Placement';
 import type { SelectOption } from "../../types/SelectOption";
 import '../../styles/Placement.css';
+import '../../styles/Buttons.css';
 import type { OffCanvasProps } from "../../types/OffCanvasProps";
 import { GenericOffCanvas } from "../SidebarForm/OffCanvas";
 import { GenericFormGroup } from "../SidebarForm/FormGroup";
@@ -210,7 +211,7 @@ export function AddPlacement(props: OffCanvasProps) {
                         </GenericFormGroup>
                     </div>
 
-                    <FormActions submitText="Add" onCancel={handleClose}/>
+                    <FormActions submitText="Add" submitVariant={"add"} onCancel={handleClose}/>
 
                 </Form>
             </GenericOffCanvas>

@@ -26,3 +26,34 @@
   color: rgb(29, 22, 29);
   border-color: rgb(181, 159, 184);
 }
+
+.btn-add {
+  background-color:rgb(85, 230, 143);
+  color: rgb(0, 0, 0);
+}
+
+.btn-add:hover {
+  background-color:rgb(68, 183, 114);
+  color: rgb(0, 0, 0);
+}
+
+.btn-delete {
+  background-color: rgb(255, 124, 174);
+  color: rgb(0, 0, 0);
+}
+
+.btn-delete:hover {
+  background-color: rgb(206, 98, 139);
+  color: rgb(0, 0, 0);
+}
+
+.btn-secondary {
+  background-color: rgba(185, 185, 185, 0.835);
+  color:rgb(0, 0, 0);
+  border: none;
+}
+.btn-secondary:hover {
+  background-color: rgb(136, 136, 136);
+  color:rgb(0, 0, 0);
+  border: none;
+}
