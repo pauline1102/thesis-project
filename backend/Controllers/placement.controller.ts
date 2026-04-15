@@ -79,7 +79,6 @@ export async function addPlacement(req: Request, res: Response): Promise<void> {
 export async function updatePlacement(req: Request, res: Response): Promise<void> {
     try {
         const placement: Placement1 = req.body;
-        console.log("Update controller: ", placement)
         // Checks if the desk and person is available in the given time period
         const deskAvailable = await isDeskAvailableUpdate(placement);
         const personAvailable = await isPersonAvailableUpdate(placement);
