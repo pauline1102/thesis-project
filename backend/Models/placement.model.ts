@@ -49,7 +49,6 @@ export async function createPlacement(placement: Placement): Promise<Placement>{
  */
 export async function updatePlacement(placement: Placement1): Promise<void>{
   const {DeskId, PersonId, ValidFrom, ValidTo}: Placement1 = placement; 
-  console.log("updatePlacement params:", { DeskId, PersonId, ValidFrom, ValidTo }); 
   await pool.query(
     `UPDATE Placement 
     SET ValidTo = $1 
