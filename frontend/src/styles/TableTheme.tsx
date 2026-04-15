@@ -9,5 +9,6 @@ export const ITUTheme = themeQuartz
         foregroundColor: "#1D161D",
         headerBackgroundColor: "#FADDFD",
         headerTextColor: "#1D161D",
-        oddRowBackgroundColor: "#F9DCFC4D"
+        oddRowBackgroundColor: "#F9DCFC4D",
+        rowHoverColor: "#FAD3FFDE"
     });

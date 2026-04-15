@@ -3,7 +3,7 @@ import { Link } from 'react-router-dom';
 import "../styles/NavBar.css";
 
 
-function NavBarITU() {
+function NavBar() {
   return (
     <Navbar id="navbar" fixed="top" expand="sm" className="custom-navbar border-bottom shadow-sm">
       <Container fluid className="px-4">
@@ -38,29 +38,4 @@ function NavBarITU() {
   );
 }
 
-
-/**
- * Horizontal navigation bar for top of the webpage
- * @returns Navigation bar for webpage
- */
-function NavBar() {
-  return (
-    <>
-      <Navbar id="navbar" fixed="top" expand="lg" className='bg-body-tertiary'>
-        <Container>
-          <Navbar.Brand as={Link} to="/" id="brand">Home</Navbar.Brand>
-          <Nav>
-            <Nav.Link as={Link} to="/people/">
-              <i className="bi bi-people me-2"></i> People
-            </Nav.Link>
-            <Nav.Link as={Link} to="/desks/">
-              <i className="bi bi-display me-2"></i> Desks
-            </Nav.Link>
-          </Nav>
-        </Container>
-      </Navbar>
-    </>
-  )
-}
-
-export default NavBarITU; 
+export default NavBar; 
