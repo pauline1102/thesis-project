@@ -72,7 +72,6 @@ export function LoginForm() {
                                 <Field name='email' type='email' className='form-control' required />
 
                                 <div className='text-danger'>
-                                    {/* Doens't work atm :( */}
                                     <ErrorMessage name='email' />
                                 </div>
                             </div>
