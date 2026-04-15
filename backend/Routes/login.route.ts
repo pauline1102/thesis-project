@@ -1,5 +1,5 @@
 /**
- * function/library used for hashing passwrod
+ * function/library used for hashing password
  * const bcrypt = require('bcrypt');
 > bcrypt.hashSync('<password_to_hash>', 12); 
  */
