@@ -27,3 +27,11 @@ export async function createGuest(guest: Person): Promise<Person> {
     
     return guest;
 }
+
+export async function guestEmailUnique(email: string): Promise<boolean> {
+    const res = await pool.query(
+        `SELECT * FROM Guest
+        WHERE email = $1`, [email]
+    )
+    return res.rowCount === 0;
+}

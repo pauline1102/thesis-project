@@ -82,10 +82,14 @@ export async function getPersonPlacements(personId: string): Promise<Placement[]
 }
 export async function deletePlacement(placement: Placement1): Promise<void>{
   const {DeskId, PersonId, ValidFrom, ValidTo}: Placement1 = placement; 
-  await pool.query(
+  const result = await pool.query(
     `DELETE FROM Placement 
       WHERE PersonId = $1 
       AND DeskId = $2 
       AND ValidFrom = $3`, [PersonId, DeskId, ValidFrom],
   );
+
+  if (result.rowCount === 0) {
+    throw new Error("Placement not found"); 
+  }
 };

@@ -11,6 +11,12 @@ import { Person } from "../../Shared/Person";
 export async function addGuest (req: Request, res: Response): Promise<void> {
     try {
         const guest: Person = req.body;
+        // Check that the email is unique
+        const emailUnique: boolean = await model.guestEmailUnique(String(guest.email));
+        if(!emailUnique){
+            res.status(409).json({ error: 'The guest email already exists in the system'})
+            return;
+        }
         console.log("controller: ", guest);
         const assignment = await model.createGuest(guest);
         res.status(201).json(guest);
@@ -24,3 +30,4 @@ export async function addGuest (req: Request, res: Response): Promise<void> {
         }
     }
 }
+

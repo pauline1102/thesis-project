@@ -1,12 +1,12 @@
 import { useState } from "react";
 import Select, { type ActionMeta, type SingleValue } from 'react-select';
-import type { SelectOption } from "src/types/SelectOption";
+import type { SelectOption } from "../../types/SelectOption";
 import type { Person } from "@Shared/Person";
 import { Form } from "react-bootstrap";
 import '../../styles/Placement.css';
 import type { Placement } from "@Shared/Placement";
 import { DialogueBox } from "./DialogueBox";
-import type { OffCanvasProps } from "src/types/OffCanvasProps";
+import type { OffCanvasProps } from "../../types/OffCanvasProps";
 import { GenericOffCanvas } from "../SidebarForm/OffCanvas";
 import { GenericFormGroup } from "../SidebarForm/FormGroup";
 import { FormActions } from "../SidebarForm/FormActions";
@@ -102,7 +102,12 @@ export function DeletePlacement(props: OffCanvasProps) {
                 }
             );
             if (!res.ok) {
-                alert(res.statusText);
+                const data = await res.json();
+                if (res.status === 404) {
+                    alert("Couldn't find the chosen placement, please refresh the page and try again");
+                } else {
+                    alert(data.error ?? "Failed to delete placement");
+                }
                 return;
             }
             success();
@@ -193,7 +198,7 @@ export function DeletePlacement(props: OffCanvasProps) {
                         />
                     </GenericFormGroup>
 
-                    <FormActions submitText="Delete" onCancel={handleClose} />
+                    <FormActions submitText="Delete" onCancel={handleClose} disableSubmit={!selectedPlacement}/>
                 </Form>
             </GenericOffCanvas>
             <DialogueBox show={showDelTask} onHide={() => setShowDelTask(false)} onPlacementDeleted={submitDelete} />

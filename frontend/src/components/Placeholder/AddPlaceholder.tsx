@@ -2,7 +2,7 @@ import type { Person } from "@Shared/Person";
 import { useState } from "react";
 import { Form } from "react-bootstrap";
 import { GenericOffCanvas } from "../SidebarForm/OffCanvas";
-import type { OffCanvasProps } from "src/types/OffCanvasProps";
+import type { OffCanvasProps } from "../../types/OffCanvasProps";
 import { inputChangeHandler } from "../SidebarForm/InputHandlers";
 import { GenericFormGroup } from "../SidebarForm/FormGroup";
 import { FormActions } from "../SidebarForm/FormActions";
@@ -86,7 +86,7 @@ export function AddPlaceholder(props: OffCanvasProps) {
                 <GenericFormGroup label="Fullname or alias" required className="mb-3">
                     <Form.Control name="fullname" required={true} onChange={handleInputChange} />
                 </GenericFormGroup>
-                <FormActions submitText="Add" onCancel={handleClose} />
+                <FormActions submitText="Add" onCancel={handleClose} disableSubmit={!placeholder.fullname} />
             </Form>
         </GenericOffCanvas>
     )

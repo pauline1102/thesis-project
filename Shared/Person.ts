@@ -3,7 +3,7 @@ export type Person = {
   fullname: string;
   ituusername?: string;
   hoursperweek?: number;
-  startdate?: string;
+  startdate?: string | null;
   enddate?: string;
   departmenthead?: boolean;
   departmentid?: string;

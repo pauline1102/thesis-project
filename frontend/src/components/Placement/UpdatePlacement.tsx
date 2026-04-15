@@ -1,12 +1,12 @@
 import { useState } from "react";
 import Select, { type ActionMeta, type SingleValue } from 'react-select';
-import type { SelectOption } from "src/types/SelectOption";
+import type { SelectOption } from "../../types/SelectOption";
 import type { Person } from "@Shared/Person";
 import { Form } from "react-bootstrap";
 import '../../styles/Placement.css';
 import type { Placement } from "@Shared/Placement";
 import { GenericOffCanvas } from "../SidebarForm/OffCanvas";
-import type { OffCanvasProps } from "src/types/OffCanvasProps";
+import type { OffCanvasProps } from "../../types/OffCanvasProps";
 import { GenericFormGroup } from "../SidebarForm/FormGroup";
 import { FormActions } from "../SidebarForm/FormActions";
 import { useSelectOptions } from "../SidebarForm/useSelectOptions";
@@ -80,6 +80,10 @@ export function UpdatePlacement(props: OffCanvasProps) {
      */
     async function submitUpdate(event: React.SubmitEvent): Promise<void> {
         event.preventDefault();
+        if (placement.validTo !== null && placement.validFrom > placement.validTo) {
+            alert("Valid from is later than Valid to");
+            return;
+        }
         try {
             const token = localStorage.getItem('token');
             if(!token) {
@@ -98,6 +102,18 @@ export function UpdatePlacement(props: OffCanvasProps) {
             );
             if (!res.ok) {
                 const data = await res.json();
+                // if Person in the placement already has a desk in the given timeperiod, 
+                // the user is asked to confirm the current placement
+                if (data.requiresConfirmation) {
+                    const approved = window.confirm(data.message);
+
+                    if (approved) {
+                        // if user approves the placement, submitWithOverride is called, that updates placements as usual
+                        await submitWithOverride();
+                    }
+                    return;
+                }
+                console.log(data.error);
                 alert(data.error);
                 return;
             }
@@ -106,6 +122,26 @@ export function UpdatePlacement(props: OffCanvasProps) {
             console.log("Error updating placement");
         } finally {
             console.log("updatePlacement triggered");
+        }
+    }
+
+    async function submitWithOverride() {
+        const res = await fetch(`${import.meta.env.VITE_API_URL}/placements/`, {
+            method: 'PATCH',
+            headers: {
+                'Content-Type': 'application/json'
+            },
+            body: JSON.stringify({
+                PersonId: placement.personId,
+                DeskId: placement.deskId,
+                ValidFrom: placement.validFrom,
+                ValidTo: placement.validTo,
+                overrideWarning: true
+            })
+        });
+        if (res.ok) {
+            console.log(res.body);
+            success();
         }
     }
 
@@ -199,7 +235,7 @@ export function UpdatePlacement(props: OffCanvasProps) {
                     <Form.Control type="month" name="validTo" onChange={handleInputChange} disabled={!placement.personId}/>
                 </GenericFormGroup>
 
-                <FormActions submitText="Update" onCancel={handleClose} />
+                <FormActions submitText="Update" onCancel={handleClose} disableSubmit={!placement.deskId || !placement.personId || !placement.validFrom}/>
 
 
             </Form>

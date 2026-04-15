@@ -2,7 +2,7 @@ import type { Person } from "@Shared/Person";
 import { useState } from "react";
 import { Form } from "react-bootstrap";
 import { GenericOffCanvas } from "../SidebarForm/OffCanvas";
-import type { OffCanvasProps } from "src/types/OffCanvasProps";
+import type { OffCanvasProps } from "../../types/OffCanvasProps";
 import { GenericFormGroup } from "../SidebarForm/FormGroup";
 import { FormActions } from "../SidebarForm/FormActions";
 import { inputChangeHandler } from "../SidebarForm/InputHandlers";
@@ -19,6 +19,7 @@ export function AddGuest(props: OffCanvasProps) {
     // States
     const [guest, setGuest] = useState<Person>(emptyGuest);
 
+
     /** Helper function that defines behavior of form-component when a new guest is successfully added */
     function success() {
         setGuest(emptyGuest);
@@ -32,7 +33,11 @@ export function AddGuest(props: OffCanvasProps) {
 
     async function submitNewGuest(event: React.SubmitEvent): Promise<void> {
         event.preventDefault();
-           try {
+        if (guest.enddate !== null && guest.startdate! > guest.enddate!) {
+            alert("The start date is later than the end date");
+            return;
+        }
+        try {
             const token = localStorage.getItem('token');
             if(!token) {
                 alert(`You are not logged in`);
@@ -57,7 +62,8 @@ export function AddGuest(props: OffCanvasProps) {
         } catch (error) {
             console.log("Error adding guest to the database: ", error);
         }
-    }
+        }
+    
 
     /** 
      * Helper function to handle input change in the input fields 
@@ -103,7 +109,7 @@ export function AddGuest(props: OffCanvasProps) {
                     </GenericFormGroup>
                 </div>
 
-                <FormActions submitText="Add guest" onCancel={handleClose} />
+                <FormActions submitText="Add" onCancel={handleClose} disableSubmit={(!guest.fullname || !guest.startdate || !guest.email)} />
             </Form>
         </GenericOffCanvas>
     )

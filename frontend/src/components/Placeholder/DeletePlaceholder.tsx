@@ -1,10 +1,10 @@
 import { useState } from "react";
 import Select, { type ActionMeta, type SingleValue } from 'react-select';
-import type { SelectOption } from "src/types/SelectOption";
+import type { SelectOption } from "../../types/SelectOption";
 import type { Person } from "@Shared/Person";
 import { Form } from "react-bootstrap";
 import '../../styles/Placement.css';
-import type { OffCanvasProps } from "src/types/OffCanvasProps";
+import type { OffCanvasProps } from "../../types/OffCanvasProps";
 import { GenericOffCanvas } from "../SidebarForm/OffCanvas";
 import { GenericFormGroup } from "../SidebarForm/FormGroup";
 import { FormActions } from "../SidebarForm/FormActions";
@@ -74,7 +74,11 @@ export function DeletePlaceholder(props: OffCanvasProps) {
                 );
                 if (!res.ok) {
                     const data = await res.json();
-                    alert(data.error);
+                    if (res.status === 404) {
+                        alert("Couldn't find the chosen placeholder, please refresh the page and try again");
+                    } else {
+                        alert(data.error ?? "Failed to delete placeholder");
+                    }
                     return;
                 }
                 success();
@@ -128,7 +132,7 @@ export function DeletePlaceholder(props: OffCanvasProps) {
                         onChange={handleSelectChange}
                     />
                 </GenericFormGroup>
-                <FormActions submitText="Delete" onCancel={handleClose} />
+                <FormActions submitText="Delete" onCancel={handleClose} disableSubmit={!placeholder}/>
             </Form>
         </GenericOffCanvas>
     )

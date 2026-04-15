@@ -4,9 +4,9 @@ import { Form } from 'react-bootstrap';
 import type { Person } from "@Shared/Person";
 import type { Desk } from '@Shared/IDesk';
 import type { Placement } from '@Shared/Placement';
-import type { SelectOption } from "src/types/SelectOption";
+import type { SelectOption } from "../../types/SelectOption";
 import '../../styles/Placement.css';
-import type { OffCanvasProps } from "src/types/OffCanvasProps";
+import type { OffCanvasProps } from "../../types/OffCanvasProps";
 import { GenericOffCanvas } from "../SidebarForm/OffCanvas";
 import { GenericFormGroup } from "../SidebarForm/FormGroup";
 import { FormActions } from "../SidebarForm/FormActions";
@@ -217,7 +217,7 @@ export function AddPlacement(props: OffCanvasProps) {
                     </GenericFormGroup>
                 </div>
 
-                <FormActions submitText="Add" onCancel={handleClose} />
+                <FormActions submitText="Add" onCancel={handleClose} disableSubmit={!placement.deskId || !placement.personId || !placement.validFrom} />
 
             </Form>
         </GenericOffCanvas>

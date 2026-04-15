@@ -23,6 +23,17 @@ export async function createPlaceholder(placeholder: Person): Promise<void> {
         [fullname]);
 }
 
+export async function placeholderNameUnique(fullname: string): Promise<boolean> {
+    const res = await pool.query(
+        `SELECT * FROM Placeholder pl
+        FULL JOIN Person pe ON pl.personid = pe.id
+        WHERE pe.fullname = $1
+        AND pl.id IS NOT NULL`, [fullname]
+    )
+    return res.rowCount === 0;
+}
+
+
 export async function getPlaceholders(): Promise<Person[]> {
     const res = await pool.query(
         `SELECT pe.id, pe.fullname FROM Person pe
@@ -43,8 +54,13 @@ export async function deletePlaceholder(personId: string): Promise<void> {
         await client.query('BEGIN');
         await client.query('DELETE FROM Placeholder WHERE PersonId = $1', [personId]);
         await client.query('DELETE FROM Placement WHERE PersonId = $1', [personId]);
-        await client.query('DELETE FROM Person WHERE Id = $1', [personId]);
+        // Checks if the placeholder to be deleted even exists and therefore got deleted
+        const result = await client.query('DELETE FROM Person WHERE Id = $1', [personId]);
+        if (result.rowCount === 0) {
+            throw new Error("Placeholder not found");
+        }
         await client.query('COMMIT');
+
     } catch (err) {
         await client.query('ROLLBACK');
         throw err;
