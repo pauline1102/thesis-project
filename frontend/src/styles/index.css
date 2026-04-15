@@ -11,6 +11,10 @@
   text-rendering: optimizeLegibility;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
+
+  --bs-primary: rgb(85, 230, 143);
+  /* Set the RGB version for focus glows (use a color picker to get the 3 numbers) */
+  --bs-primary-rgb: rgb(85, 230, 143);
 }
 
 a {
@@ -28,7 +32,7 @@ body {
   place-items: center;
   min-width: 320px;
   min-height: 100vh;
-  padding-top: 30px;
+  padding-top: 5px;
 }
 
 
@@ -47,19 +51,30 @@ button {
   font-size: 1em;
   font-weight: 500;
   font-family: inherit;
-  background-color: #1a1a1a;
+  background-color: rgb(85, 230, 143);
   cursor: pointer;
   transition: border-color 0.25s;
 }
 button:hover {
-  border-color: #646cff;
+  border-color: rgb(85, 230, 143);
 }
 button:focus,
 button:focus-visible {
   outline: 4px auto -webkit-focus-ring-color;
 }
 
+.btn-primary {
+  background-color:rgb(85, 230, 143);
+  color: rgb(0, 0, 0);
+}
+
 .popover-header {
+  background-color: rgb(250, 221, 253) !important;
+    color: rgb(29, 22, 29); 
+    border-bottom: 1px solid rgb(141, 124, 143); 
+}
+
+.card-header {
   background-color: rgb(250, 221, 253) !important;
     color: rgb(29, 22, 29); 
     border-bottom: 1px solid rgb(141, 124, 143); 
@@ -74,7 +89,7 @@ button:focus-visible {
     color: #747bff;
   }
   button {
-    background-color: #f9f9f9;
+    background-color: rgb(85, 230, 143);
   }
 }
 

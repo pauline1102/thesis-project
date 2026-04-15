@@ -6,7 +6,7 @@ import {
 } from "react";
 import { Card } from 'react-bootstrap';
 import type { Person } from "@Shared/Person";
-import type { Position } from 'src/types/IPosition';
+import type { Position } from '../../types/IPosition';
 import '../../styles/Desk.css'
 
 /**

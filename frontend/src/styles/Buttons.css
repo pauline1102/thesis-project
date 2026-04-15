@@ -16,6 +16,8 @@
   color: rgb(29, 22, 29);
 }
 
+
+
 .btn-outline-itu {
   background-color: white;
   color: rgb(29, 22, 29);
@@ -32,6 +34,12 @@
   color: rgb(0, 0, 0);
 }
 
+.btn-add:disabled {
+  background-color: rgba(85, 230, 143, 0.441);
+  color: rgb(29, 22, 29);
+  border: none;
+}
+
 .btn-add:hover {
   background-color:rgb(68, 183, 114);
   color: rgb(0, 0, 0);
@@ -40,6 +48,12 @@
 .btn-delete {
   background-color: rgb(255, 124, 174);
   color: rgb(0, 0, 0);
+}
+
+.btn-delete:disabled {
+  background-color: rgba(255, 124, 174, 0.441);
+  color: rgb(0, 0, 0);
+  border: none;
 }
 
 .btn-delete:hover {
@@ -57,3 +71,4 @@
   color:rgb(0, 0, 0);
   border: none;
 }
+

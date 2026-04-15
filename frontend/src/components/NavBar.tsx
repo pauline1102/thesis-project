@@ -1,5 +1,5 @@
 import { useContext } from 'react';
-import { Container, Navbar, Nav } from 'react-bootstrap';
+import { Container, Navbar, Nav, Stack } from 'react-bootstrap';
 import { Link } from 'react-router-dom';
 import "../styles/NavBar.css";
 
@@ -7,7 +7,7 @@ import { AuthContext } from '../App';
 import { LogoutUser } from './Login/LogoutUser';
 
 function NavBar() {
-  const {user} = useContext(AuthContext); 
+  const { user } = useContext(AuthContext);
   return (
     <Navbar id="navbar" fixed="top" expand="sm" className="custom-navbar border-bottom shadow-sm">
       <Container fluid className="px-4">
@@ -22,22 +22,33 @@ function NavBar() {
         </Navbar.Brand>
 
         {/* The Hamburger Button (only visible on small screens) */}
-        <Navbar.Toggle aria-controls="basic-navbar-nav"/>
+        <Navbar.Toggle aria-controls="basic-navbar-nav" />
 
         {/* This part collapses/expands */}
         <Navbar.Collapse id="basic-navbar-nav">
-  
-          <Nav className="ms-auto"> {/* ms-auto pushes links to the right */}
-            {user ? <LogoutUser/> : <Nav.Link as={Link} to="/">Login</Nav.Link>}
-            <Nav.Link as={Link} to="/people/" className="d-flex flex-column align-items-center mx-2">
-              <i className="bi bi-people-fill fs-4"></i> 
-              <span style={{ fontSize: '0.5rem' }}>People</span>
-            </Nav.Link>
-            <Nav.Link as={Link} to="/desks/" className="d-flex flex-column align-items-center mx-2">
-              <i className="bi bi-building-fill fs-4"></i> 
-              <span style={{ fontSize: '0.5rem' }}>Desks</span>
-            </Nav.Link>
-          </Nav>
+          <Stack direction="horizontal" gap={4} className="w-100">
+          <div className="ms-auto"></div>
+            <Nav >
+              <Nav.Link as={Link} to="/people/" className="d-flex flex-column align-items-center mx-2">
+                <i className="bi bi-people-fill fs-4"></i>
+                <span style={{ fontSize: '0.5rem' }}>People</span>
+              </Nav.Link>
+              <Nav.Link as={Link} to="/desks/" className="d-flex flex-column align-items-center mx-2">
+                <i className="bi bi-building-fill fs-4"></i>
+                <span style={{ fontSize: '0.5rem' }}>Desks</span>
+              </Nav.Link>
+            </Nav>
+            
+            <Nav>
+              {user ?
+                <LogoutUser /> :
+                <Nav.Link as={Link} to="/" className="d-flex flex-column align-items-center mx-2">
+                  <i className="bi bi-person-circle fs-4"></i>
+                  <span style={{ fontSize: '0.5rem' }}>Login</span>
+                </Nav.Link>
+              }
+            </Nav>
+          </Stack>
         </Navbar.Collapse>
       </Container>
     </Navbar>

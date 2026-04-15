@@ -110,7 +110,7 @@ function DeskPage() {
   }
   return (
     <>
-      <Container fluid className="px-4" style={{ height: 650 }} >
+      <Container fluid className="px-1" style={{ height: 650 }} >
         <Row className="align-items-center mb-1 mt-1" >
           <Col>
             <h1>Desks</h1>
