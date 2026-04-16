@@ -37,6 +37,10 @@ function NavBar() {
                 <i className="bi bi-building-fill fs-4"></i>
                 <span style={{ fontSize: '0.5rem' }}>Desks</span>
               </Nav.Link>
+              <Nav.Link as={Link} to="/floorplan/" className="d-flex flex-column align-items-center mx-2">
+                <i className="bi bi-grid-3x3-gap-fill fs-4" ></i>
+                <span style={{ fontSize: '0.5rem' }}>Floorplan</span>
+              </Nav.Link>
             </Nav>
             
             <Nav>

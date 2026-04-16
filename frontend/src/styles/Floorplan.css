@@ -1,0 +1,16 @@
+/* .floorplanPage{
+    overflow-wrap: normal;
+    height: fit-content;
+} */
+
+.floorplanContainer{
+    width: 100%;
+    height: 100%;
+    display: flex;
+    justify-content: center;
+}
+
+.floorplanPage h1{
+    text-align: center;
+    padding-bottom: 5vh;
+}
