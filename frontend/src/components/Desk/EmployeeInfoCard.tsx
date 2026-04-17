@@ -12,7 +12,7 @@ import '../../styles/Desk.css'
 /**
  * Employee Information Card that appears when you hover over a person in the Desk Table
  */
-export function EmployeeInfoCard (props: ITooltipParams) {
+export function EmployeeInfoCard(props: ITooltipParams) {
     // url for static serving of the portraits
     // can maybe me changed, if we make an environment variable for the backend endpoints too
     const baseImageUrl = "http://localhost:3000/portraits/";
@@ -56,9 +56,9 @@ export function EmployeeInfoCard (props: ITooltipParams) {
     if (person) {
         // checks if the person has a portrait, and if yes, it fetches the portrait from the backend
         const image = (
-            (person.portrait !== null) ? 
-            <Card.Img className="portrait" src={baseImageUrl+(person.portrait)} alt="Employee portrait"/> : 
-            ''
+            (person.portrait !== null) ?
+                <Card.Img className="portrait" src={baseImageUrl + (person.portrait)} alt="Employee portrait" /> :
+                ''
         );
         return (
             <>
@@ -69,15 +69,25 @@ export function EmployeeInfoCard (props: ITooltipParams) {
                         <Card.Title> {person.fullname} </Card.Title> <br />
                         {image}
                         <Card.Text >
-                            <div> Email: <br /> {person.email || person.ituusername + "@itu.dk" || ''} </div> <br />
-                            <div> Department: <br /> {person.departmentid} </div> <br />
-                            <div> Positions: <br /> {positions?.map((e, index) =>
+                            Email: <br /> {person.email || person.ituusername + "@itu.dk" || ''}
+                        </Card.Text>
+                        <Card.Text >
+                            Department: <br /> {person.departmentid}
+                        </Card.Text>
+                        <Card.Text >
+                            Positions: <br /> {positions?.map((e, index) =>
                                 <span key={index}>
-                                    {e.position} <br />
-                                </span>)} </div> <br />
-                            <div> Type: <br /> {person.persontype}</div> <br />
-                            <div> Start date: <br /> {person.startdate}</div> <br />
-                            <div> End date:  <br /> {person.enddate} </div>
+                                    {e.position}
+                                </span>)}
+                        </Card.Text>
+                        <Card.Text >
+                            Type: <br /> {person.persontype}
+                        </Card.Text>
+                        <Card.Text >
+                            Start date: <br /> {person.startdate}
+                        </Card.Text>
+                        <Card.Text >
+                            End date:  <br /> {person.enddate}
                         </Card.Text>
                     </Card.Body>
                 </Card>
