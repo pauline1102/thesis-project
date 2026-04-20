@@ -1,8 +1,10 @@
 //import { useState } from 'react';
 import { Stage, Layer, Image, Shape, Rect, Group, Circle, Text } from 'react-konva';
 import useImage from 'use-image';
-import floorplansvg from '../../assets/4f_floorplan.svg';
 import floorplanblank from '../../assets/4f-blank.png';
+import { useEffect, useState } from 'react';
+import type { DeskFigure } from "@Shared/DeskFigure";
+import type { PlacementInfoFP } from '@Shared/PlacementInfoFP';
 
 function Background() {
     const [image] = useImage(floorplanblank);
@@ -594,7 +596,7 @@ type componentProps = {
     id: string;
     rotation: number;
     textColor?: string;
-    isActive?: boolean
+    isActive?: boolean; 
 }
 
 function Person ({ x, y, id, rotation}: componentProps){
@@ -649,7 +651,30 @@ function Desk({ x, y, id, rotation, textColor, isActive }: componentProps) {
     );
 };
 
-export function Floorplan() {
+type floorplanProps = {
+    floor: string; 
+}
+
+export function Floorplan(props: floorplanProps) {
+    const [deskData, setDeskData] = useState<DeskFigure[]>();
+    const [placementData, setPlacementData] = useState<PlacementInfoFP[]>(); 
+
+    useEffect(() => {
+        fetch(`${import.meta.env.VITE_API_URL}/placements/floorplan?floor=${props.floor}`).then(r => r.json()).then(setPlacementData);
+        
+    }, []);
+
+    useEffect(() => {
+        fetch(`${import.meta.env.VITE_API_URL}/desks`).then(r => r.json()).then(setDeskData);
+    }, []);
+
+    console.log(placementData); 
+    console.log(deskData); 
+
+
+
+    
+ 
     return (
         <Stage width={1600} height={1312} style={{ border: '10px solid red' }}>
             <Layer>

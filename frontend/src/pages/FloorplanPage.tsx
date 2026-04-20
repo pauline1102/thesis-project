@@ -10,7 +10,7 @@ export function FloorplanPage(){
                 <div className="floorplanPage">
                     <h1>Floorplan</h1>
                     {/* <FloorplanSvg/> */}
-                    <Floorplan/>
+                    <Floorplan floor='4T'/>
                     {/* <img src={floorplan} style={{width: '100vw'}}/> */}
     
                 </div>

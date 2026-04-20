@@ -69,3 +69,9 @@ CREATE TABLE users (
 );
 
 
+--- ALTER Department TABLE
+ALTER TABLE Department ADD color VARCHAR(20); 
+
+ALTER TABLE Desk ADD x INTEGER; 
+ALTER TABLE Desk ADD y INTEGER; 
+ALTER TABLE Desk ADD rotation INTEGER; 
