@@ -21,6 +21,7 @@
     "jsonwebtoken": "^9.0.3",
     "path": "^0.12.7",
     "pg": "^8.18.0",
+    "ts-graphviz": "^3.0.7",
     "tsconfig": "^7.0.0"
   },
   "devDependencies": {
