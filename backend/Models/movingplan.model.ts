@@ -1,3 +1,4 @@
+import { Relocation } from "@Shared/Relocation";
 import { pool } from "../db";
 
 import { attribute as _, Digraph, Subgraph, Node, Edge, toDot } from 'ts-graphviz';
@@ -28,15 +29,11 @@ export async function exampleGraph() {
 
 }
 
-type Relocation = {
-    deskId: string;
-    personNow: string;
-    personNext: string;
-    personNowTo: string;
-    personNextFrom: string;
-};
 
-export async function getRelocations(): Promise<Relocation[]> {
+
+export async function getRelocations(month: string): Promise<Relocation[]> {
+    // Figure out how to get the correct dates from month to input into the query:)
+
     const result = await pool.query(
         `WITH relocations AS (
             SELECT 
@@ -57,11 +54,11 @@ export async function getRelocations(): Promise<Relocation[]> {
                 pl1.PersonId IS DISTINCT FROM pl2.PersonId
         )
         SELECT 
-            re.deskId,
-            re.personNow,
-            re.personNext,
-            dest.DeskId AS personNowTo,
-            orig.DeskId AS personNextFrom
+            re.deskId AS "deskId",
+            re.personNow AS "personNow",
+            re.personNext AS "personNext",
+            dest.DeskId AS "personNowTo",
+            orig.DeskId AS "personNextFrom"
         FROM relocations re
         -- Find where personNow is going 
         LEFT JOIN Placement dest ON re.personNow = dest.PersonId
