@@ -5,7 +5,8 @@ import { Relocation } from "@Shared/Relocation";
 
 export async function generateMovingplan(req: Request, res: Response): Promise<void> {
     try {
-        const month: string = String(req.params.month);
+        const month = req.params.month as string; // With the format 
+        
         // Fetches the relocations for the given month
         const relocations: Relocation[] = await model.getRelocations(month);
 
@@ -31,7 +32,7 @@ function generateDot(month: string, relocs: Relocation[]): string {
 
     // Iterate over each relocation for each desk
     relocs.forEach((reloc: Relocation) => {
-        console.log(reloc);
+        //console.log(reloc);
         const { deskId, personNow, personNext, personNowTo, personNextFrom } = reloc;
 
         // Handle change in desk for personNow
@@ -52,20 +53,9 @@ function generateDot(month: string, relocs: Relocation[]): string {
         /* if (personNext !== null && personNextFrom !== null) {
             dot += (` "${personNextFrom}" -> "${deskId}" [label="${personNext}"];`);
         }  */
-        
-
-        // The excel logic from Peter
-        // It is not entirely working because the in/out is not specified in the table
-        /* if(deskId !== personNowTo || personNow !== null) {
-            dot += (` "${String(deskId)}" -> "${personNowTo}" [label="${personNow}"];`);
-        } 
-        if(deskId !== personNextFrom || personNext !== null || personNextFrom === null) {
-            dot += (` "${String(personNextFrom)}" -> "${deskId}" [label="${personNext}"];`);
-        } */
-
     });
 
-    dot += (` label="Moves for seating from June Drawn ${Date.now()}";}`);
+    dot += (` label="Moves for seating from ${month}-01 | Drawn ${new Date().toISOString().split('T')[0]}";}`);
     console.log(dot);
 
     return dot;

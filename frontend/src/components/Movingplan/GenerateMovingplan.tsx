@@ -12,12 +12,16 @@ type MovingplanInputProps = {
 
 
 export function GenerateMovingplan(props: MovingplanInputProps) {
-    const [relocationMonth, setRelocationMonth] = useState<Date>()
-    
-    async function submitRelocationMonth(): Promise<void> {
+    const [relocationMonth, setRelocationMonth] = useState<string>()
+
+    async function submitRelocationMonth(event: React.SubmitEvent): Promise<void> {
+        event.preventDefault();
+
+        console.log(relocationMonth);
+
         try {
             const res = await fetch(`${import.meta.env.VITE_API_URL}/movingplans/${relocationMonth}`)
-            
+
             if (!res.ok) {
                 const data = await res.json();
                 alert(data.error.message);
@@ -37,8 +41,7 @@ export function GenerateMovingplan(props: MovingplanInputProps) {
      * @param event Created event when a date is inputted in the form
      */
     const handleInputChange = (event: React.ChangeEvent<HTMLInputElement>) => {
-        inputChangeHandler(setRelocationMonth, event);
-        //console.log(guest);
+        setRelocationMonth(event.target.value);
     }
 
     return (
