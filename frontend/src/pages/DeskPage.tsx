@@ -12,6 +12,7 @@ import { DeletePlacement } from "../components/Placement/DeletePlacement";
 import { type ModalType } from "../types/ModalType";
 import { MonthRangeInput } from "../components/Desk/MonthRangeInput";
 import { AuthContext } from "../App";
+import { GenerateMovingplan } from "../components/Movingplan/GenerateMovingplan";
 
 
 const useModalManager = () => {
@@ -76,7 +77,11 @@ function DeskPage() {
   const [forwardCount] = useState(5);
   const [showRangeInput, setShowRangeInput] = useState(false);
   const target = useRef(null);
+
   const [months, setMonths] = useState<Date[]>(currentDateRange());
+
+  const [showMPInput, setShowMPInput] = useState(false);
+  const movingplanTarget = useRef(null);
 
   const from = subtractMonthsToDate(currentDate, backCount);
   const to = addMonthsToDate(currentDate, forwardCount);
@@ -126,6 +131,7 @@ function DeskPage() {
                   </DropdownButton>
                 </div> : null}
               <div className="d-flex gap-3 mb-2">
+                <Button className="btn-sm" variant="itu" size="sm" ref={movingplanTarget} onClick={() => setShowMPInput(true)}> Generate moving plan</Button>
                 <SearchBar />
                 <ButtonGroup className="mb-2" size="sm">
                   <Button className="btn-sm" variant="itu" ref={target} onClick={() => setShowRangeInput(!showRangeInput)}> <i className="bi bi-calendar-range"></i> </Button>
@@ -144,6 +150,7 @@ function DeskPage() {
         < UpdatePlacement show={modal.activeModal === 'UPDATE'} onHide={modal.close} onNewVersion={modal.refresh} />
         < DeletePlacement show={modal.activeModal === 'DELETE'} onHide={modal.close} onNewVersion={modal.refresh} />
         < MonthRangeInput show={showRangeInput} target={target} handleNewDate={updateRange} handleClose={() => setShowRangeInput(!showRangeInput)} startDate={startDate} endDate={endDate} />
+        < GenerateMovingplan show={showMPInput} target={movingplanTarget} handleClose={() => setShowMPInput(false)}/>
       </div>
     </>
   )

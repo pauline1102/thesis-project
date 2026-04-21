@@ -1,5 +1,4 @@
 import express from "express";
-
 import { authenticateToken } from "../middleware/authMiddleware";
 import { generateMovingplan } from "../Controllers/movingplan.controller";
 

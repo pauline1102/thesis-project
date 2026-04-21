@@ -1,1 +1,1 @@
-digraph dfa {size="11.7,8.3";rotate=90;rankdir=LR;"3E11" -> "out" [label="ojar"];"3E13" -> "out" [label="mamy"];"4E02" -> "out" [label="lawe"];"in" -> "5B07" [label="jonaa"];label="Moves for seating from 2025-10-01; drawn Thursday 2026-04-16 at 11:05";}
+digraph dfa { size="11.7,8.3"; rotate=0; rankdir=LR; "4T101" -> "out" [label="7"]; "4T007" -> "4T012" [label="20"]; "in" -> "4T007" [label="31"]; label="Moves for seating from June Drawn 1776761641813";}
