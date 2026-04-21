@@ -24,23 +24,32 @@ export function GenerateMovingplan(props: MovingplanInputProps) {
             const blob = await res.blob();
 
             const url = window.URL.createObjectURL(blob);
+            // window.open(url, '_blank'); // Used to open in browser
             const a = document.createElement('a');
             a.href = url;
-            a.download = "movingplan.pdf";
+            a.download = `movingplan_${relocationMonth}.pdf`;
             a.click();
             window.URL.revokeObjectURL(url); // Clean up memory
 
-            /* if (!res.ok) {
+            if (!res.ok) {
                 const data = await res.blob();
-                alert(data.message);
+                alert(data);
                 return;
-            } */
+            }
+
+            success();
 
         } catch (error) {
             console.log("Error generating moving plan");
         } finally {
             console.log("GenerateMovingPlan triggered");
         }
+    }
+
+    function success() {
+        setRelocationMonth("");
+        // hides the form
+        props.handleClose();
     }
 
 
@@ -64,9 +73,7 @@ export function GenerateMovingplan(props: MovingplanInputProps) {
                         <FormActions submitText="Generate" submitVariant="add" onCancel={props.handleClose} />
                     </Form>
                 </PopoverBody>
-
             </Popover>
-
         </Overlay>
     )
 }
