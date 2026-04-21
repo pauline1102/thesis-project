@@ -1,6 +1,5 @@
 import { Overlay, Popover, PopoverBody, PopoverHeader, Form } from "react-bootstrap"
 import { GenericFormGroup } from "../SidebarForm/FormGroup";
-import { inputChangeHandler } from "../SidebarForm/InputHandlers";
 import { FormActions } from "../SidebarForm/FormActions";
 import { useState } from "react";
 
@@ -22,11 +21,20 @@ export function GenerateMovingplan(props: MovingplanInputProps) {
         try {
             const res = await fetch(`${import.meta.env.VITE_API_URL}/movingplans/${relocationMonth}`)
 
-            if (!res.ok) {
-                const data = await res.json();
-                alert(data.error.message);
+            const blob = await res.blob();
+
+            const url = window.URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = "movingplan.pdf";
+            a.click();
+            window.URL.revokeObjectURL(url); // Clean up memory
+
+            /* if (!res.ok) {
+                const data = await res.blob();
+                alert(data.message);
                 return;
-            }
+            } */
 
         } catch (error) {
             console.log("Error generating moving plan");
