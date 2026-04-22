@@ -21,7 +21,7 @@ export async function generateMovingplan(req: Request, res: Response): Promise<v
         res.setHeader('Content-Type', 'application/pdf');
 
         // 'attachment' forces a download, 'inline' tries to open in the browser
-        res.setHeader('Content-Disposition', 'inline; filename="movingplan.pdf"');
+        res.setHeader('Content-Disposition', 'attachment; filename="movingplan.pdf"');
 
         // When piping: the data flows from dotProcess.stdout -> res -> User's Browser
         pdfStream.pipe(res);
@@ -31,13 +31,11 @@ export async function generateMovingplan(req: Request, res: Response): Promise<v
             res.status(500).end();
         });
 
-
-
-    } catch (error) {
+    } catch (error: any) {
         if (error instanceof Error) {
-            res.status(400).send(error.message);
+            res.status(400).json({message: error.message});
         } else {
-            res.status(400).send("Unknown error occurred");
+            res.status(400).json("Unknown error occurred");
         }
     }
 }
@@ -67,7 +65,6 @@ function generateDot(month: string, relocs: Relocation[]): string {
     });
 
     dot += (` label="Relocations for ${month}-01 | Drawn ${new Date().toISOString().split('T')[0]}";}`);
-    console.log(dot);
 
     return dot;
 }

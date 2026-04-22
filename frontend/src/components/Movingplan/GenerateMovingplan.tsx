@@ -16,27 +16,24 @@ export function GenerateMovingplan(props: MovingplanInputProps) {
     async function submitRelocationMonth(event: React.SubmitEvent): Promise<void> {
         event.preventDefault();
 
-        console.log(relocationMonth);
-
         try {
             const res = await fetch(`${import.meta.env.VITE_API_URL}/movingplans/${relocationMonth}`)
 
-            const blob = await res.blob();
+            if (!res.ok) {
+                // Parse blob
+                const data = await res.json();
+                alert(data.message);
+                return;
+            }
 
+            const blob = await res.blob();
             const url = window.URL.createObjectURL(blob);
-            // window.open(url, '_blank'); // Used to open in browser
+            // window.open(url, '_blank'); // Used to open in browser instead of downloading it, change it in the backend as well
             const a = document.createElement('a');
             a.href = url;
             a.download = `movingplan_${relocationMonth}.pdf`;
             a.click();
             window.URL.revokeObjectURL(url); // Clean up memory
-
-            if (!res.ok) {
-                const data = await res.blob();
-                alert(data);
-                return;
-            }
-
             success();
 
         } catch (error) {
@@ -51,7 +48,6 @@ export function GenerateMovingplan(props: MovingplanInputProps) {
         // hides the form
         props.handleClose();
     }
-
 
     /** 
      * Helper function to handle input change in the input fields 

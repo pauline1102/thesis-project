@@ -2,9 +2,6 @@ import { Relocation } from "@Shared/Relocation";
 import { pool } from "../db";
 
 export async function getRelocations(month: string): Promise<Relocation[]> {
-    // Figure out how to get the correct dates from month to input into the query:)
-    console.log("MP.model: ", month);
-
     /*
     * Adds months to the current date
     * @param date "Today's date"
@@ -19,8 +16,6 @@ export async function getRelocations(month: string): Promise<Relocation[]> {
     const monthPrev = addMonthsToDate(month+"-01", -1);
     const monthNow = month + "-01";
     const monthNext = addMonthsToDate(month+"-01", 1);
-
-    console.log(monthPrev, monthNow, monthNext);
 
     const result = await pool.query(
         `WITH relocations AS (
@@ -61,5 +56,10 @@ export async function getRelocations(month: string): Promise<Relocation[]> {
             AND orig.ValidFrom < $2 
             AND (orig.ValidTo >= $1 OR orig.ValidTo IS NULL);`, [monthPrev, monthNow, monthNext]
     );
+
+    if(result.rowCount===0 || (result.rows[0].personNow === null && result.rows[0].personNext === null)) {
+        throw new Error(`No relocations found for ${month}`)
+    }
+
     return result.rows;
 }
