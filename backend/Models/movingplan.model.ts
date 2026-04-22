@@ -26,8 +26,8 @@ export async function getRelocations(month: string): Promise<Relocation[]> {
         `WITH relocations AS (
             SELECT 
                 d.Id AS deskId, 
-                pl1.PersonId AS personNow, 
-                pl2.PersonId AS personNext
+                pl1.PersonId AS personId1, 
+                pl2.PersonId AS personId2
             FROM Desk d
             -- Join for current placements
             LEFT JOIN Placement pl1 ON d.Id = pl1.DeskId 
@@ -43,17 +43,21 @@ export async function getRelocations(month: string): Promise<Relocation[]> {
         )
         SELECT 
             re.deskId AS "deskId",
-            re.personNow AS "personNow",
-            re.personNext AS "personNext",
+            pe1.fullname AS "personNow",
+            pe2.fullname AS "personNext",
             dest.DeskId AS "personNowTo",
             orig.DeskId AS "personNextFrom"
         FROM relocations re
+        -- Get fullname for personNow
+        LEFT JOIN Person pe1 ON pe1.id = re.personId1
+        -- Get fullname for personNext
+        LEFT JOIN Person pe2 ON pe2.id = re.personId2
         -- Find where personNow is going 
-        LEFT JOIN Placement dest ON re.personNow = dest.PersonId
+        LEFT JOIN Placement dest ON re.personId1 = dest.PersonId
             AND dest.ValidFrom < $3 
             AND (dest.ValidTo >= $2 OR dest.ValidTo IS NULL)
         -- Find where personNext is coming from 
-        LEFT JOIN Placement orig ON re.personNext = orig.PersonId
+        LEFT JOIN Placement orig ON re.personId2 = orig.PersonId
             AND orig.ValidFrom < $2 
             AND (orig.ValidTo >= $1 OR orig.ValidTo IS NULL);`, [monthPrev, monthNow, monthNext]
     );
