@@ -30,12 +30,12 @@ function NavBar() {
           <div className="ms-auto"></div>
             <Nav >
               <Nav.Link as={Link} to="/people/" className="d-flex flex-column align-items-center mx-2">
-                <i className="bi bi-people-fill fs-4"></i>
-                <span style={{ fontSize: '0.5rem' }}>People</span>
+                <i className="bi bi-people-fill fs-3"></i>
+                <span style={{ fontSize: '0.75rem', fontWeight: 'bold' }}>People</span>
               </Nav.Link>
               <Nav.Link as={Link} to="/desks/" className="d-flex flex-column align-items-center mx-2">
-                <i className="bi bi-building-fill fs-4"></i>
-                <span style={{ fontSize: '0.5rem' }}>Desks</span>
+                <i className="bi bi-building-fill fs-3"></i>
+                <span style={{ fontSize: '0.75rem', fontWeight: 'bold'}}>Desks</span>
               </Nav.Link>
             </Nav>
             
@@ -43,8 +43,8 @@ function NavBar() {
               {user ?
                 <LogoutUser /> :
                 <Nav.Link as={Link} to="/" className="d-flex flex-column align-items-center mx-2">
-                  <i className="bi bi-person-circle fs-4"></i>
-                  <span style={{ fontSize: '0.5rem' }}>Login</span>
+                  <i className="bi bi-person-circle fs-3"></i>
+                  <span style={{ fontSize: '0.75rem', fontWeight: 'bold' }}>Login</span>
                 </Nav.Link>
               }
             </Nav>
