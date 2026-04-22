@@ -1,5 +1,5 @@
 import "bootstrap/dist/css/bootstrap.css";
-import { Container, Row, Col, Button, DropdownButton, DropdownItem, ButtonGroup, Stack } from 'react-bootstrap';
+import { Container, Row, Col, Button, DropdownButton, DropdownItem, ButtonGroup, OverlayTrigger, Tooltip } from 'react-bootstrap';
 import '../styles/App.css';
 import '../styles/Buttons.css';
 import '../styles/index.css';
@@ -121,36 +121,45 @@ function DeskPage() {
             <h1>Desks</h1>
           </Col>
           <Col xs="auto" className="d-flex align-items-start gap-2">
-            <Stack gap={2}>
+            <div className="d-flex flex-column gap- w-100">
               {user ?
-                <div className="d-grid">
+                <div className="d-flex justify-content-end">
                   <DropdownButton className={"text-end"} id={"dropdown-button"} title={"Manage placements"} variant={"itu"} >
                     <DropdownItem onClick={() => modal.open('ADD')}> Add placement </DropdownItem>
                     <DropdownItem onClick={() => modal.open('UPDATE')}>Update placement</DropdownItem>
                     <DropdownItem onClick={() => modal.open('DELETE')}>Delete placement</DropdownItem>
                   </DropdownButton>
                 </div> : null}
-              <div className="d-flex gap-3 mb-2">
-                <Button className="btn-sm" variant="itu" size="sm" ref={movingplanTarget} onClick={() => setShowMPInput(true)}> Generate moving plan</Button>
-                <SearchBar />
-                <ButtonGroup className="mb-2" size="sm">
-                  <Button className="btn-sm" variant="itu" ref={target} onClick={() => setShowRangeInput(!showRangeInput)}> <i className="bi bi-calendar-range"></i> </Button>
+              <div className="d-flex align-items-center justify-content-between gap-2">
+                <div style={{ flex: 1, maxWidth: 300 }}>
+                  <SearchBar />
+                </div>
+                <div className="d-flex align-items-center"></div>
+                <OverlayTrigger placement="bottom" overlay={<Tooltip>Generate moving plan</Tooltip>}>
+                  <Button className="btn-sm" variant="itu" ref={movingplanTarget} onClick={() => setShowMPInput(true)}> <i className="bi bi-truck"></i> </Button>
+                </OverlayTrigger>
+                <ButtonGroup>
+                  <OverlayTrigger placement="bottom" overlay={<Tooltip>Choose months for table</Tooltip>}>
+                    <Button className="btn-sm" variant="itu" ref={target} onClick={() => setShowRangeInput(!showRangeInput)}> <i className="bi bi-calendar-range"></i> </Button>
+                  </OverlayTrigger>
+                  <OverlayTrigger placement="bottom" overlay={<Tooltip>Show default table view</Tooltip>}>
                   <Button className="btn-sm" onClick={clearDynamicView} variant="outline-itu">Default</Button>
+                  </OverlayTrigger>
                 </ButtonGroup>
               </div>
-            </Stack>
+            </div>
           </Col>
         </Row>
         <Row style={{ height: '90%' }}>
           <Col > <DesksTable refreshKey={modal.version} viewMonths={months} /> </Col>
         </Row>
-      </Container>
+      </Container >
       <div>
         < AddPlacement show={modal.activeModal === 'ADD'} onHide={modal.close} onNewVersion={modal.refresh} />
         < UpdatePlacement show={modal.activeModal === 'UPDATE'} onHide={modal.close} onNewVersion={modal.refresh} />
         < DeletePlacement show={modal.activeModal === 'DELETE'} onHide={modal.close} onNewVersion={modal.refresh} />
         < MonthRangeInput show={showRangeInput} target={target} handleNewDate={updateRange} handleClose={() => setShowRangeInput(!showRangeInput)} startDate={startDate} endDate={endDate} />
-        < GenerateMovingplan show={showMPInput} target={movingplanTarget} handleClose={() => setShowMPInput(false)}/>
+        < GenerateMovingplan show={showMPInput} target={movingplanTarget} handleClose={() => setShowMPInput(false)} />
       </div>
     </>
   )
