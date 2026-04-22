@@ -1,5 +1,5 @@
 import "bootstrap/dist/css/bootstrap.css";
-import { Container, Row, Col, Button, DropdownButton, DropdownItem, ButtonGroup, OverlayTrigger, Tooltip } from 'react-bootstrap';
+import { Container, Row, Col, Button, DropdownButton, DropdownItem, ButtonGroup } from 'react-bootstrap';
 import '../styles/App.css';
 import '../styles/Buttons.css';
 import '../styles/index.css';
@@ -135,16 +135,26 @@ function DeskPage() {
                   <SearchBar />
                 </div>
                 <div className="d-flex align-items-center"></div>
-                <OverlayTrigger placement="bottom" overlay={<Tooltip>Generate moving plan</Tooltip>}>
-                  <Button className="btn-sm" variant="itu" ref={movingplanTarget} onClick={() => setShowMPInput(true)}> <i className="bi bi-truck"></i> </Button>
-                </OverlayTrigger>
+
+                <Button
+                  className="btn-sm" variant="itu" ref={movingplanTarget} onClick={() => setShowMPInput(true)}
+                  data-bs-toggle="tooltip" data-bs-placement="bottom" title="Generate moving plan">
+                  <i className="bi bi-truck"></i>
+                </Button>
+
                 <ButtonGroup>
-                  <OverlayTrigger placement="bottom" overlay={<Tooltip>Choose months for table</Tooltip>}>
-                    <Button className="btn-sm" variant="itu" ref={target} onClick={() => setShowRangeInput(!showRangeInput)}> <i className="bi bi-calendar-range"></i> </Button>
-                  </OverlayTrigger>
-                  <OverlayTrigger placement="bottom" overlay={<Tooltip>Show default table view</Tooltip>}>
-                  <Button className="btn-sm" onClick={clearDynamicView} variant="outline-itu">Default</Button>
-                  </OverlayTrigger>
+                  <Button
+                    className="btn-sm" variant="itu" ref={target} onClick={() => setShowRangeInput(!showRangeInput)}
+                    data-bs-toggle="tooltip" data-bs-placement="bottom" title="Choose months for table">
+                    <i className="bi bi-calendar-range"></i>
+                  </Button>
+
+                  <Button
+                    className="btn-sm" onClick={clearDynamicView} variant="outline-itu"
+                    data-bs-toggle="tooltip" data-bs-placement="bottom" title="Show default table view">
+                    Default
+                  </Button>
+
                 </ButtonGroup>
               </div>
             </div>
