@@ -1,5 +1,5 @@
 import { useState, useEffect } from 'react';
-import type { SelectOption } from 'src/types/SelectOption';
+import type { SelectOption } from '../../types/SelectOption';
 
 // Custom React hook
 export function useSelectOptions<T>(

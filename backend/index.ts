@@ -10,8 +10,10 @@ import { spaceRouter } from "./Routes/space.route";
 import { placeholderRouter } from "./Routes/placeholder.route";
 import { guestRouter } from "./Routes/guest.route";
 import { userRouter } from "./Routes/login.route";
+import { movingplansRouter } from "./Routes/movingplan.route";
 import dotenv from 'dotenv';
 import path from "path";
+
 
 const app = express(); 
 const PORT = 3000; 
@@ -39,7 +41,8 @@ app.use("/positions", positionRouter);
 app.use("/spaces", spaceRouter);
 app.use("/placeholders", placeholderRouter);
 app.use("/guests", guestRouter);
-app.use("/login", userRouter)
+app.use("/login", userRouter);
+app.use("/movingplans", movingplansRouter);
 
 /**
  * "Catch all"-endpoint. If someone makes a request to an endpoint, we haven't defined,

@@ -1,5 +1,5 @@
 import "bootstrap/dist/css/bootstrap.css";
-import { Container, Row, Col, Button, DropdownButton, DropdownItem, ButtonGroup, Stack } from 'react-bootstrap';
+import { Container, Row, Col, Button, DropdownButton, DropdownItem, ButtonGroup } from 'react-bootstrap';
 import '../styles/App.css';
 import '../styles/Buttons.css';
 import '../styles/index.css';
@@ -12,6 +12,7 @@ import { DeletePlacement } from "../components/Placement/DeletePlacement";
 import { type ModalType } from "../types/ModalType";
 import { MonthRangeInput } from "../components/Desk/MonthRangeInput";
 import { AuthContext } from "../App";
+import { GenerateMovingplan } from "../components/Movingplan/GenerateMovingplan";
 
 
 const useModalManager = () => {
@@ -76,7 +77,11 @@ function DeskPage() {
   const [forwardCount] = useState(5);
   const [showRangeInput, setShowRangeInput] = useState(false);
   const target = useRef(null);
+
   const [months, setMonths] = useState<Date[]>(currentDateRange());
+
+  const [showMPInput, setShowMPInput] = useState(false);
+  const movingplanTarget = useRef(null);
 
   const from = subtractMonthsToDate(currentDate, backCount);
   const to = addMonthsToDate(currentDate, forwardCount);
@@ -116,34 +121,55 @@ function DeskPage() {
             <h1>Desks</h1>
           </Col>
           <Col xs="auto" className="d-flex align-items-start gap-2">
-            <Stack gap={2}>
+            <div className="d-flex flex-column gap- w-100">
               {user ?
-                <div className="d-grid">
+                <div className="d-flex justify-content-end">
                   <DropdownButton className={"text-end"} id={"dropdown-button"} title={"Manage placements"} variant={"itu"} >
                     <DropdownItem onClick={() => modal.open('ADD')}> Add placement </DropdownItem>
                     <DropdownItem onClick={() => modal.open('UPDATE')}>Update placement</DropdownItem>
                     <DropdownItem onClick={() => modal.open('DELETE')}>Delete placement</DropdownItem>
                   </DropdownButton>
                 </div> : null}
-              <div className="d-flex gap-3 mb-2">
-                <SearchBar />
-                <ButtonGroup className="mb-2" size="sm">
-                  <Button className="btn-sm" variant="itu" ref={target} onClick={() => setShowRangeInput(!showRangeInput)}> <i className="bi bi-calendar-range"></i> </Button>
-                  <Button className="btn-sm" onClick={clearDynamicView} variant="outline-itu">Default</Button>
+              <div className="d-flex align-items-center justify-content-between gap-2">
+                <div style={{ flex: 1, maxWidth: 300 }}>
+                  <SearchBar />
+                </div>
+                <div className="d-flex align-items-center"></div>
+
+                <Button
+                  className="btn-sm" variant="itu" ref={movingplanTarget} onClick={() => setShowMPInput(true)}
+                  data-bs-toggle="tooltip" data-bs-placement="bottom" title="Generate moving plan">
+                  <i className="bi bi-truck"></i>
+                </Button>
+
+                <ButtonGroup>
+                  <Button
+                    className="btn-sm" variant="itu" ref={target} onClick={() => setShowRangeInput(!showRangeInput)}
+                    data-bs-toggle="tooltip" data-bs-placement="bottom" title="Choose months for table">
+                    <i className="bi bi-calendar-range"></i>
+                  </Button>
+
+                  <Button
+                    className="btn-sm" onClick={clearDynamicView} variant="outline-itu"
+                    data-bs-toggle="tooltip" data-bs-placement="bottom" title="Show default table view">
+                    Default
+                  </Button>
+
                 </ButtonGroup>
               </div>
-            </Stack>
+            </div>
           </Col>
         </Row>
         <Row style={{ height: '90%' }}>
           <Col > <DesksTable refreshKey={modal.version} viewMonths={months} /> </Col>
         </Row>
-      </Container>
+      </Container >
       <div>
         < AddPlacement show={modal.activeModal === 'ADD'} onHide={modal.close} onNewVersion={modal.refresh} />
         < UpdatePlacement show={modal.activeModal === 'UPDATE'} onHide={modal.close} onNewVersion={modal.refresh} />
         < DeletePlacement show={modal.activeModal === 'DELETE'} onHide={modal.close} onNewVersion={modal.refresh} />
         < MonthRangeInput show={showRangeInput} target={target} handleNewDate={updateRange} handleClose={() => setShowRangeInput(!showRangeInput)} startDate={startDate} endDate={endDate} />
+        < GenerateMovingplan show={showMPInput} target={movingplanTarget} handleClose={() => setShowMPInput(false)} />
       </div>
     </>
   )

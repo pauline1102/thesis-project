@@ -28,7 +28,7 @@ export function AddPlacement(props: OffCanvasProps) {
     // Configuration for Select element - whether it's searchable or not
     const [isSearchable] = useState(true);
 
-    // the list of people to choose from in the People-Select component using the custom hook
+    // the list of desks to choose from in the People-Select component using the custom hook
     const deskOptions = useSelectOptions<Desk>(
         '/desks/',
         (d) => ({
@@ -68,7 +68,7 @@ export function AddPlacement(props: OffCanvasProps) {
             alert(`You are not logged in`);
             return;
         };
-        console.log(placement.validFrom, placement.validTo);
+        //console.log(placement.validFrom, placement.validTo);
         if (placement.validTo !== null && placement.validFrom > placement.validTo) {
             alert("Valid from is later than Valid to");
             return;
@@ -86,17 +86,6 @@ export function AddPlacement(props: OffCanvasProps) {
             );
             if (!res.ok) {
                 const data = await res.json();
-                // if Person in the placement already has a desk in the given timeperiod, 
-                // the user is asked to confirm the current placement
-                if (data.requiresConfirmation) {
-                    const approved = window.confirm(data.message);
-
-                    if (approved) {
-                        // if user approves the placement, submitWithOverride is called, that adds placements as usual
-                        await submitWithOverride();
-                    }
-                    return;
-                }
                 console.log(data.error);
                 alert(data.error);
                 return;
@@ -107,28 +96,6 @@ export function AddPlacement(props: OffCanvasProps) {
             console.log("Error adding placement to database");
         } finally {
             console.log("submitNewPlacement triggered");
-        }
-    }
-
-    /** Posts the new placement to the backend */
-    async function submitWithOverride() {
-        const token = localStorage.getItem('token');
-        const res = await fetch(`${import.meta.env.VITE_API_URL}/placements/`, {
-            method: 'POST',
-            headers: {
-                'Content-Type': 'application/json',
-                'Authorization': `Bearer ${token}`
-            },
-            body: JSON.stringify({
-                personId: placement.personId,
-                deskId: placement.deskId,
-                validFrom: placement.validFrom,
-                validTo: placement.validTo,
-                overrideWarning: true
-            })
-        });
-        if (res.ok) {
-            success();
         }
     }
 
