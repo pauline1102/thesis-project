@@ -42,7 +42,8 @@ export async function getAllDesks(req: Request, res: Response): Promise<void> {
 
 export async function getAllDeskFigures(req: Request, res: Response): Promise<void> {
   try{
-    const deskFigs: DeskFigure[] = await model.getDesksFigures(); 
+    const floor = req.query.floor as string; 
+    const deskFigs: DeskFigure[] = await model.getDesksFigures(floor); 
     res.json(deskFigs);
   } catch (error){
     if(error instanceof Error) {

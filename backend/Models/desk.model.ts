@@ -91,12 +91,13 @@ export async function getDesksInfo(): Promise<DeskInfo[]> {
  * Fetches information about all desks
  * @returns An array of {@link DeskInfo} objects
  */
-export async function getDesksFigures(): Promise<DeskFigure[]> {
+export async function getDesksFigures(floor:string): Promise<DeskFigure[]> {
   const result = await pool.query<DeskFigure>(
     `SELECT d.id, de.color, d.x, d.y, d.rotation 
     FROM Desk d 
     FULL JOIN Space s ON d.SpaceId = s.Id
-    JOIN Department de on s.department = de.departmentname;`
+    JOIN Department de on s.department = de.departmentname
+    WHERE d.id LIKE $1 || '%';`, [floor],
   );
   return result.rows;
 };

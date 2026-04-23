@@ -43,11 +43,12 @@ type componentProps = {
     scale: number;
 }
 
-function Background() {
-    const [image] = useImage(floorplanblank);
+ function Background() {
+        const [image] = useImage(floorplanblank);
 
-    return image ? <Image image={image} width={BACKGROUND_X} height={STAGE_Y} /> : null;
-}
+        return image ? <Image image={image} width={BACKGROUND_X} height={STAGE_Y} /> : null;
+    }
+
 
 function Desk({ x, y, id, rotation, textColor, inUse: isActive, scale }: componentProps) {
     return (
@@ -145,11 +146,11 @@ export function Floorplan(props: floorplanProps) {
 
     useEffect(() => {
         fetch(`${import.meta.env.VITE_API_URL}/placements/floorplan?floor=${props.floor}`).then(r => r.json()).then(setPlacementPeople);
-    }, []);
+    }, [props.floor]);
 
     useEffect(() => {
-        fetch(`${import.meta.env.VITE_API_URL}/desks/deskfigures/`).then(r => r.json()).then(setDeskData);
-    }, []);
+        fetch(`${import.meta.env.VITE_API_URL}/desks/deskfigures?floor=${props.floor}`).then(r => r.json()).then(setDeskData);
+    }, [props.floor]);
 
     useEffect(() => {
         fetch(`${import.meta.env.VITE_API_URL}/persons/peopleWoPlac/`).then(r => r.json()).then(setNoPlacementPeople);
@@ -253,14 +254,14 @@ export function Floorplan(props: floorplanProps) {
                     <Rect x={BACKGROUND_X} y={40} width={110} height={STAGE_Y} fill="#edeaea" />
                 </Group>
                 {Object.entries(deskData).map(([index, desk]) => (
-                    <Desk 
-                        key={index} 
-                        x={desk.x} 
-                        y={desk.y} 
-                        id={desk.id} 
-                        rotation={desk.rotation} 
-                        textColor={desk.color} 
-                        inUse={!placementPeople.some(p => p.deskid === desk.id)} 
+                    <Desk
+                        key={index}
+                        x={desk.x}
+                        y={desk.y}
+                        id={desk.id}
+                        rotation={desk.rotation}
+                        textColor={desk.color}
+                        inUse={!placementPeople.some(p => p.deskid === desk.id)}
                         scale={SCALE} />
                 ))}
                 {Object.entries(people).map(([index, p]) => {

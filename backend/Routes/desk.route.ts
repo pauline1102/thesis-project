@@ -8,4 +8,4 @@ export const deskRouter = express.Router();
 deskRouter.get("/", getAllDesks);
 
 deskRouter.get("/deskinfo/", getDeskInfo);
-deskRouter.get("/deskfigures/", getAllDeskFigures);
+deskRouter.get("/deskfigures", getAllDeskFigures);
