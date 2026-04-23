@@ -74,7 +74,7 @@ export async function addPlacement(req: Request, res: Response): Promise<void> {
  */
 export async function updatePlacement(req: Request, res: Response): Promise<void> {
     try {
-        const placement: Placement1 = req.body;
+        const placement: Placement = req.body;
         // Checks if the desk and person is available in the given time period
         const deskAvailable = await isDeskAvailableUpdate(placement);
         const personAvailable = await isPersonAvailableUpdate(placement);
@@ -126,15 +126,9 @@ export async function getPersonPlacements(req: Request, res: Response): Promise<
  * @returns 200 on success
  * @returns 400 with an error message on failure
  */
-type Placement1 = {
-    PersonId: string;
-    DeskId?: string;
-    ValidFrom: string;
-    ValidTo: string | null;
-}
 export async function deletePlacement(req: Request, res: Response): Promise<void> {
     try {
-        const placement: Placement1 = req.body;
+        const placement: Placement = req.body;
         await model.deletePlacement(placement);
         res.status(200).json(placement);
     } catch (error) {
