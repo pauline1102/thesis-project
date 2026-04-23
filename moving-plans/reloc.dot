@@ -1,1 +1,0 @@
-digraph dfa { size="11.7,8.3"; rotate=0; rankdir=LR; "4T101" -> "out" [label="7"]; "4T007" -> "4T012" [label="20"]; "in" -> "4T007" [label="31"]; label="Moves for seating from June Drawn 1776761641813";}
