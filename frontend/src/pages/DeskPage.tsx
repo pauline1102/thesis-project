@@ -9,26 +9,10 @@ import { AddPlacement } from "../components/Placement/AddPlacement";
 import SearchBar from "../components/Desk/SearchBar";
 import { UpdatePlacement } from "../components/Placement/UpdatePlacement";
 import { DeletePlacement } from "../components/Placement/DeletePlacement";
-import { type ModalType } from "../types/ModalType";
 import { MonthRangeInput } from "../components/Desk/MonthRangeInput";
 import { AuthContext } from "../App";
+import { useModalManager } from "../useModalManager";
 
-
-const useModalManager = () => {
-  const [activeModal, setActiveModal] = useState<ModalType>(null);
-  const [version, setVersion] = useState(0);
-
-  return {
-    activeModal,
-    open: (type: ModalType) => setActiveModal(type),
-    close: () => setActiveModal(null),
-    refresh: () => {
-      setVersion(v => v + 1);
-      setActiveModal(null);
-    },
-    version
-  };
-};
 
 /**
  * Adds months to the current date

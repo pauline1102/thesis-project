@@ -1,4 +1,4 @@
-import { useContext, useState } from "react";
+import { useContext } from "react";
 import { AuthContext } from "../App";
 import '../styles/Floorplan.css'
 import { Floorplan } from "../components/Floorplan/Floorplan";
@@ -6,25 +6,11 @@ import { AddPlacement } from "../components/Placement/AddPlacement";
 import SearchBar from "../components/Desk/SearchBar";
 import { UpdatePlacement } from "../components/Placement/UpdatePlacement";
 import { DeletePlacement } from "../components/Placement/DeletePlacement";
-import { type ModalType } from "../types/ModalType";
-import { Container, Row, Col, DropdownButton, DropdownItem, Stack } from 'react-bootstrap';
+import { useModalManager } from "../useModalManager";
+import { Container, Row, Col, DropdownButton, DropdownItem } from 'react-bootstrap';
 
 
-const useModalManager = () => {
-  const [activeModal, setActiveModal] = useState<ModalType>(null);
-  const [version, setVersion] = useState(0);
 
-  return {
-    activeModal,
-    open: (type: ModalType) => setActiveModal(type),
-    close: () => setActiveModal(null),
-    refresh: () => {
-      setVersion(v => v + 1);
-      setActiveModal(null);
-    },
-    version
-  };
-};
 
 export function FloorplanPage() {
     const { user } = useContext(AuthContext);
