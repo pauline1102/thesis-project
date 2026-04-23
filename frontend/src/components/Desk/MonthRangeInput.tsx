@@ -14,21 +14,24 @@ type MonthRangeTypeProps = {
 export function MonthRangeInput({ show, target, handleNewDate, handleClose, startDate, endDate }: MonthRangeTypeProps) {
     const [localStart, setLocalStart] = useState<Date>(startDate);
     const [localEnd, setLocalEnd] = useState<Date>(endDate);
-    /*  const [show, setShow] = useState(false);
-     const target = useRef(null); */
-
 
     const isChanged = localStart.getTime() !== startDate.getTime() && localEnd.getTime() !== endDate.getTime();
 
     const isValid = !localStart || !localEnd || localStart <= localEnd;
 
     const handleNewStartDate = (event: React.ChangeEvent<HTMLInputElement>) => {
-        console.log(event.currentTarget.value + "-01");
-        setLocalStart(new Date(event.currentTarget.value + "-01"));
+        if(event.currentTarget.value === ""){
+            setLocalStart(startDate);
+        }else{
+            setLocalStart(new Date(event.currentTarget.value + "-01"));
+        }
     }
     const handleNewEndDate = (event: React.ChangeEvent<HTMLInputElement>) => {
-        console.log(event.currentTarget.value + "-01");
-        setLocalEnd(new Date(event.currentTarget.value + "-01"));
+        if(event.currentTarget.value === ""){
+            setLocalEnd(endDate);
+        }else{
+            setLocalEnd(new Date(event.currentTarget.value + "-01"));
+        }
     }
 
     const handleSaving = () => {
