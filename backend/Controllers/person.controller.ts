@@ -28,7 +28,6 @@ export async function getAllPeople(req: Request, res: Response): Promise<void> {
  */
 export async function getPerson(req: Request, res: Response): Promise<void> {
   const id = req.params.id as string;
-  console.log("Controller ID", id);
   if (id !== undefined) {
     try {
       const person: Person = await model.getPerson(id);

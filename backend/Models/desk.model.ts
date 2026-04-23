@@ -23,51 +23,45 @@ export async function getAllDesks(): Promise<Desk[]> {
 export async function isDeskAvailable(potentialPlacement: Placement): Promise<boolean> {
   const { deskId, personId, validFrom, validTo }: Placement = potentialPlacement;
   //console.log("isDeskAvailable", DeskId, ValidTo, ValidFrom); 
-  const conflict = await pool.query(`SELECT DeskId, ValidFrom, ValidTo
-FROM Placement
-WHERE DeskId = $1
-AND (
-    (ValidFrom BETWEEN $2 AND $3)
-    OR
-    ($3 IS NULL AND ValidFrom <= $2)
-    OR
-    (ValidFrom <= $2 AND (ValidTo >= $2 OR ValidTo IS NULL OR ValidTo >= $3))
-
-)
-ORDER BY DeskId, ValidFrom;`, [deskId, validFrom, validTo],)
-  console.log("Conflict desk? ", conflict.rowCount === 0)
-  console.log(conflict.rows);
+  const conflict = await pool.query(`
+    SELECT DeskId, ValidFrom, ValidTo
+    FROM Placement
+    WHERE DeskId = $1
+    AND (
+        (ValidFrom BETWEEN $2 AND $3)
+        OR
+        ($3 IS NULL AND ValidFrom <= $2)
+        OR
+        (ValidFrom <= $2 AND (ValidTo >= $2 OR ValidTo IS NULL OR ValidTo >= $3))
+    )
+    ORDER BY DeskId, ValidFrom;`, [deskId, validFrom, validTo],)
+  /* console.log("Conflict desk? ", conflict.rowCount === 0)
+  console.log(conflict.rows); */
   return conflict.rowCount === 0;
 };
 
- type Placement1 = {
-    PersonId: string;
-    DeskId?: string;
-    ValidFrom: string;
-    ValidTo: string | null;
-}
 
 /**
  * Queries if a desk is available in a given time period 
  * @param potentialPlacement The potential placement specifying deskId and time period
  * @returns True if the desk is available in the potential placement's time period
  */
-export async function isDeskAvailableUpdate(potentialPlacement: Placement1): Promise<boolean> {
-  const { DeskId, PersonId, ValidFrom, ValidTo }: Placement1 = potentialPlacement;
+export async function isDeskAvailableUpdate(potentialPlacement: Placement): Promise<boolean> {
+  const { deskId, personId, validFrom, validTo }: Placement = potentialPlacement;
   //console.log("isDeskAvailable", DeskId, ValidTo, ValidFrom); 
-  const conflict = await pool.query(`SELECT DeskId, ValidFrom, ValidTo
-FROM Placement
-WHERE DeskId = $1
-AND ValidFrom != $2
-AND (
-    (ValidFrom BETWEEN $2 AND $3)
-    OR
-    ($3 IS NULL AND ValidFrom <= $2)
-    OR
-    (ValidFrom <= $2 AND (ValidTo >= $2 OR ValidTo IS NULL OR ValidTo >= $3))
-
-)
-ORDER BY DeskId, ValidFrom;`, [DeskId, ValidFrom, ValidTo],)
+  const conflict = await pool.query(`
+    SELECT DeskId, ValidFrom, ValidTo
+    FROM Placement
+    WHERE DeskId = $1
+    AND ValidFrom != $2
+    AND (
+        (ValidFrom BETWEEN $2 AND $3)
+        OR
+        ($3 IS NULL AND ValidFrom <= $2)
+        OR
+        (ValidFrom <= $2 AND (ValidTo >= $2 OR ValidTo IS NULL OR ValidTo >= $3))
+    )
+    ORDER BY DeskId, ValidFrom;`, [deskId, validFrom, validTo],)
   console.log("Conflict desk? ", conflict.rowCount === 0)
   console.log(conflict.rows);
   return conflict.rowCount === 0;
