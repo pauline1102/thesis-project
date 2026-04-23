@@ -44,7 +44,7 @@ export async function getTodaysPlacements(req: Request, res: Response): Promise<
         console.log("floor", floor); 
         ////console.log(validFrom, validTo)
         const placements: PlacementInfoFP[] = await model.getTodaysPlacements(floor);
-        console.log("getTodaysPlaceents", placements);
+        //console.log("getTodaysPlaceents", placements);
         res.json(placements);
     } catch (error) {
         if (error instanceof Error) {

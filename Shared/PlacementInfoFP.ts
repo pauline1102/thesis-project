@@ -1,5 +1,7 @@
 export type PlacementInfoFP = {
-    personid: number; 
-    deskid: string; 
     person: string; 
+    deskid: string; 
+    x: number; 
+    y: number; 
+    rotation: number; 
 }

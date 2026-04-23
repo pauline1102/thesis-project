@@ -34,24 +34,23 @@ ORDER BY Placement.DeskId, Placement.ValidFrom;`, [to, from],
  */
 export async function getTodaysPlacements(floor: string): Promise<PlacementInfoFP[]> {
   console.log("placement.model triggered"); 
-  const fl: string = floor; 
+ // const fl: string = floor; 
   const result = await pool.query<PlacementInfoFP>(
     `
     WITH Placeholders (Fullname, PersonId) AS (
-    SELECT Person.Fullname, Placeholder.PersonId FROM 
-    Placeholder INNER JOIN Person ON Placeholder.PersonId = Person.Id
+      SELECT Person.Fullname, Placeholder.PersonId FROM 
+      Placeholder INNER JOIN Person ON Placeholder.PersonId = Person.Id
     )
-    SELECT Placement.PersonId, Placement.DeskId, CONCAT (Employee.ItuUsername, Guest.Email, Placeholders.Fullname) as Person 
+    SELECT Placement.DeskId, CONCAT (Employee.ItuUsername, Guest.Email, Placeholders.Fullname) as Person, d.x, d.y, d.rotation
     FROM Placement
     FULL JOIN Guest ON Placement.PersonId = Guest.PersonId 
     FULL JOIN Placeholders ON Placement.PersonId = Placeholders.PersonId
     FULL JOIN Employee ON Placement.PersonId = Employee.PersonId
+    LEFT JOIN Desk d ON Placement.deskid = d.id
     WHERE Placement.ValidFrom  < CURRENT_DATE AND (Placement.ValidTo IS NULL OR Placement.ValidTo >= CURRENT_DATE)
     AND Placement.DeskId LIKE $1 || '%';
-    `, [fl],
+    `, [floor],
   );
-  console.log(result);
-  console.log("results", result.rows); 
   return result.rows;
 }
 

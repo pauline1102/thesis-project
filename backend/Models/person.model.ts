@@ -1,6 +1,7 @@
 import { pool } from "../db";
 import type { Person } from "../../Shared/Person";
 import type { Placement } from "../../Shared/Placement";
+import { PersonShort } from "@Shared/PersonShort";
 
 /**
  * Fetches all persons
@@ -98,3 +99,23 @@ export async function isPersonAvailableUpdate(potentialPlacement: Placement1): P
   console.log(conflict.rows);
   return conflict.rowCount === 0;
 };
+
+export async function getPeopleWithoutPlacementToday(): Promise<PersonShort[]> {
+  const result = await pool.query(`
+    WITH Placeholders (Fullname, PersonId) AS (
+      SELECT Person.Fullname, Placeholder.PersonId FROM 
+      Placeholder INNER JOIN Person ON Placeholder.PersonId = Person.Id
+    )
+    SELECT CONCAT (Employee.ItuUsername, Guest.Email, Placeholders.Fullname) as Person
+    FROM Person p
+    FULL JOIN Guest ON p.id = Guest.PersonId 
+    FULL JOIN Placeholders ON p.id = Placeholders.PersonId
+    FULL JOIN Employee ON p.id = Employee.PersonId
+    LEFT JOIN Placement pl 
+      ON p.id = pl.personid
+      AND pl.ValidFrom  < CURRENT_DATE AND (pl.ValidTo IS NULL OR pl.ValidTo >= CURRENT_DATE)
+    WHERE pl.personid IS NULL; 
+    `);
+    console.log(result.rows);
+    return result.rows;
+}

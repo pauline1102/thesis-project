@@ -604,13 +604,28 @@ WITH Placeholders (Fullname, PersonId) AS (
     SELECT Person.Fullname, Placeholder.PersonId FROM 
     Placeholder INNER JOIN Person ON Placeholder.PersonId = Person.Id
 )
-SELECT Placement.PersonId, Placement.DeskId, CONCAT (Employee.ItuUsername, Guest.Email, Placeholders.Fullname) as Person 
+SELECT Placement.DeskId, CONCAT (Employee.ItuUsername, Guest.Email, Placeholders.Fullname) as Person, d.x, d.y
 FROM Placement
 FULL JOIN Guest ON Placement.PersonId = Guest.PersonId 
 FULL JOIN Placeholders ON Placement.PersonId = Placeholders.PersonId
 FULL JOIN Employee ON Placement.PersonId = Employee.PersonId
+LEFT JOIN Desk d ON Placement.deskid = d.id
 WHERE Placement.ValidFrom  < '2026-04-01' AND (Placement.ValidTo IS NULL OR Placement.ValidTo >= '2026-04-01')
 AND Placement.DeskId LIKE '4T%';
+
+-- with placeholder
+WITH Placeholders (Fullname, PersonId) AS (
+    SELECT Person.Fullname, Placeholder.PersonId FROM 
+    Placeholder INNER JOIN Person ON Placeholder.PersonId = Person.Id
+)
+SELECT Placement.DeskId, CONCAT (Employee.ItuUsername, Guest.Email, Placeholders.Fullname) as Person, d.x, d.y
+FROM Placement
+FULL JOIN Guest ON Placement.PersonId = Guest.PersonId 
+FULL JOIN Placeholders ON Placement.PersonId = Placeholders.PersonId
+FULL JOIN Employee ON Placement.PersonId = Employee.PersonId
+LEFT JOIN Desk d ON Placement.deskid = d.id
+WHERE Placement.ValidFrom  < CURRENT_DATE AND (Placement.ValidTo IS NULL OR Placement.ValidTo >= CURRENT_DATE)
+AND Placement.DeskId LIKE $1 || '%';
 
 -- with placeholders
 WITH Placeholders (Fullname, PersonId) AS (
@@ -624,3 +639,27 @@ FULL JOIN Placeholders ON Placement.PersonId = Placeholders.PersonId
 FULL JOIN Employee ON Placement.PersonId = Employee.PersonId
 WHERE Placement.ValidFrom  < CURRENT_DATE AND (Placement.ValidTo IS NULL OR Placement.ValidTo >= CURRENT_DATE)
 AND Placement.DeskId LIKE $1 || '%';
+
+
+-- get people with no placement today
+SELECT p.*
+      FROM person p
+      LEFT JOIN placement pl
+        ON p.id = pl.personid
+        AND pl.date = CURRENT_DATE
+      WHERE pl.personid IS NULL;
+
+-- query for getting people without a placement at current_date
+WITH Placeholders (Fullname, PersonId) AS (
+    SELECT Person.Fullname, Placeholder.PersonId FROM 
+    Placeholder INNER JOIN Person ON Placeholder.PersonId = Person.Id
+)
+SELECT CONCAT (Employee.ItuUsername, Guest.Email, Placeholders.Fullname) as Person
+FROM Person p
+FULL JOIN Guest ON p.id = Guest.PersonId 
+FULL JOIN Placeholders ON p.id = Placeholders.PersonId
+FULL JOIN Employee ON p.id = Employee.PersonId
+LEFT JOIN Placement pl 
+    ON p.id = pl.personid
+    AND pl.ValidFrom  < CURRENT_DATE AND (pl.ValidTo IS NULL OR pl.ValidTo >= CURRENT_DATE)
+WHERE pl.personid IS NULL; 

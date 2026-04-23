@@ -3,6 +3,7 @@ import { pool } from "../db";
 import type { Desk } from "../../Shared/Desk";
 import type { DeskInfo } from "../../Shared/DeskInfo";
 import type { Placement } from "../../Shared/Placement";
+import { DeskFigure } from "@Shared/DeskFigure";
 
 /**
  * Fetches all desks
@@ -82,6 +83,20 @@ export async function getDesksInfo(): Promise<DeskInfo[]> {
     `SELECT d.Id, d.SpaceId AS "spaceId", s.Department 
     FROM Desk d 
     FULL JOIN Space s ON d.SpaceId = s.Id;`
+  );
+  return result.rows;
+};
+
+/**
+ * Fetches information about all desks
+ * @returns An array of {@link DeskInfo} objects
+ */
+export async function getDesksFigures(): Promise<DeskFigure[]> {
+  const result = await pool.query<DeskFigure>(
+    `SELECT d.id, de.color, d.x, d.y, d.rotation 
+    FROM Desk d 
+    FULL JOIN Space s ON d.SpaceId = s.Id
+    JOIN Department de on s.department = de.departmentname;`
   );
   return result.rows;
 };

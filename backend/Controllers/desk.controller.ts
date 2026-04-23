@@ -2,6 +2,7 @@ import { Request, Response } from "express";
 import * as model from "../Models/desk.model";
 import { Desk } from "../../Shared/Desk";
 import { DeskInfo } from "../../Shared/DeskInfo";
+import { DeskFigure } from "@Shared/DeskFigure";
 
 /**
  * Retrieves information of all desks
@@ -34,6 +35,19 @@ export async function getAllDesks(req: Request, res: Response): Promise<void> {
     if (error instanceof Error) {
       res.status(400).send(error.message);
     } else {
+      res.status(400).send("Unknown error occurred");
+    }
+  }
+}
+
+export async function getAllDeskFigures(req: Request, res: Response): Promise<void> {
+  try{
+    const deskFigs: DeskFigure[] = await model.getDesksFigures(); 
+    res.json(deskFigs);
+  } catch (error){
+    if(error instanceof Error) {
+      res.status(400).send(error.message); 
+    } else{
       res.status(400).send("Unknown error occurred");
     }
   }
