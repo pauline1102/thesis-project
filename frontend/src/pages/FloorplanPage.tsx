@@ -7,7 +7,7 @@ import SearchBar from "../components/Desk/SearchBar";
 import { UpdatePlacement } from "../components/Placement/UpdatePlacement";
 import { DeletePlacement } from "../components/Placement/DeletePlacement";
 import { useModalManager } from "../useModalManager";
-import { Container, Row, Col, DropdownButton, DropdownItem } from 'react-bootstrap';
+import { Container, Row, Col, DropdownButton, DropdownItem, Stack } from 'react-bootstrap';
 
 
 export function FloorplanPage() {
@@ -20,12 +20,16 @@ export function FloorplanPage() {
             <Container fluid className="px-1" style={{ height: 650 }} >
                 <Row className="align-items-center mb-1 mt-1" >
                     <Col>
-                        <h1>Floorplan</h1>
+                        <Stack>
+                            <h1 style={{paddingLeft:'1vh'}}>Floorplan</h1>
+                            <h6 style={{marginBottom:'-1vh', marginTop:'-1vh', paddingLeft:'1vh'}}>{floor.substring(0, 1)}. floor</h6>
+                        </Stack>
+
                     </Col>
                     <Col xs="auto" className="d-flex align-items-start gap-2">
                         <DropdownButton title={"Choose floor"} variant={"itu"}>
-                            <DropdownItem onClick={() => {setFloor('4T'); console.log(floor)}}>4th floor EHK</DropdownItem>
-                            <DropdownItem onClick={() => {setFloor('3T'); console.log(floor)}}>3th floor EHK</DropdownItem>
+                            <DropdownItem onClick={() => { setFloor('4T'); console.log(floor) }}>4th floor EHK</DropdownItem>
+                            <DropdownItem onClick={() => { setFloor('3T'); console.log(floor) }}>3th floor EHK</DropdownItem>
 
                         </DropdownButton>
                         {user ?

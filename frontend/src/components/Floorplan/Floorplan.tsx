@@ -1,6 +1,7 @@
 import { Stage, Layer, Image, Rect, Group, Circle, Text } from 'react-konva';
 import useImage from 'use-image';
-import floorplanblank from '../../assets/4f-blank.png';
+import floorplanblank4f from '../../assets/4f-blank.png';
+import floorplanblank3f from '../../assets/3f-blank.png';
 import { useEffect, useState } from 'react';
 import type { DeskFigure } from "@Shared/DeskFigure";
 import type { PlacementInfoFP } from '@Shared/PlacementInfoFP';
@@ -9,9 +10,12 @@ import type { KonvaEventObject } from 'konva/lib/Node';
 import type { Person } from '@Shared/Person';
 
 const PARKINGLOT_X = 1430;
+const PARKINGLOT_Y = 40;
 const BACKGROUND_X = 1400;
 const STAGE_Y = 1312;
 const STAGE_X = 1520;
+const HEIGHT_PARKINGLOT = STAGE_Y - 50;
+
 
 
 type floorplanProps = {
@@ -43,14 +47,11 @@ type componentProps = {
     scale: number;
 }
 
- function Background() {
-        const [image] = useImage(floorplanblank);
-
-        return image ? <Image image={image} width={BACKGROUND_X} height={STAGE_Y} /> : null;
-    }
 
 
-function Desk({ x, y, id, rotation, textColor, inUse: isActive, scale }: componentProps) {
+// add textcolor to params and insert in fill={'white'} instead of 'white' to use 
+// department colors
+function Desk({ x, y, id, rotation, inUse: isActive, scale }: componentProps) {
     return (
         <Group
             scale={{ x: scale, y: scale }}
@@ -154,7 +155,7 @@ export function Floorplan(props: floorplanProps) {
 
     useEffect(() => {
         fetch(`${import.meta.env.VITE_API_URL}/persons/peopleWoPlac/`).then(r => r.json()).then(setNoPlacementPeople);
-    }, []);
+    }, [props.floor]);
 
     useEffect(() => {
         const placed: PersonUI[] = placementPeople.map((p) => {
@@ -184,6 +185,12 @@ export function Floorplan(props: floorplanProps) {
         setPeople([...placed, ...unplaced]);
     }, [placementPeople, noPlacementPeople]);
 
+    function Background() {
+        const imageurl = props.floor === '4T' ? floorplanblank4f : floorplanblank3f
+        const [image] = useImage(imageurl);
+
+        return image ? <Image image={image} width={BACKGROUND_X} height={STAGE_Y} /> : null;
+    }
 
     function getNearbyDesk(pos: Coordinates, currentPersonId: string) {
         const SNAP_DISTANCE = 40;
@@ -204,7 +211,8 @@ export function Floorplan(props: floorplanProps) {
 
     function handlePersonDragEnd(id: string, newPos: Coordinates) {
         const desk = getNearbyDesk(newPos, id);
-
+        console.log(people);
+        console.log(people.filter(q => (q.x >= PARKINGLOT_X && q.y >= PARKINGLOT_Y)).length)
         setPeople(prev =>
             prev.map(p => {
                 if (p.id !== id) return p;
@@ -218,14 +226,16 @@ export function Floorplan(props: floorplanProps) {
                     };
                 }
 
-                if (newPos.x > PARKINGLOT_X && newPos.y > 20) {
+                if (newPos.x > (PARKINGLOT_X-50) && (newPos.y > PARKINGLOT_Y || newPos.y < PARKINGLOT_Y)) {
+                    const new_y = (people.filter(q => (q.x >= PARKINGLOT_X && q.y >= PARKINGLOT_Y)).length) * 45
                     return {
                         ...p,
-                        x: PARKINGLOT_X,
-                        y: newPos.y,
+                        x: new_y >= HEIGHT_PARKINGLOT ? PARKINGLOT_X + 60 : PARKINGLOT_X,
+                        y: new_y >= HEIGHT_PARKINGLOT ? PARKINGLOT_Y : new_y,
                         deskId: undefined,
                         rotation: 0,
                     };
+
                 }
 
                 return {
@@ -251,7 +261,7 @@ export function Floorplan(props: floorplanProps) {
                         fontStyle='bold'
                         fill={"black"}
                         fontSize={20} />
-                    <Rect x={BACKGROUND_X} y={40} width={110} height={STAGE_Y} fill="#edeaea" />
+                    <Rect x={BACKGROUND_X} y={PARKINGLOT_Y} width={110} height={HEIGHT_PARKINGLOT} fill="#edeaea" stroke="#959494" />
                 </Group>
                 {Object.entries(deskData).map(([index, desk]) => (
                     <Desk
