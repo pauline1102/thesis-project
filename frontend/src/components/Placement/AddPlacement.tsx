@@ -86,17 +86,6 @@ export function AddPlacement(props: OffCanvasProps) {
             );
             if (!res.ok) {
                 const data = await res.json();
-                // if Person in the placement already has a desk in the given timeperiod, 
-                // the user is asked to confirm the current placement
-                /* if (data.requiresConfirmation) {
-                    const approved = window.confirm(data.message);
-
-                    if (approved) {
-                        // if user approves the placement, submitWithOverride is called, that adds placements as usual
-                        await submitWithOverride();
-                    }
-                    return;
-                } */
                 console.log(data.error);
                 alert(data.error);
                 return;
@@ -109,28 +98,6 @@ export function AddPlacement(props: OffCanvasProps) {
             console.log("submitNewPlacement triggered");
         }
     }
-
-    /** Posts the new placement to the backend */
-    /* async function submitWithOverride() {
-        const token = localStorage.getItem('token');
-        const res = await fetch(`${import.meta.env.VITE_API_URL}/placements/`, {
-            method: 'POST',
-            headers: {
-                'Content-Type': 'application/json',
-                'Authorization': `Bearer ${token}`
-            },
-            body: JSON.stringify({
-                personId: placement.personId,
-                deskId: placement.deskId,
-                validFrom: placement.validFrom,
-                validTo: placement.validTo,
-                overrideWarning: true
-            })
-        });
-        if (res.ok) {
-            success();
-        }
-    } */
 
     /** 
      * Helper function to handle input change in the dates input fields 
