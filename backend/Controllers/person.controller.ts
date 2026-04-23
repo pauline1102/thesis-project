@@ -1,6 +1,7 @@
 import { Request, Response } from "express";
 import * as model from "../Models/person.model";
 import type { Person } from "../../Shared/Person";
+import { PersonShort } from "@Shared/PersonShort";
 
 /**
  * Retrieves information about all people 
@@ -40,4 +41,19 @@ export async function getPerson(req: Request, res: Response): Promise<void> {
       }
     }
   }
+}
+
+export async function getPeopleWOPlacementToday(req: Request,res: Response){
+  console.log("getPeopleWOPlacementToday triggered");
+  try {
+    const people: PersonShort[] = await model.getPeopleWithoutPlacementToday(); 
+    res.json(people);
+  } catch (error) {
+    if (error instanceof Error) {
+      res.status(400).send(error.message);
+    } else {
+      res.status(400).send("Unknown error occurred");
+    }
+  }
+
 }

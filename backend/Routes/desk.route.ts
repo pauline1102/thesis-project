@@ -1,5 +1,5 @@
 import express from "express";
-import { getAllDesks, getDeskInfo } from "../Controllers/desk.controller";
+import { getAllDesks, getDeskInfo, getAllDeskFigures } from "../Controllers/desk.controller";
 
 export const deskRouter = express.Router();
 
@@ -7,4 +7,5 @@ export const deskRouter = express.Router();
 
 deskRouter.get("/", getAllDesks);
 
-deskRouter.get("/deskinfo/", getDeskInfo)
+deskRouter.get("/deskinfo/", getDeskInfo);
+deskRouter.get("/deskfigures", getAllDeskFigures);

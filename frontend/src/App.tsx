@@ -12,6 +12,7 @@ import { jwtDecode } from "jwt-decode";
 import type { UserPayload } from "@Shared/UserPayload";
 import type { Token } from "@Shared/Token";
 import { Loading } from "./components/Login/Loading";
+import { FloorplanPage } from "./pages/FloorplanPage";
 
 
 export const AuthContext = createContext<AuthContextType>({
@@ -66,6 +67,7 @@ function App() {
               <Route path="/" element={<HomePage />} />
               <Route path="/people/" element={<PeoplePage />} />
               <Route path="/desks/" element={<DeskPage />} />
+              <Route path="/floorplan/" element={<FloorplanPage/>}/>
             </Routes>
           </div>
         </BrowserRouter>

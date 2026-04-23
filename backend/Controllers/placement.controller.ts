@@ -3,6 +3,7 @@ import * as model from "../Models/placement.model";
 import { Placement } from "../../Shared/Placement";
 import { isDeskAvailable, isDeskAvailableUpdate } from "../Models/desk.model";
 import { isPersonAvailable, isPersonAvailableUpdate } from "../Models/person.model";
+import { PlacementInfoFP } from "@Shared/PlacementInfoFP";
 
 /**
  * Retrieves all placements in a given time period
@@ -29,6 +30,30 @@ export async function getAllPlacements(req: Request, res: Response): Promise<voi
         }
     }
 }
+
+/**
+ * Retrieves all placements in a given time period
+ * @param req.query.validFrom The start date of the chosen time period
+ * @param req.query.validTo The end date of the chosen time period
+ * @returns 200 with an array of {@link Placement} objects on success
+ * @returns 400 with an error message on failure
+ */
+export async function getTodaysPlacements(req: Request, res: Response): Promise<void> {
+    try {
+        const floor = req.query.floor as string; 
+        console.log("floor", floor); 
+        const placements: PlacementInfoFP[] = await model.getTodaysPlacements(floor);
+
+        res.json(placements);
+    } catch (error) {
+        if (error instanceof Error) {
+            res.status(400).send(error.message);
+        } else {
+            res.status(400).send("Unknown error occurred");
+        }
+    }
+}
+
 
 /**
  * Adds a new placement

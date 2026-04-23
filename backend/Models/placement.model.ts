@@ -1,5 +1,6 @@
 import { pool } from "../db";
 import type { Placement } from "../../Shared/Placement";
+import { PlacementInfoFP } from "@Shared/PlacementInfoFP";
 
 /**
  * Fetches all placements in a given time period
@@ -22,6 +23,34 @@ export async function getPlacements(from: string, to: string): Promise<Placement
       OR (Placement.DeskId IS NULL AND Employee.ItuUsername IS NULL)
     ORDER BY Placement.DeskId, Placement.ValidFrom;`, [to, from],
       );
+  return result.rows;
+}
+
+/**
+ * Fetches all placements in a given time period
+ * @param from The start date of the time period
+ * @param to The end date of the time period
+ * @returns An array of {@link Placement} objects
+ */
+export async function getTodaysPlacements(floor: string): Promise<PlacementInfoFP[]> {
+  console.log("placement.model triggered"); 
+ // const fl: string = floor; 
+  const result = await pool.query<PlacementInfoFP>(
+    `
+    WITH Placeholders (Fullname, PersonId) AS (
+      SELECT Person.Fullname, Placeholder.PersonId FROM 
+      Placeholder INNER JOIN Person ON Placeholder.PersonId = Person.Id
+    )
+    SELECT Placement.DeskId, CONCAT (Employee.ItuUsername, Guest.Email, Placeholders.Fullname) as Person, d.x, d.y, d.rotation
+    FROM Placement
+    FULL JOIN Guest ON Placement.PersonId = Guest.PersonId 
+    FULL JOIN Placeholders ON Placement.PersonId = Placeholders.PersonId
+    FULL JOIN Employee ON Placement.PersonId = Employee.PersonId
+    LEFT JOIN Desk d ON Placement.deskid = d.id
+    WHERE Placement.ValidFrom  < CURRENT_DATE AND (Placement.ValidTo IS NULL OR Placement.ValidTo >= CURRENT_DATE)
+    AND Placement.DeskId LIKE $1 || '%';
+    `, [floor],
+  );
   return result.rows;
 }
 
