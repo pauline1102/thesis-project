@@ -105,7 +105,7 @@ export function UpdatePlacement(props: OffCanvasProps) {
                 const data = await res.json();
                 // if Person in the placement already has a desk in the given timeperiod, 
                 // the user is asked to confirm the current placement
-                if (data.requiresConfirmation) {
+                /* if (data.requiresConfirmation) {
                     const approved = window.confirm(data.message);
 
                     if (approved) {
@@ -113,7 +113,7 @@ export function UpdatePlacement(props: OffCanvasProps) {
                         await submitWithOverride();
                     }
                     return;
-                }
+                } */
                 console.log(data.error);
                 alert(data.error);
                 return;
@@ -126,7 +126,7 @@ export function UpdatePlacement(props: OffCanvasProps) {
         }
     }
 
-    async function submitWithOverride() {
+    /* async function submitWithOverride() {
         const res = await fetch(`${import.meta.env.VITE_API_URL}/placements/`, {
             method: 'PATCH',
             headers: {
@@ -144,7 +144,7 @@ export function UpdatePlacement(props: OffCanvasProps) {
             console.log(res.body);
             success();
         }
-    }
+    } */
 
     /** 
      * Helper function to handle input change in the dates input fields 
