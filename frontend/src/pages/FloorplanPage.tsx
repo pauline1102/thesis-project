@@ -38,7 +38,9 @@ export function FloorplanPage() {
                         <h1>Floorplan</h1>
                     </Col>
                     <Col xs="auto" className="d-flex align-items-start gap-2">
-                        <Stack gap={2}>
+                            <DropdownButton title={"Choose floor"} variant={"itu"}>
+                                <DropdownItem>4th floor EHK</DropdownItem>
+                            </DropdownButton>
                             {user ?
                                 <div className="d-grid">
                                     <DropdownButton className={"text-end"} id={"dropdown-button"} title={"Manage placements"} variant={"itu"} >
@@ -47,11 +49,11 @@ export function FloorplanPage() {
                                         <DropdownItem onClick={() => modal.open('DELETE')}>Delete placement</DropdownItem>
                                     </DropdownButton>
                                 </div> : null}
-                            <div className="d-flex gap-3 mb-2">
+                            <div className="d-flex gap-2 mb-2 mr-5">
                                 <SearchBar />
             
                             </div>
-                        </Stack>
+               
                     </Col>
                 </Row>
                 <Row style={{ height: '90%' }}>
