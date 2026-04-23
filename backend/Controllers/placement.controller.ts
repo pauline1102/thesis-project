@@ -73,12 +73,8 @@ export async function addPlacement(req: Request, res: Response): Promise<void> {
             res.status(409).json({ error: 'Desk is not available in that time period' });
             return;
         }
-        if (!personAvailable && !req.body.overrideWarning) {
-            res.status(409).json({
-                warning: true,
-                message: 'Person already has a desk in this time period',
-                requiresConfirmation: true
-            });
+        if (!personAvailable) {
+            res.status(409).json({ error: 'Person already has a desk in this time period'});
             return;
         }
         //console.log(placement); 
@@ -103,7 +99,7 @@ export async function addPlacement(req: Request, res: Response): Promise<void> {
  */
 export async function updatePlacement(req: Request, res: Response): Promise<void> {
     try {
-        const placement: Placement1 = req.body;
+        const placement: Placement = req.body;
         // Checks if the desk and person is available in the given time period
         const deskAvailable = await isDeskAvailableUpdate(placement);
         const personAvailable = await isPersonAvailableUpdate(placement);
@@ -112,12 +108,8 @@ export async function updatePlacement(req: Request, res: Response): Promise<void
             res.status(409).json({ error: 'Desk is not available in that time period' });
             return;
         }
-        if (!personAvailable && !req.body.overrideWarning) {
-            res.status(409).json({
-                warning: true,
-                message: 'Person already has a desk in this time period',
-                requiresConfirmation: true
-            });
+        if (!personAvailable) {
+            res.status(409).json({ error: 'Person already has a desk in this time period'});
             return;
         }
 
@@ -159,15 +151,9 @@ export async function getPersonPlacements(req: Request, res: Response): Promise<
  * @returns 200 on success
  * @returns 400 with an error message on failure
  */
-type Placement1 = {
-    PersonId: string;
-    DeskId?: string;
-    ValidFrom: string;
-    ValidTo: string | null;
-}
 export async function deletePlacement(req: Request, res: Response): Promise<void> {
     try {
-        const placement: Placement1 = req.body;
+        const placement: Placement = req.body;
         await model.deletePlacement(placement);
         res.status(200).json(placement);
     } catch (error) {

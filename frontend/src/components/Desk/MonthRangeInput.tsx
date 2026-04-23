@@ -20,7 +20,7 @@ export function MonthRangeInput({ show, target, handleNewDate, handleClose, star
 
     const isChanged = localStart.getTime() !== startDate.getTime() && localEnd.getTime() !== endDate.getTime();
 
-    const isValid = localStart <= localEnd;
+    const isValid = !localStart || !localEnd || localStart <= localEnd;
 
     const handleNewStartDate = (event: React.ChangeEvent<HTMLInputElement>) => {
         console.log(event.currentTarget.value + "-01");
@@ -35,6 +35,13 @@ export function MonthRangeInput({ show, target, handleNewDate, handleClose, star
         handleNewDate(localStart, localEnd);
         handleClose();
     }
+
+    const handleCancel = () => {
+        setLocalStart(startDate);
+        setLocalEnd(endDate);
+        handleClose();
+    }
+
     return (
         <Overlay target={target.current} show={show} placement="bottom">
             <Popover>
@@ -51,15 +58,11 @@ export function MonthRangeInput({ show, target, handleNewDate, handleClose, star
                         </p>
                         <div id="monthFormButtons">
                             <Button disabled={!isChanged || !isValid} onClick={handleSaving} className="btn-sm m-1" variant="add" >Save</Button>
-                            <Button onClick={handleClose} className="btn-sm m-1" variant="secondary">Cancel</Button>
+                            <Button onClick={handleCancel} className="btn-sm m-1" variant="secondary">Cancel</Button>
                         </div>
-
-
                     </div>
                 </PopoverBody>
-
             </Popover>
-
         </Overlay>
     )
 }
