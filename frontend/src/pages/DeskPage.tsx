@@ -105,7 +105,7 @@ function DeskPage() {
             <h1>Desks</h1>
           </Col>
           <Col xs="auto" className="d-flex align-items-start gap-2">
-            <div className="d-flex flex-column gap- w-100">
+            <div className="d-flex flex-column gap-2 w-100">
               {user ?
                 <div className="d-flex justify-content-end">
                   <DropdownButton className={"text-end"} id={"dropdown-button"} title={"Manage placements"} variant={"itu"} >
