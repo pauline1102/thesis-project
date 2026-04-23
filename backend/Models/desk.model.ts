@@ -62,8 +62,8 @@ export async function isDeskAvailableUpdate(potentialPlacement: Placement): Prom
         (ValidFrom <= $2 AND (ValidTo >= $2 OR ValidTo IS NULL OR ValidTo >= $3))
     )
     ORDER BY DeskId, ValidFrom;`, [deskId, validFrom, validTo],)
-  console.log("Conflict desk? ", conflict.rowCount === 0)
-  console.log(conflict.rows);
+  /* console.log("Conflict desk? ", conflict.rowCount === 0)
+  console.log(conflict.rows); */
   return conflict.rowCount === 0;
 };
 
