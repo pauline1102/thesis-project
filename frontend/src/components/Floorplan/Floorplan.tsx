@@ -15,6 +15,9 @@ const BACKGROUND_X = 1400;
 const STAGE_Y = 1312;
 const STAGE_X = 1520;
 const HEIGHT_PARKINGLOT = STAGE_Y - 50;
+const SCALE = 0.6;
+const SCALE_STAGE = 0.9;
+
 
 
 
@@ -143,8 +146,6 @@ export function Floorplan(props: floorplanProps) {
     const [people, setPeople] = useState<PersonUI[]>([]);
     const [draggingId, setDraggingId] = useState<string | null>(null);
 
-    const SCALE = 0.6;
-
     useEffect(() => {
         fetch(`${import.meta.env.VITE_API_URL}/placements/floorplan?floor=${props.floor}`).then(r => r.json()).then(setPlacementPeople);
     }, [props.floor]);
@@ -226,7 +227,7 @@ export function Floorplan(props: floorplanProps) {
                     };
                 }
 
-                if (newPos.x > (PARKINGLOT_X-50) && (newPos.y > PARKINGLOT_Y || newPos.y < PARKINGLOT_Y)) {
+                if (newPos.x > (PARKINGLOT_X - 50) && (newPos.y > PARKINGLOT_Y || newPos.y < PARKINGLOT_Y)) {
                     const new_y = (people.filter(q => (q.x >= PARKINGLOT_X && q.y >= PARKINGLOT_Y)).length) * 45
                     return {
                         ...p,
@@ -251,7 +252,7 @@ export function Floorplan(props: floorplanProps) {
 
 
     return (
-        <Stage width={STAGE_X} height={STAGE_Y} >
+        <Stage width={STAGE_X} height={STAGE_Y} scale={{ x: SCALE_STAGE, y: SCALE_STAGE }}>
             <Layer>
                 <Background />
             </Layer>
