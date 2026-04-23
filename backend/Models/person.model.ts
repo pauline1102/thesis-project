@@ -87,7 +87,5 @@ export async function isPersonAvailableUpdate(potentialPlacement: Placement): Pr
       AND ValidFrom <= $3  
       AND (ValidTo >= $2 OR ValidTo IS NULL)  
       ORDER BY ValidFrom`, [personId, validFrom, validTo],)
-  /* console.log("Conflict person? ", conflict.rowCount === 0)
-  console.log(conflict.rows); */
   return conflict.rowCount === 0;
 };
