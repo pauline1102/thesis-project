@@ -114,8 +114,7 @@ export async function getPeopleWithoutPlacementToday(): Promise<PersonShort[]> {
     LEFT JOIN Placement pl 
       ON p.id = pl.personid
       AND pl.ValidFrom  < CURRENT_DATE AND (pl.ValidTo IS NULL OR pl.ValidTo >= CURRENT_DATE)
-    WHERE pl.personid IS NULL
-    AND pl.DeskId LIKE $1 || '%'; 
+    WHERE pl.personid IS NULL; 
     `);
     console.log(result.rows);
     return result.rows;
