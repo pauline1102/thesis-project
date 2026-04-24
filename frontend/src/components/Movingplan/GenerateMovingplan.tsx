@@ -58,7 +58,7 @@ export function GenerateMovingplan(props: MovingplanInputProps) {
     }
 
     return (
-        <Overlay target={props.target.current} show={props.show} placement="bottom" >
+        <Overlay target={props.target.current} show={props.show} placement="bottom" rootClose={true} onHide={success}>
             <Popover>
                 <PopoverHeader>Generate moving plan for a chosen month </PopoverHeader>
                 < PopoverBody >
@@ -66,7 +66,7 @@ export function GenerateMovingplan(props: MovingplanInputProps) {
                         <GenericFormGroup label="Relocation month:" required className="mb-3">
                             <Form.Control type="month" name="month" required={true} onChange={handleInputChange} />
                         </GenericFormGroup>
-                        <FormActions submitText="Generate" submitVariant="add" onCancel={props.handleClose} />
+                        <FormActions submitText="Generate" submitVariant="add" onCancel={props.handleClose} disableSubmit={!relocationMonth}/>
                     </Form>
                 </PopoverBody>
             </Popover>
