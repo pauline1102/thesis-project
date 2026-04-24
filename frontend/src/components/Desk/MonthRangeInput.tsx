@@ -46,7 +46,7 @@ export function MonthRangeInput({ show, target, handleNewDate, handleClose, star
     }
 
     return (
-        <Overlay target={target.current} show={show} placement="bottom">
+        <Overlay target={target.current} show={show} placement="bottom" rootClose={true} onHide={handleCancel}>
             <Popover>
                 <PopoverHeader>Pick a new time range</PopoverHeader>
                 <PopoverBody>
