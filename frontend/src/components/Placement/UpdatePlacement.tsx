@@ -24,12 +24,12 @@ function formatDate(date: string): string {
 
 // Empty placement - used as initial state and to reset placement state
 const emptyPlacement = { personId: "", deskId: "", validFrom: "", validTo: null };
-type formError={
-    hasError: boolean, 
-    errorMessage: string; 
+type formError = {
+    hasError: boolean,
+    errorMessage: string;
 }
 
-const noError = {hasError: false, errorMessage: ''}
+const noError = { hasError: false, errorMessage: '' }
 /**
  * UpdatePlacement form component - used to update a placement's validTo date
  * @param props {@link UpdatePlacementProps} 
@@ -80,8 +80,8 @@ export function UpdatePlacement(props: OffCanvasProps) {
 
     /** Helper function to fully reset form and the necessary states */
     function resetForm() {
-        setHasError(noError); 
-        setValidToChanged(false); 
+        setHasError(noError);
+        setValidToChanged(false);
         setPlacement(emptyPlacement);
         setSelectedPlacement(null);
     }
@@ -132,7 +132,7 @@ export function UpdatePlacement(props: OffCanvasProps) {
      * @param event Created event when a date is inputted in the form
      */
     const handleInputChange = (event: React.ChangeEvent<HTMLInputElement>) => {
-        
+
         const { name, value } = event.target;
         console.log("input change value: ", value);
         if (value === '') {
@@ -144,8 +144,8 @@ export function UpdatePlacement(props: OffCanvasProps) {
             setPlacement({ ...placement, validTo: value + "-01" });
         }
         if (OGPlacement.validTo !== null && OGPlacement.validTo === value + "-01") {
-            setHasError({hasError: true, errorMessage: "You need to pick a new valid to-date."});
-            setValidToChanged(false); 
+            setHasError({ hasError: true, errorMessage: "This is the current value of the valid to date. You need to pick a new valid to-date." });
+            setValidToChanged(false);
         }
         setValidToChanged(true);
         console.log("after valid to select: ", placement);
@@ -184,6 +184,8 @@ export function UpdatePlacement(props: OffCanvasProps) {
             else if (actionMeta.name === 'Placement') {
                 setPlacement({ ...placement, deskId: "" });
                 setSelectedPlacement(null);
+                setHasError(noError);
+                setValidToChanged(false);
             }
         }
     }
