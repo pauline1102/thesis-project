@@ -273,6 +273,18 @@ SELECT
     '2020-01-01', NULL, false, 'Digital Business Innovation'
 FROM new_person;
 
+WITH new_person AS (
+    INSERT INTO Person (Fullname)
+    VALUES ('Sofus Wrisberg')
+    RETURNING Id
+)
+INSERT INTO Guest (
+    PersonId, 
+    Email, 
+    StartDate
+)
+SELECT Id, 'sowr@itu.dk', '2024-08-31' FROM new_person;
+
 -- Person 20
 WITH new_person AS (
     INSERT INTO Person (Fullname) VALUES ('Sarah Jenkins') RETURNING Id
@@ -321,17 +333,6 @@ INSERT INTO Positions (Position, ItuUsername) VALUES ('Student', 'majkj');
 INSERT INTO Positions (Position, ItuUsername) VALUES ('TA', 'majkj'); 
 INSERT INTO Positions (Position, ItuUsername) VALUES ('Student', 'palh'); 
 
-WITH new_person AS (
-    INSERT INTO Person (Fullname)
-    VALUES ('Sofus Wrisberg')
-    RETURNING Id
-)
-INSERT INTO Guest (
-    PersonId, 
-    Email, 
-    StartDate
-)
-SELECT Id, 'sowr@itu.dk', '2024-08-31' FROM new_person; 
 
 -- INSERT EHK 4th floor spaces into Databse 
 INSERT INTO Space (Id, Area, Building, SpaceType, Floor, Department) VALUES ('4F10', 120.5, 'EHK', 'openArea', 4, 'Software Engineering');
@@ -642,7 +643,7 @@ SELECT Id, '4T005', '2026-01-01' FROM Person WHERE Fullname = 'Sarah Jenkins';
 
 -- PERSON 21 (Marcus Thorne)
 INSERT INTO Placement (PersonId, DeskId, ValidFrom, ValidTo)
-SELECT Id, '3F29-06', '2025-06-01', '2026-03-01' FROM Person WHERE Fullname = 'Marcus Thorne';
+SELECT Id, '3F29-06', '2025-06-01', '2026-03-30' FROM Person WHERE Fullname = 'Marcus Thorne';
 INSERT INTO Placement (PersonId, DeskId, ValidFrom)
 SELECT Id, '4T006', '2026-04-01' FROM Person WHERE Fullname = 'Marcus Thorne';
 
@@ -656,7 +657,7 @@ SELECT Id, '4T007', '2025-08-01', '2026-12-01' FROM Person WHERE Fullname = 'Dav
 
 -- PERSON 24 (Riley Cooper)
 INSERT INTO Placement (PersonId, DeskId, ValidFrom, ValidTo)
-SELECT Id, '3F18-07', '2025-01-01', '2026-05-01' FROM Person WHERE Fullname = 'Riley Cooper';
+SELECT Id, '3F18-07', '2025-01-01', '2026-05-30' FROM Person WHERE Fullname = 'Riley Cooper';
 INSERT INTO Placement (PersonId, DeskId, ValidFrom)
 SELECT Id, '4T008', '2026-06-01' FROM Person WHERE Fullname = 'Riley Cooper';
 
