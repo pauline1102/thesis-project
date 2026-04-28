@@ -29,7 +29,7 @@ export function FloorplanPage() {
                     <Col xs="auto" className="d-flex align-items-start gap-2">
                         <DropdownButton title={"Choose floor"} variant={"itu"}>
                             <DropdownItem onClick={() => { setFloor('4T'); console.log(floor) }}>4th floor EHK</DropdownItem>
-                            <DropdownItem onClick={() => { setFloor('3T'); console.log(floor) }}>3th floor EHK</DropdownItem>
+                            <DropdownItem onClick={() => { setFloor('3'); console.log(floor) }}>3th floor EHK</DropdownItem>
 
                         </DropdownButton>
                         {user ?

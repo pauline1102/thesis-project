@@ -184,7 +184,7 @@ export function Floorplan(props: floorplanProps) {
             };
         });
         setPeople([...placed, ...unplaced]);
-    }, [placementPeople, noPlacementPeople]);
+    }, [placementPeople, noPlacementPeople, props.floor]);
 
     function Background() {
         const imageurl = props.floor === '4T' ? floorplanblank4f : floorplanblank3f
@@ -275,14 +275,14 @@ export function Floorplan(props: floorplanProps) {
                         inUse={!placementPeople.some(p => p.deskid === desk.id)}
                         scale={SCALE} />
                 ))}
-                {Object.entries(people).map(([index, p]) => {
+                {Object.entries(people).map(([, p]) => {
                     const isDragging = draggingId === p.id;
                     const isInParking = !p.deskId;
 
                     const scale = isDragging ? 0.95 : isInParking ? 0.90 : SCALE;
 
                     return <Person
-                        key={index}
+                        key={p.id}
                         x={p.x}
                         y={p.y}
                         id={p.displayName}
