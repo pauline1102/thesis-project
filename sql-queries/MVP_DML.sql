@@ -273,6 +273,18 @@ SELECT
     '2020-01-01', NULL, false, 'Digital Business Innovation'
 FROM new_person;
 
+WITH new_person AS (
+    INSERT INTO Person (Fullname)
+    VALUES ('Sofus Wrisberg')
+    RETURNING Id
+)
+INSERT INTO Guest (
+    PersonId, 
+    Email, 
+    StartDate
+)
+SELECT Id, 'sowr@itu.dk', '2024-08-31' FROM new_person;
+
 -- Person 20
 WITH new_person AS (
     INSERT INTO Person (Fullname) VALUES ('Sarah Jenkins') RETURNING Id
