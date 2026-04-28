@@ -17,7 +17,7 @@ import { useToasts } from "../Alerts/ToastContext";
 
 // Empty placement - used as initial state and to reset placement state
 const emptyPlacement = { personId: "", deskId: "", validFrom: "", validTo: null };
-const header = "Add placement:"
+const header = "Add placement"
 
 /**
  * AddPlacement form component - used to add placement

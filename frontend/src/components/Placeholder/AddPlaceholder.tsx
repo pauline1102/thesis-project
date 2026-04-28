@@ -11,7 +11,7 @@ import '../../styles/Buttons.css';
 import { useAlerts } from "../Alerts/AlertContext";
 
 const emptyPlaceholder = { id: -1, fullname: "" };
-const header = "Add placeholder:";
+const header = "Add placeholder";
 
 /**
  * AddPlaceholder form component - used to add a new placeholder

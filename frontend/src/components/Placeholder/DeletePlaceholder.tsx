@@ -16,7 +16,7 @@ import { DialogueBox } from "../Alerts/DialogueBox";
 
 
 const emptyPlaceholder: Person = { id: -1, fullname: "" };
-const header = "Delete placeholder:";
+const header = "Delete placeholder";
 
 /**
  * DeletePlaceholder form component - used to delete a placeholder
