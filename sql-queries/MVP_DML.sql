@@ -643,7 +643,7 @@ SELECT Id, '4T005', '2026-01-01' FROM Person WHERE Fullname = 'Sarah Jenkins';
 
 -- PERSON 21 (Marcus Thorne)
 INSERT INTO Placement (PersonId, DeskId, ValidFrom, ValidTo)
-SELECT Id, '3F29-06', '2025-06-01', '2026-03-01' FROM Person WHERE Fullname = 'Marcus Thorne';
+SELECT Id, '3F29-06', '2025-06-01', '2026-03-30' FROM Person WHERE Fullname = 'Marcus Thorne';
 INSERT INTO Placement (PersonId, DeskId, ValidFrom)
 SELECT Id, '4T006', '2026-04-01' FROM Person WHERE Fullname = 'Marcus Thorne';
 
