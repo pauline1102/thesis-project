@@ -4,6 +4,8 @@ import { ListGroup, Overlay, Popover, PopoverBody } from "react-bootstrap";
 interface ListProps {
   input: string;
   people: Person[];
+  show: boolean;
+  onHide: () => void;
 };
 
 /**
@@ -11,7 +13,7 @@ interface ListProps {
  * @param param0 {@link ListProps} - Input and people. Used to filter the people data.
  * @returns SearchList component
  */
-export function SearchList({ input, people }: ListProps) {
+export function SearchList({ input, people, show, onHide }: ListProps) {
   
   const filteredData = people.filter((person) => {
     if (input === '') return;
@@ -20,11 +22,10 @@ export function SearchList({ input, people }: ListProps) {
     }
   });
   return (
-    <Overlay target={document.getElementById("search-input")} show={input !== '' && filteredData.length !== 0} placement="bottom">
+    <Overlay target={document.getElementById("search-input")} show={show && input !== '' && filteredData.length !== 0} placement="bottom" 
+              rootClose={true} onHide={onHide}>
       <Popover>
         <PopoverBody>
-
-
           <ListGroup variant="flush">
             {filteredData.map((item, index) =>
               <ListGroup.Item key={index}><strong>{item.fullname}</strong> {(item.ituusername) ? `(${item.ituusername})` : `(${item.persontype})`} </ListGroup.Item>
