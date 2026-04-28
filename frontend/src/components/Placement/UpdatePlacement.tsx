@@ -44,10 +44,15 @@ export function UpdatePlacement(props: OffCanvasProps) {
     const [isSearchable] = useState(true);
     // The selected placement to update
     const [selectedPlacement, setSelectedPlacement] = useState<SingleValue<SelectOption>>(null);
+    // the selected validTo in form
     const [selectedValidTo, setSelectedValidTo] = useState<string>('');
+    // indicates whether the validTo value of placement has been changed from the value loaded from the database
     const [validToChanged, setValidToChanged] = useState<boolean>(false);
+    // sets error for the 'new valid to' form field
     const [hasError, setHasError] = useState<formError>(noError);
+    // the placement loaded from the database. Is used to keep track of if validTo is changed
     const [OGPlacement, setOGPlacement] = useState<Placement>(emptyPlacement);
+    // keeps track of whether the 'remove set valid to' checkbox is checked or not - initial value: not checked
     const [validToChecked, setValidToChecked] = useState<boolean>(false);
 
 
