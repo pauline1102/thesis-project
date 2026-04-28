@@ -11,17 +11,11 @@ import { placeholderRouter } from "./Routes/placeholder.route";
 import { guestRouter } from "./Routes/guest.route";
 import { userRouter } from "./Routes/login.route";
 import { movingplansRouter } from "./Routes/movingplan.route";
-import dotenv from 'dotenv';
-import path from "path";
 
+const env = process.env.NODE_ENV || 'development'; 
 
 const app = express(); 
 const PORT = 3000; 
-
-const env = process.env.NODE_ENV || 'development'; 
-dotenv.config({
-  path: path.resolve(__dirname, `../../.env.${env}`)
-});
 
 app.use(express.json()); 
 app.use(cors());
