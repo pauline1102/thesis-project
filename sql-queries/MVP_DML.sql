@@ -657,7 +657,7 @@ SELECT Id, '4T007', '2025-08-01', '2026-12-01' FROM Person WHERE Fullname = 'Dav
 
 -- PERSON 24 (Riley Cooper)
 INSERT INTO Placement (PersonId, DeskId, ValidFrom, ValidTo)
-SELECT Id, '3F18-07', '2025-01-01', '2026-05-01' FROM Person WHERE Fullname = 'Riley Cooper';
+SELECT Id, '3F18-07', '2025-01-01', '2026-05-30' FROM Person WHERE Fullname = 'Riley Cooper';
 INSERT INTO Placement (PersonId, DeskId, ValidFrom)
 SELECT Id, '4T008', '2026-06-01' FROM Person WHERE Fullname = 'Riley Cooper';
 
