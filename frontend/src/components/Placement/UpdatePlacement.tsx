@@ -11,6 +11,8 @@ import type { OffCanvasProps } from "../../types/OffCanvasProps";
 import { GenericFormGroup } from "../SidebarForm/FormGroup";
 import { FormActions } from "../SidebarForm/FormActions";
 import { useSelectOptions } from "../SidebarForm/useSelectOptions";
+import { useAlerts } from "../Alerts/AlertContext";
+import { useToasts } from "../Alerts/ToastContext";
 
 /**
  * Helper function to format dates for backend readability
@@ -24,7 +26,7 @@ function formatDate(date: string): string {
 
 // Empty placement - used as initial state and to reset placement state
 const emptyPlacement = { personId: "", deskId: "", validFrom: "", validTo: null };
-
+const header = "Update placement:";
 /**
  * UpdatePlacement form component - used to update a placement's validTo date
  * @param props {@link UpdatePlacementProps} 
@@ -38,10 +40,12 @@ export function UpdatePlacement(props: OffCanvasProps) {
     const [isSearchable] = useState(true);
     // The selected placement to update
     const [selectedPlacement, setSelectedPlacement] = useState<SingleValue<SelectOption>>(null);
+    const { addToast } = useToasts();
+    const { addAlert } = useAlerts();
 
     // The list of people to choose from in the People-Select component
     const peopleOptions = useSelectOptions<Person>(
-        '/persons/', 
+        '/persons/',
         (p) => ({
             value: String(p.id),
             label: `${p.fullname} (${p.ituusername || p.email || ""})`
@@ -51,9 +55,9 @@ export function UpdatePlacement(props: OffCanvasProps) {
     // The list of the chosen person's placements to choose from in the Placement-Select component
     const placementOptions = useSelectOptions<Placement>(
         placement.personId ? `/placements/${placement.personId}/` : "",
-        (pl) => ({ 
-            value: JSON.stringify({ deskId: pl.deskId, validFrom: formatDate(pl.validFrom) }), 
-            label: `Desk: ${pl.deskId}, Valid from: ${formatDate(pl.validFrom)}, Valid to: ${pl.validTo === null ? null : formatDate(pl.validTo)}` 
+        (pl) => ({
+            value: JSON.stringify({ deskId: pl.deskId, validFrom: formatDate(pl.validFrom) }),
+            label: `Desk: ${pl.deskId}, Valid from: ${formatDate(pl.validFrom)}, Valid to: ${pl.validTo === null ? null : formatDate(pl.validTo)}`
         })
     );
 
@@ -66,7 +70,7 @@ export function UpdatePlacement(props: OffCanvasProps) {
         // Increments placements version --> triggers rerendering of Desks table
         props.onNewVersion();
         // Alerts user that the placement was successfully updated
-        alert("Placement updated");
+        addToast(header, "Placement successfully updated");
     }
 
     /** Helper function to fully reset form and the necessary states */
@@ -81,16 +85,16 @@ export function UpdatePlacement(props: OffCanvasProps) {
      */
     async function submitUpdate(event: React.SubmitEvent): Promise<void> {
         event.preventDefault();
+        const token = localStorage.getItem('token');
+        if (!token) {
+            addAlert("OBS!", `You are not logged in`);
+            return;
+        };
         if (placement.validTo !== null && placement.validFrom > placement.validTo) {
-            alert("Valid from is later than Valid to");
+            addAlert(header, "The valid from date cannot be later than the valid to date");
             return;
         }
         try {
-            const token = localStorage.getItem('token');
-            if(!token) {
-                alert(`You are not logged in`);
-                return; 
-            };
             const res = await fetch(`${import.meta.env.VITE_API_URL}/placements/`,
                 {
                     method: 'PATCH',
@@ -104,7 +108,7 @@ export function UpdatePlacement(props: OffCanvasProps) {
             if (!res.ok) {
                 const data = await res.json();
                 console.log(data.error);
-                alert(data.error);
+                addAlert(header, data.error);
                 return;
             }
             success();
@@ -120,9 +124,9 @@ export function UpdatePlacement(props: OffCanvasProps) {
      * @param event Created event when a date is inputted in the form
      */
     const handleInputChange = (event: React.ChangeEvent<HTMLInputElement>) => {
-        const {name, value} = event.target;
+        const { name, value } = event.target;
         if (name === "validTo") {
-            setPlacement({...placement, validTo: value + "-01"});
+            setPlacement({ ...placement, validTo: value + "-01" });
         }
         console.log("after valid to select: ", placement);
     }
@@ -137,12 +141,12 @@ export function UpdatePlacement(props: OffCanvasProps) {
         if (actionMeta.action === 'select-option') {
             if (actionMeta.name === "Person") {
                 setSelectedPlacement(null);
-                setPlacement({...placement, personId: String(inputValue!.value)});
+                setPlacement({ ...placement, personId: String(inputValue!.value) });
             }
             else if (actionMeta.name === "Placement") {
                 setSelectedPlacement(inputValue);
                 const { deskId, validFrom } = JSON.parse(inputValue!.value);
-                setPlacement({...placement, deskId: deskId, validFrom: formatDate(validFrom)});
+                setPlacement({ ...placement, deskId: deskId, validFrom: formatDate(validFrom) });
             }
         }
 
@@ -152,7 +156,7 @@ export function UpdatePlacement(props: OffCanvasProps) {
                 resetForm();
             }
             else if (actionMeta.name === 'Placement') {
-                setPlacement({...placement, deskId: ""});
+                setPlacement({ ...placement, deskId: "" });
                 setSelectedPlacement(null);
             }
         }
@@ -202,10 +206,10 @@ export function UpdatePlacement(props: OffCanvasProps) {
                 </GenericFormGroup>
 
                 <GenericFormGroup label="New valid to:" className="mb-3">
-                    <Form.Control type="month" name="validTo" onChange={handleInputChange} disabled={!placement.personId}/>
+                    <Form.Control type="month" name="validTo" onChange={handleInputChange} disabled={!placement.personId} />
                 </GenericFormGroup>
 
-                <FormActions submitText="Update" submitVariant="add" onCancel={handleClose} disableSubmit={!placement.deskId || !placement.personId || !placement.validFrom}/>
+                <FormActions submitText="Update" submitVariant="add" onCancel={handleClose} disableSubmit={!placement.deskId || !placement.personId || !placement.validFrom} />
 
 
             </Form>

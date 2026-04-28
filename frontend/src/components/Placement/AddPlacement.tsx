@@ -12,9 +12,12 @@ import { GenericOffCanvas } from "../SidebarForm/OffCanvas";
 import { GenericFormGroup } from "../SidebarForm/FormGroup";
 import { FormActions } from "../SidebarForm/FormActions";
 import { useSelectOptions } from "../SidebarForm/useSelectOptions";
+import { useAlerts } from "../Alerts/AlertContext";
+import { useToasts } from "../Alerts/ToastContext";
 
 // Empty placement - used as initial state and to reset placement state
 const emptyPlacement = { personId: "", deskId: "", validFrom: "", validTo: null };
+const header = "Add placement:"
 
 /**
  * AddPlacement form component - used to add placement
@@ -27,6 +30,8 @@ export function AddPlacement(props: OffCanvasProps) {
     const [isClearable] = useState(true);
     // Configuration for Select element - whether it's searchable or not
     const [isSearchable] = useState(true);
+    const { addToast } = useToasts();
+    const { addAlert } = useAlerts();
 
     // the list of desks to choose from in the People-Select component using the custom hook
     const deskOptions = useSelectOptions<Desk>(
@@ -54,7 +59,7 @@ export function AddPlacement(props: OffCanvasProps) {
         // increments placements version --> triggers rerendering of Desks table
         props.onNewVersion();
         // Gives user information that placement was successfully added
-        alert("Placement added");
+        addToast(header, "Placement successfully added!");
     }
 
     /** 
@@ -65,12 +70,12 @@ export function AddPlacement(props: OffCanvasProps) {
         event.preventDefault();
         const token = localStorage.getItem('token');
         if (!token) {
-            alert(`You are not logged in`);
+            addAlert("OBS!",`You are not logged in`);
             return;
         };
         //console.log(placement.validFrom, placement.validTo);
         if (placement.validTo !== null && placement.validFrom > placement.validTo) {
-            alert("Valid from is later than Valid to");
+            addAlert(header,"The valid from date cannot be later than the valid to date");
             return;
         };
         try {
@@ -87,7 +92,7 @@ export function AddPlacement(props: OffCanvasProps) {
             if (!res.ok) {
                 const data = await res.json();
                 console.log(data.error);
-                alert(data.error);
+                addAlert(header, data.error);
                 return;
             }
             success();

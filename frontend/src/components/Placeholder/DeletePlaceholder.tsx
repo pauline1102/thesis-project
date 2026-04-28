@@ -10,9 +10,12 @@ import { GenericOffCanvas } from "../SidebarForm/OffCanvas";
 import { GenericFormGroup } from "../SidebarForm/FormGroup";
 import { FormActions } from "../SidebarForm/FormActions";
 import { useSelectOptions } from "../SidebarForm/useSelectOptions";
+import { useAlerts } from "../Alerts/AlertContext";
+import { useToasts } from "../Alerts/ToastContext";
 
 
 const emptyPlaceholder: Person = { id: -1, fullname: "" };
+const header = "Delete placeholder:";
 
 /**
  * DeletePlaceholder form component - used to delete a placeholder
@@ -27,6 +30,9 @@ export function DeletePlaceholder(props: OffCanvasProps) {
     const [isClearable] = useState(true);
     // Configuration for Select element - whether it's searchable or not
     const [isSearchable] = useState(true);
+
+    const { addToast } = useToasts();
+    const { addAlert } = useAlerts();
 
     const placeholderOptions = useSelectOptions<Person>(
         '/placeholders/',
@@ -46,7 +52,7 @@ export function DeletePlaceholder(props: OffCanvasProps) {
         // Increments placements version --> triggers rerendering of Desks table
         props.onNewVersion();
         // Alerts user that the placement was successfully updated
-        alert("Placeholder deleted");
+        addToast(header, "Placeholder successfully deleted!");
     }
 
     /**
@@ -57,7 +63,7 @@ export function DeletePlaceholder(props: OffCanvasProps) {
         event.preventDefault();
         const token = localStorage.getItem('token');
         if (!token) {
-            alert(`You are not logged in`);
+            addAlert("OBS!", "You are not logged in")
             return;
         };
         const approved = window.confirm(`Delete placeholder "${placeholder.fullname}" and all its placements`);
@@ -76,9 +82,9 @@ export function DeletePlaceholder(props: OffCanvasProps) {
                 if (!res.ok) {
                     const data = await res.json();
                     if (res.status === 404) {
-                        alert("Couldn't find the chosen placeholder, please refresh the page and try again");
+                        addAlert(header, "Couldn't find the chosen placeholder, please refresh the page and try again!");
                     } else {
-                        alert(data.error ?? "Failed to delete placeholder");
+                        addAlert(header, data.error ?? "Failed to delete placeholder!");
                     }
                     return;
                 }

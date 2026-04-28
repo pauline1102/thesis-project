@@ -80,6 +80,30 @@ button:focus-visible {
     border-bottom: 1px solid rgb(141, 124, 143); 
 }
 
+.toast-header {
+    background-color: rgba(85, 230, 143, 0.5) !important;
+    color: rgb(0, 0, 0); /* Darker purple for the text */
+    border-bottom: 1px solid rgb(71, 196, 121);
+}
+
+.toast {
+    border: 1px solid rgb(71, 196, 121);
+    border-radius: 8px;
+    overflow: hidden;
+}
+
+.floating-alert-container {
+  position: fixed;   
+  top: 100px;         
+  left: 50%;         
+  transform: translateX(-50%); 
+  z-index: 1060;     
+  width: auto;
+  min-width: 300px;
+  max-width: 90%;    
+}
+
+
 @media (prefers-color-scheme: light) {
   :root {
     color: #213547;
