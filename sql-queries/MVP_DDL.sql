@@ -71,3 +71,15 @@ CREATE TABLE users (
     password_hash TEXT NOT NULL, 
     created_at TIMESTAMP WITH TIME ZONE DEFAULT CURRENT_TIMESTAMP
 );
+
+
+-- TO DROP ALL TABLES (EXCEPT USERS)
+drop table department   cascade; 
+drop table desk         cascade; 
+drop table employee     cascade; 
+drop table guest        cascade; 
+drop table person       cascade; 
+drop table placeholder  cascade; 
+drop table placement    cascade; 
+drop table positions    cascade; 
+drop table space        cascade; 
