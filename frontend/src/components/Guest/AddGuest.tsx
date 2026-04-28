@@ -12,7 +12,7 @@ import { useAlerts } from "../Alerts/AlertContext";
 
 
 const emptyGuest = { id: -1, fullname: "", email: "", startdate: "", enddate: undefined };
-const header = "Add guest:"
+const header = "Add guest"
 
 /**
  * AddGuest form component - used to add a new guest
