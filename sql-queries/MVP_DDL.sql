@@ -18,7 +18,8 @@ CREATE TABLE Placeholder (
 );
 
 CREATE TABLE Department (
-    DepartmentName TEXT PRIMARY KEY
+    DepartmentName TEXT PRIMARY KEY,
+    color VARCHAR(20)
 );
 
 CREATE TABLE Employee (
@@ -50,7 +51,10 @@ CREATE TABLE Space (
 
 CREATE TABLE Desk (
     Id VARCHAR(10) PRIMARY KEY,
-    SpaceId VARCHAR(10) NOT NULL REFERENCES Space (Id)
+    SpaceId VARCHAR(10) NOT NULL REFERENCES Space (Id),
+    x INTEGER, 
+    y INTEGER, 
+    rotation INTEGER
 );
 
 CREATE TABLE Placement (
@@ -67,11 +71,3 @@ CREATE TABLE users (
     password_hash TEXT NOT NULL, 
     created_at TIMESTAMP WITH TIME ZONE DEFAULT CURRENT_TIMESTAMP
 );
-
-
---- ALTER Department TABLE
-ALTER TABLE Department ADD color VARCHAR(20); 
-
-ALTER TABLE Desk ADD x INTEGER; 
-ALTER TABLE Desk ADD y INTEGER; 
-ALTER TABLE Desk ADD rotation INTEGER; 
