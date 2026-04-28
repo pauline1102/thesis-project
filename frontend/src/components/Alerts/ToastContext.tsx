@@ -7,15 +7,15 @@ type ToastContextType = { addToast: (header: string, message: string) => void };
 
 const ToastContext = createContext<ToastContextType | undefined>(undefined);
 
-export const ToastProvider: React.FC<{ children: React.ReactNode }> = ({ children }) => {
+export function ToastProvider({ children }: { children: React.ReactNode }) {
     const [toasts, setToasts] = useState<ToastMessage[]>([]);
 
-    const addToast = (header: string, message: string ) => {
+    function addToast(header: string, message: string) {
         const id = Date.now();
         setToasts((prev) => [...prev, { id, header, message }]);
     };
 
-    const removeToast = (id: number) => {
+    function removeToast(id: number) {
         setToasts((prev) => prev.filter((t) => t.id !== id));
     };
 
@@ -38,7 +38,7 @@ export const ToastProvider: React.FC<{ children: React.ReactNode }> = ({ childre
     );
 };
 
-export const useToasts = () => {
+export function useToasts() {
     const context = useContext(ToastContext);
     if (!context) throw new Error("useToasts must be used within ToastProvider");
     return context;

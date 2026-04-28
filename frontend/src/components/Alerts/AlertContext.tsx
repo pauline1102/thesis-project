@@ -6,16 +6,16 @@ type AlertContextType = { addAlert: (header: string, message: string) => void };
 
 const AlertContext = createContext<AlertContextType | undefined>(undefined);
 
-export const AlertProvider: React.FC<{ children: React.ReactNode }> = ({ children }) => {
+export function AlertProvider({ children }: { children: React.ReactNode }) {
     const [alert, setAlert] = useState<AlertMessage>({ header: "", message: "" });
     const [show, setShow] = useState(false);
 
-    const addAlert = (header: string, message: string) => {
+    function addAlert(header: string, message: string) {
         setAlert({ header, message });
         setShow(!show);
     };
 
-    const removeAlert = () => {
+    function removeAlert() {
         setShow(!show);
         setAlert({ header: "", message: "" });
     };
@@ -41,7 +41,7 @@ export const AlertProvider: React.FC<{ children: React.ReactNode }> = ({ childre
 
 };
 
-export const useAlerts = () => {
+export function useAlerts() {
     const context = useContext(AlertContext);
     if (!context) throw new Error("useAlerts must be used within AlertProvider");
     return context;
