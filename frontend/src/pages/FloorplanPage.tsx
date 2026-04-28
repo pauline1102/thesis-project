@@ -8,6 +8,8 @@ import { UpdatePlacement } from "../components/Placement/UpdatePlacement";
 import { DeletePlacement } from "../components/Placement/DeletePlacement";
 import { useModalManager } from "../useModalManager";
 import { Container, Row, Col, DropdownButton, DropdownItem, Stack } from 'react-bootstrap';
+import { AlertProvider } from "../components/Alerts/AlertContext";
+import { ToastProvider } from "../components/Alerts/ToastContext";
 
 
 export function FloorplanPage() {
@@ -17,45 +19,49 @@ export function FloorplanPage() {
 
     return (
         <>
-            <Container fluid className="px-1" style={{ height: 650 }} >
-                <Row className="align-items-center mb-1 mt-1" >
-                    <Col>
-                        <Stack>
-                            <h1 style={{paddingLeft:'1vh'}}>Floorplan</h1>
-                            <h6 style={{marginBottom:'-1vh', marginTop:'-1vh', paddingLeft:'1vh'}}>{floor.substring(0, 1)}. floor</h6>
-                        </Stack>
+            <ToastProvider>
+                <AlertProvider>
+                    <Container fluid className="px-1" style={{ height: 650 }} >
+                        <Row className="align-items-center mb-1 mt-1" >
+                            <Col>
+                                <Stack>
+                                    <h1 style={{ paddingLeft: '1vh' }}>Floorplan</h1>
+                                    <h6 style={{ marginBottom: '-1vh', marginTop: '-1vh', paddingLeft: '1vh' }}>{floor.substring(0, 1)}. floor</h6>
+                                </Stack>
 
-                    </Col>
-                    <Col xs="auto" className="d-flex align-items-start gap-2">
-                        <DropdownButton title={"Choose floor"} variant={"itu"}>
-                            <DropdownItem onClick={() => { setFloor('4T'); console.log(floor) }}>4th floor EHK</DropdownItem>
-                            <DropdownItem onClick={() => { setFloor('3T'); console.log(floor) }}>3th floor EHK</DropdownItem>
+                            </Col>
+                            <Col xs="auto" className="d-flex align-items-start gap-2">
+                                <DropdownButton title={"Choose floor"} variant={"itu"}>
+                                    <DropdownItem onClick={() => { setFloor('4T'); console.log(floor) }}>4th floor EHK</DropdownItem>
+                                    <DropdownItem onClick={() => { setFloor('3T'); console.log(floor) }}>3th floor EHK</DropdownItem>
 
-                        </DropdownButton>
-                        {user ?
-                            <div className="d-grid">
-                                <DropdownButton className={"text-end"} id={"dropdown-button"} title={"Manage placements"} variant={"itu"} >
-                                    <DropdownItem onClick={() => modal.open('ADD')}> Add placement </DropdownItem>
-                                    <DropdownItem onClick={() => modal.open('UPDATE')}>Update placement</DropdownItem>
-                                    <DropdownItem onClick={() => modal.open('DELETE')}>Delete placement</DropdownItem>
                                 </DropdownButton>
-                            </div> : null}
-                        <div className="d-flex gap-2 mb-2 mr-5">
-                            <SearchBar />
+                                {user ?
+                                    <div className="d-grid">
+                                        <DropdownButton className={"text-end"} id={"dropdown-button"} title={"Manage placements"} variant={"itu"} >
+                                            <DropdownItem onClick={() => modal.open('ADD')}> Add placement </DropdownItem>
+                                            <DropdownItem onClick={() => modal.open('UPDATE')}>Update placement</DropdownItem>
+                                            <DropdownItem onClick={() => modal.open('DELETE')}>Delete placement</DropdownItem>
+                                        </DropdownButton>
+                                    </div> : null}
+                                <div className="d-flex gap-2 mb-2 mr-5">
+                                    <SearchBar />
 
-                        </div>
+                                </div>
 
-                    </Col>
-                </Row>
-                <Row style={{ height: '90%' }}>
-                    <Col > <Floorplan floor={floor} /> </Col>
-                </Row>
-            </Container>
-            <div>
-                < AddPlacement show={modal.activeModal === 'ADD'} onHide={modal.close} onNewVersion={modal.refresh} />
-                < UpdatePlacement show={modal.activeModal === 'UPDATE'} onHide={modal.close} onNewVersion={modal.refresh} />
-                < DeletePlacement show={modal.activeModal === 'DELETE'} onHide={modal.close} onNewVersion={modal.refresh} />
-            </div>
+                            </Col>
+                        </Row>
+                        <Row style={{ height: '90%' }}>
+                            <Col > <Floorplan floor={floor} /> </Col>
+                        </Row>
+                    </Container>
+                    <div>
+                        < AddPlacement show={modal.activeModal === 'ADD'} onHide={modal.close} onNewVersion={modal.refresh} />
+                        < UpdatePlacement show={modal.activeModal === 'UPDATE'} onHide={modal.close} onNewVersion={modal.refresh} />
+                        < DeletePlacement show={modal.activeModal === 'DELETE'} onHide={modal.close} onNewVersion={modal.refresh} />
+                    </div>
+                </AlertProvider>
+            </ToastProvider>
         </>
 
     );

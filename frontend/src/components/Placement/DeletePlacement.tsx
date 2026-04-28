@@ -6,7 +6,7 @@ import { Form } from "react-bootstrap";
 import '../../styles/Placement.css';
 import '../../styles/Buttons.css';
 import type { Placement } from "@Shared/Placement";
-import { DialogueBox } from "./DialogueBox";
+import { DialogueBox } from "../Alerts/DialogueBox";
 import type { OffCanvasProps } from "../../types/OffCanvasProps";
 import { GenericOffCanvas } from "../SidebarForm/OffCanvas";
 import { GenericFormGroup } from "../SidebarForm/FormGroup";
@@ -204,7 +204,7 @@ export function DeletePlacement(props: OffCanvasProps) {
                     <FormActions submitText="Delete" submitVariant={"delete"} onCancel={handleClose} disableSubmit={!selectedPlacement}/>
                 </Form>
             </GenericOffCanvas>
-            <DialogueBox show={showDelTask} onHide={() => setShowDelTask(false)} onPlacementDeleted={submitDelete} />
+            <DialogueBox show={showDelTask} onHide={() => setShowDelTask(false)} onSubmit={submitDelete} title="Confirm deletion" message="Are you sure you want to delete the placement?"/>
         </div>
     )
 }

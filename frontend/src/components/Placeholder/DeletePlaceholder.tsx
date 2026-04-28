@@ -12,6 +12,7 @@ import { FormActions } from "../SidebarForm/FormActions";
 import { useSelectOptions } from "../SidebarForm/useSelectOptions";
 import { useAlerts } from "../Alerts/AlertContext";
 import { useToasts } from "../Alerts/ToastContext";
+import { DialogueBox } from "../Alerts/DialogueBox";
 
 
 const emptyPlaceholder: Person = { id: -1, fullname: "" };
@@ -30,6 +31,8 @@ export function DeletePlaceholder(props: OffCanvasProps) {
     const [isClearable] = useState(true);
     // Configuration for Select element - whether it's searchable or not
     const [isSearchable] = useState(true);
+    // Shows the confirmation dialogue box
+    const [showDelTask, setShowDelTask] = useState(false);
 
     const { addToast } = useToasts();
     const { addAlert } = useAlerts();
@@ -55,46 +58,49 @@ export function DeletePlaceholder(props: OffCanvasProps) {
         addToast(header, "Placeholder successfully deleted!");
     }
 
+    function handleOpenModal(event: React.SubmitEvent) {
+        event.preventDefault();
+        setShowDelTask(true);
+    }
+
     /**
      * Tries to delete the chosen placeholder 
      * @param event Created event when the submit button is clicked
      */
-    async function submitDeletion(event: React.SubmitEvent): Promise<void> {
-        event.preventDefault();
+    async function submitDeletion(): Promise<void> {
+        setShowDelTask(false);
         const token = localStorage.getItem('token');
         if (!token) {
             addAlert("OBS!", "You are not logged in")
             return;
         };
-        const approved = window.confirm(`Delete placeholder "${placeholder.fullname}" and all its placements`);
-
-        if (approved) {
-            try {
-                const res = await fetch(`${import.meta.env.VITE_API_URL}/placeholders/${placeholder.id}`,
-                    {
-                        method: 'DELETE',
-                        headers: {
-                            'Content-Type': 'application/json',
-                            'Authorization': `Bearer ${token}`
-                        }
+        
+        try {
+            const res = await fetch(`${import.meta.env.VITE_API_URL}/placeholders/${placeholder.id}`,
+                {
+                    method: 'DELETE',
+                    headers: {
+                        'Content-Type': 'application/json',
+                        'Authorization': `Bearer ${token}`
                     }
-                );
-                if (!res.ok) {
-                    const data = await res.json();
-                    if (res.status === 404) {
-                        addAlert(header, "Couldn't find the chosen placeholder, please refresh the page and try again!");
-                    } else {
-                        addAlert(header, data.error ?? "Failed to delete placeholder!");
-                    }
-                    return;
                 }
-                success();
-            } catch (error) {
-                console.log("Error deleting placeholder");
-            } finally {
-                console.log("DeletePlaceholder triggered");
+            );
+            if (!res.ok) {
+                const data = await res.json();
+                if (res.status === 404) {
+                    addAlert(header, "Couldn't find the chosen placeholder, please refresh the page and try again!");
+                } else {
+                    addAlert(header, data.error ?? "Failed to delete placeholder!");
+                }
+                return;
             }
+            success();
+        } catch (error) {
+            console.log("Error deleting placeholder");
+        } finally {
+            console.log("DeletePlaceholder triggered");
         }
+
         return;
     }
 
@@ -118,29 +124,31 @@ export function DeletePlaceholder(props: OffCanvasProps) {
      */
     function handleClose() {
         props.onHide();
-
     }
     return (
-        <GenericOffCanvas
-            show={props.show}
-            onHide={props.onHide}
-            title={"Delete a placeholder"}
-        >
-            <Form onSubmit={submitDeletion}>
-                <GenericFormGroup label="Placeholder to delete:" required className="mb-3">
-                    <Select
-                        className="basic-select"
-                        classNamePrefix="select"
-                        isClearable={isClearable}
-                        isSearchable={isSearchable}
-                        options={placeholderOptions}
-                        required={true}
-                        name="Placeholder"
-                        onChange={handleSelectChange}
-                    />
-                </GenericFormGroup>
-                <FormActions submitText="Delete" submitVariant="delete" onCancel={handleClose} disableSubmit={!placeholder}/>
-            </Form>
-        </GenericOffCanvas>
+        <div>
+            <GenericOffCanvas
+                show={props.show}
+                onHide={props.onHide}
+                title={"Delete a placeholder"}
+            >
+                <Form onSubmit={handleOpenModal}>
+                    <GenericFormGroup label="Placeholder to delete:" required className="mb-3">
+                        <Select
+                            className="basic-select"
+                            classNamePrefix="select"
+                            isClearable={isClearable}
+                            isSearchable={isSearchable}
+                            options={placeholderOptions}
+                            required={true}
+                            name="Placeholder"
+                            onChange={handleSelectChange}
+                        />
+                    </GenericFormGroup>
+                    <FormActions submitText="Delete" submitVariant="delete" onCancel={handleClose} disableSubmit={!placeholder} />
+                </Form>
+            </GenericOffCanvas>
+            <DialogueBox show={showDelTask} onHide={() => setShowDelTask(false)} onSubmit={submitDeletion} title="Confirm deletion" message={`Delete placeholder "${placeholder.fullname}" and all its placements?`} />
+        </div>
     )
 }
