@@ -321,17 +321,6 @@ INSERT INTO Positions (Position, ItuUsername) VALUES ('Student', 'majkj');
 INSERT INTO Positions (Position, ItuUsername) VALUES ('TA', 'majkj'); 
 INSERT INTO Positions (Position, ItuUsername) VALUES ('Student', 'palh'); 
 
-WITH new_person AS (
-    INSERT INTO Person (Fullname)
-    VALUES ('Sofus Wrisberg')
-    RETURNING Id
-)
-INSERT INTO Guest (
-    PersonId, 
-    Email, 
-    StartDate
-)
-SELECT Id, 'sowr@itu.dk', '2024-08-31' FROM new_person; 
 
 -- INSERT EHK 4th floor spaces into Databse 
 INSERT INTO Space (Id, Area, Building, SpaceType, Floor, Department) VALUES ('4F10', 120.5, 'EHK', 'openArea', 4, 'Software Engineering');
