@@ -2,6 +2,7 @@ import { Overlay, Popover, PopoverBody, PopoverHeader, Form } from "react-bootst
 import { GenericFormGroup } from "../SidebarForm/FormGroup";
 import { FormActions } from "../SidebarForm/FormActions";
 import { useState } from "react";
+import { useAlerts } from "../Alerts/AlertContext";
 
 type MovingplanInputProps = {
     show: boolean;
@@ -12,6 +13,7 @@ type MovingplanInputProps = {
 
 export function GenerateMovingplan(props: MovingplanInputProps) {
     const [relocationMonth, setRelocationMonth] = useState<string>()
+    const { addAlert } = useAlerts(); 
 
     async function submitRelocationMonth(event: React.SubmitEvent): Promise<void> {
         event.preventDefault();
@@ -22,7 +24,7 @@ export function GenerateMovingplan(props: MovingplanInputProps) {
             if (!res.ok) {
                 // Parse blob
                 const data = await res.json();
-                alert(data.message);
+                addAlert("Generate moving plan", data.message);
                 return;
             }
 
