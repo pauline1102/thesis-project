@@ -1,4 +1,5 @@
 import { Button, Modal } from "react-bootstrap";
+import '../../styles/Buttons.css';
 
 type DialogueBoxProps = {
     show: boolean;
@@ -20,7 +21,7 @@ export function DialogueBox(props: DialogueBoxProps) {
                 </Modal.Body>
 
                 <Modal.Footer> 
-                    <Button variant="primary" onClick={props.onSubmit}> Delete</Button>
+                    <Button variant="delete" onClick={props.onSubmit}> Delete</Button>
                     <Button variant="secondary" onClick={props.onHide}> Cancel</Button>
                 </Modal.Footer>
         </Modal>

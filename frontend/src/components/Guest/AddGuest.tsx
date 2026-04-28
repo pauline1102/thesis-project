@@ -60,7 +60,7 @@ export function AddGuest(props: OffCanvasProps) {
             );
             if (!res.ok) {
                 const data = await res.json();
-                addAlert(header, data.error.message);
+                addAlert(header, data.error);
                 return;
             }
             success();
