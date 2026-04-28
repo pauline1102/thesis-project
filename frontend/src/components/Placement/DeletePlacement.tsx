@@ -28,7 +28,7 @@ function formatDate(date: string): string {
 
 // Empty placement - used as initial state and to reset placement state
 const emptyPlacement = { personId: "", deskId: "", validFrom: "", validTo: null };
-const header = "Delete placement:"
+const header = "Delete placement"
 /**
  * UpdatePlacement form component - used to update a placement's validTo date
  * @param props {@link DeletePlacementProps} 
