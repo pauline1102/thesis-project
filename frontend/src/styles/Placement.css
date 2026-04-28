@@ -1,15 +1,35 @@
 #formButtons {
- /*  border: 1px solid red; */
-  display: flex; 
-  flex-direction: row;
-  justify-content:flex-end
+    /*  border: 1px solid red; */
+    display: flex;
+    flex-direction: row;
+    justify-content: flex-end
 }
 
 .formButton {
     margin: 5px;
 }
-#dates{
+
+#dates {
     display: flex;
     justify-content: space-around;
-    
+
+}
+
+#displayPlacementContainer {
+    padding: 1vb;
+    font-size: smaller;
+    background: repeating-linear-gradient(45deg,
+            rgb(229, 228, 228),
+            rgb(229, 228, 228) 1px,
+           rgb(248, 248, 249) 1px,
+           rgb(248, 248, 249) 2px);
+    line-height: 5%;
+    /* width: fit-content; */
+    margin-bottom: 2vh;
+    padding-right: 2vb;
+}
+
+#lastLine{
+    padding-bottom: -2vh;
+    padding-top: 1vh;
 }

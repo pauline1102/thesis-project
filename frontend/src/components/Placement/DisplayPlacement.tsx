@@ -1,4 +1,5 @@
-export type DisplayPlacementProps = {
+
+type DisplayPlacementProps = {
     deskId: string,
     validFrom?: string,
     validTo?: string
@@ -7,11 +8,13 @@ export type DisplayPlacementProps = {
 export function DisplayPlacement(props: DisplayPlacementProps) {
     const pl = props;
     return (
-        <div>
-            <h6>Current placement</h6>
+        <div id="displayPlacementContainer">
+{/*             <hr/>
+ */}            <h6>Current placement:</h6>
             <p>Desk: {pl.deskId}</p>
             <p>Valid from: {pl.validFrom}</p>
-            <p><strong>Valid to: {pl.validTo ?? 'No date'}</strong></p>
+            <p id="lastLine"><strong>Valid to: {pl.validTo ?? 'No date'}</strong></p>
+         {/*    <hr/> */}
         </div>
     )
 }
