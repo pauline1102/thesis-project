@@ -1,6 +1,7 @@
 import express, {  Request, Response }  from "express"; 
-//import { router } from "./route";
+
 import cors from "cors";
+import path from 'path';
 import { deskRouter } from "./Routes/desk.route";
 import { personRouter } from "./Routes/person.route";
 import { placementRouter } from "./Routes/placement.route";
@@ -17,15 +18,23 @@ const env = process.env.NODE_ENV || 'development';
 const app = express(); 
 const PORT = 3000; 
 
+if(env === 'production'){
+    app.use(cors({ origin: 'https://raspi.itu.dk' }));
+    app.listen(PORT, '127.0.0.1', () => {
+        console.log(`Express is running internally on http://127.0.0.1:${PORT}`);
+    });
+} else {
+    app.use(cors());
+}
+
 app.use(express.json()); 
-app.use(cors());
 
 /**
  * Serve the portraits on {baseurl (e.g. http://localhost:3000/)} "public"
  * Since the portraits are saved in the subfolder "portraits", each portrait
  * can be found at the url http://localhost:3000/portraits/<image_file_name>
  */  
-app.use(express.static('public'));
+app.use(express.static(path.join(__dirname, '../../public')));
 
 // Routes (Could be moved to folder /Routes for a more clean repo)
 app.use("/desks", deskRouter);

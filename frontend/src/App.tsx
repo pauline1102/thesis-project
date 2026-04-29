@@ -13,6 +13,7 @@ import type { UserPayload } from "@Shared/UserPayload";
 import type { Token } from "@Shared/Token";
 import { Loading } from "./components/Login/Loading";
 import { FloorplanPage } from "./pages/FloorplanPage";
+import './styles/HomePage.css';
 
 
 export const AuthContext = createContext<AuthContextType>({

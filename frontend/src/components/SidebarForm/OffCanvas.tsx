@@ -1,4 +1,4 @@
-import type { OffCanvasProps } from "src/types/OffCanvasProps";
+import type { OffCanvasProps } from "../../types/OffCanvasProps";
 import { Offcanvas, OffcanvasBody, OffcanvasHeader, OffcanvasTitle } from 'react-bootstrap';
 
 

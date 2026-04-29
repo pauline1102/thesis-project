@@ -1,4 +1,4 @@
-import { Button, Col, Container, DropdownButton, DropdownItem, Row, Toast } from 'react-bootstrap';
+import { Col, Container, DropdownButton, DropdownItem, Row  } from 'react-bootstrap';
 
 import { AddPlaceholder } from "../components/Placeholder/AddPlaceholder";
 import { DeletePlaceholder } from "../components/Placeholder/DeletePlaceholder";

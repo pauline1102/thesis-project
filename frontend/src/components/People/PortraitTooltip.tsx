@@ -8,10 +8,10 @@ import '../../styles/Desk.css';
  * @param props Employee portrait url, i.e. "anders.jpg"
  * @returns 
  */
-export function PortraitTooltip(props: ITooltipParams){
+export function PortraitTooltip(props: ITooltipParams) {
     // some of baseurl can be replaced by global env variable, if/when introduced
-    const baseUrl = 'http://localhost:3000/portraits/';
+    const baseUrl = `${import.meta.env.VITE_API_URL}/portraits/`;
     return (
-        <img className="portraitTooltip" src={baseUrl+props.value} alt="Employee portrait"/>
+        <img className="portraitTooltip" src={baseUrl + props.value} alt="Employee portrait" />
     );
 }

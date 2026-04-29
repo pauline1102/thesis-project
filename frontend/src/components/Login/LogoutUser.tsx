@@ -1,7 +1,7 @@
 import { useContext } from "react";
 
 import { AuthContext } from "../../App";
-import '../../styles/Home.css';
+
 import '../../styles/Buttons.css';
 import {  Nav } from "react-bootstrap";
 import { Link } from "react-router";

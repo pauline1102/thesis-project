@@ -1,4 +1,4 @@
-import '../../styles/Home.css';
+
 import { useContext } from 'react';
 import { type User } from '@Shared/User';
 import { ErrorMessage, Field, Form, Formik, type FormikHelpers } from 'formik';
@@ -65,27 +65,28 @@ export function LoginForm() {
             onSubmit={handleLogin}
         >
             {({ isSubmitting }) => (
-                    <Form className='loginform'>
+                <Form className='loginform'>
+                    <div>
                         <div>
-                            <div>
-                                <label htmlFor='email' className='form-label'>Email</label>
+                            <label className='form-label'> Email
                                 <Field name='email' type='email' className='form-control' required />
-
-                                <div className='text-danger'>
-                                    <ErrorMessage name='email' />
-                                </div>
+                               </label>
+                            <div className='text-danger'>
+                                <ErrorMessage name='email' />
                             </div>
-                            <div>
-                                <label htmlFor='password_hash' className='form-label'>Password</label>
-                                <Field type='password' name='password_hash' className='form-control' required />
-                                <div className='text-danger'>
-                                    <ErrorMessage name='password_hash' />
-                                </div>
-                            </div>
-
                         </div>
-                        <button className="login-button-form" type='submit' disabled={isSubmitting}>{isSubmitting ? 'Logging in...' : 'Login'}</button>
-                    </Form>
+                        <div>
+                            <label className='form-label' >Password
+                                <Field type='password' name='password_hash' className='form-control' required />
+                            </label>
+                            <div className='text-danger'>
+                                <ErrorMessage name='password_hash' />
+                            </div>
+                        </div>
+
+                    </div>
+                    <button className="login-button-form" type='submit' disabled={isSubmitting}>{isSubmitting ? 'Logging in...' : 'Login'}</button>
+                </Form>
             )}
 
 

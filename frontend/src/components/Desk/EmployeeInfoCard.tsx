@@ -15,7 +15,7 @@ import '../../styles/Desk.css'
 export function EmployeeInfoCard(props: ITooltipParams) {
     // url for static serving of the portraits
     // can maybe me changed, if we make an environment variable for the backend endpoints too
-    const baseImageUrl = "http://localhost:3000/portraits/";
+    const baseImageUrl = `${import.meta.env.VITE_API_URL}/portraits/`;
     const [person, setPerson] = useState<Person>();
     const [positions, setPositions] = useState<Position[]>();
 

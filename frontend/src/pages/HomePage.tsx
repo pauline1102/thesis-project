@@ -1,6 +1,5 @@
 import { useContext } from 'react';
 import { LoginForm } from '../components/Login/LoginForm';
-import '../styles/Home.css';
 import { AuthContext } from '../App';
 import { LoggedIn } from '../components/Login/LoggedIn';
 export function HomePage() {
