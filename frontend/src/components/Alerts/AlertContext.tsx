@@ -1,17 +1,15 @@
-import React, { createContext, useContext, useState } from 'react';
+import { createContext, useContext, useState } from 'react';
 import { Alert, AlertHeading, Button } from 'react-bootstrap';
+import type { ProviderProps } from './ContextProps';
 
-type AlertMessage = { header?: string; message: string };
+type AlertMessage = { header: string; message: string };
 type AlertContextType = { addAlert: (header: string, message: string) => void };
 
 const AlertContext = createContext<AlertContextType | undefined>(undefined);
+const EMPTY_ALERT = {header: "", message: ""};
 
-
-type AlertProviderProps {
-   children: React.ReactNode; 
-}
-export function AlertProvider(props: ToastProviderProps) {
-    const [alert, setAlert] = useState<AlertMessage>({ header: "", message: "" });
+export function AlertProvider(props: ProviderProps) {
+    const [alert, setAlert] = useState<AlertMessage>(EMPTY_ALERT);
     const [show, setShow] = useState(false);
 
     function addAlert(header: string, message: string) {
@@ -21,7 +19,7 @@ export function AlertProvider(props: ToastProviderProps) {
 
     function removeAlert() {
         setShow(!show);
-        setAlert({ header: "", message: "" });
+        setAlert(EMPTY_ALERT);
     };
 
     return (
