@@ -3,14 +3,24 @@
     height: fit-content;
 } */
 
-.floorplanContainer{
+.floorplanContainer {
     width: 100%;
     height: 100%;
     display: flex;
     justify-content: center;
 }
 
-.floorplanPage h1{
+.floorplanPage h1 {
     text-align: center;
     padding-bottom: 5vh;
+}
+
+.dropdown-item.active, 
+.dropdown-item:active{
+    color: black;
+    background-color: #feeeff;
+}
+
+.dropdown-item:hover{
+    background-color: rgb(245, 218, 253);
 }
