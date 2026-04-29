@@ -6,9 +6,12 @@ import type { OffCanvasProps } from "../../types/OffCanvasProps";
 import { inputChangeHandler } from "../SidebarForm/InputHandlers";
 import { GenericFormGroup } from "../SidebarForm/FormGroup";
 import { FormActions } from "../SidebarForm/FormActions";
+import { useToasts } from "../Alerts/ToastContext";
 import '../../styles/Buttons.css';
+import { useAlerts } from "../Alerts/AlertContext";
 
 const emptyPlaceholder = { id: -1, fullname: "" };
+const header = "Add placeholder";
 
 /**
  * AddPlaceholder form component - used to add a new placeholder
@@ -18,7 +21,8 @@ const emptyPlaceholder = { id: -1, fullname: "" };
 export function AddPlaceholder(props: OffCanvasProps) {
     // States
     const [placeholder, setPlaceholder] = useState<Person>(emptyPlaceholder);
-
+    const { addToast } = useToasts();
+    const { addAlert } = useAlerts();
 
     /** Helper function that defines behavior of form-component when a new placeholder is successfully added */
     function success() {
@@ -28,7 +32,7 @@ export function AddPlaceholder(props: OffCanvasProps) {
         // increments page version --> triggers rerendering of People table
         props.onNewVersion();
         // Gives user information that placeholder was successfully added
-        alert("New placeholder added");
+        addToast(header, "Placeholder successfully added!");
     }
 
     async function submitNewPlaceholder(event: React.SubmitEvent): Promise<void> {
@@ -36,7 +40,7 @@ export function AddPlaceholder(props: OffCanvasProps) {
         try {
             const token = localStorage.getItem('token');
             if (!token) {
-                alert(`You are not logged in`);
+                addAlert("OBS!", "You are not logged in")
                 return;
             };
             const res = await fetch(`${import.meta.env.VITE_API_URL}/placeholders/`,
@@ -51,7 +55,7 @@ export function AddPlaceholder(props: OffCanvasProps) {
             );
             if (!res.ok) {
                 const data = await res.json();
-                alert(data.error);
+                addAlert(header, data.error);
                 return;
             }
             success();

@@ -12,6 +12,8 @@ import { GenericFormGroup } from "../SidebarForm/FormGroup";
 import { FormActions } from "../SidebarForm/FormActions";
 import { useSelectOptions } from "../SidebarForm/useSelectOptions";
 import { DisplayPlacement } from "./DisplayPlacement";
+import { useAlerts } from "../Alerts/AlertContext";
+import { useToasts } from "../Alerts/ToastContext";
 
 /**
  * Helper function to format dates for backend readability
@@ -25,6 +27,7 @@ function formatDate(date: string): string {
 
 // Empty placement - used as initial state and to reset placement state
 const emptyPlacement = { personId: "", deskId: "", validFrom: "", validTo: null };
+const header = "Update placement";
 type formError = {
     hasError: boolean,
     errorMessage: string;
@@ -55,6 +58,8 @@ export function UpdatePlacement(props: OffCanvasProps) {
     // keeps track of whether the 'remove set valid to' checkbox is checked or not - initial value: not checked
     const [validToChecked, setValidToChecked] = useState<boolean>(false);
 
+    const { addToast } = useToasts();
+    const { addAlert } = useAlerts();
 
     // The list of people to choose from in the People-Select component
     const peopleOptions = useSelectOptions<Person>(
@@ -83,7 +88,7 @@ export function UpdatePlacement(props: OffCanvasProps) {
         // Increments placements version --> triggers rerendering of Desks table
         props.onNewVersion();
         // Alerts user that the placement was successfully updated
-        alert("Placement updated");
+        addToast(header, "Placement successfully updated");
     }
 
     /** Helper function to fully reset form and the necessary states */
@@ -110,7 +115,7 @@ export function UpdatePlacement(props: OffCanvasProps) {
         event.preventDefault();
         // checks if validFrom is later than valid to, and sends alert to user
         if (placement.validTo !== null && placement.validFrom > placement.validTo) {
-            alert("Valid from is later than Valid to");
+            addAlert(header, "The valid from date cannot be later than the valid to date");
             return;
         }
 
@@ -118,7 +123,7 @@ export function UpdatePlacement(props: OffCanvasProps) {
             // token 
             const token = localStorage.getItem('token');
             if (!token) {
-                alert(`You are not logged in`);
+                addAlert("OBS!", `You are not logged in`);
                 return;
             };
             const res = await fetch(`${import.meta.env.VITE_API_URL}/placements/`,
@@ -134,7 +139,7 @@ export function UpdatePlacement(props: OffCanvasProps) {
             if (!res.ok) {
                 const data = await res.json();
                 console.log(data.error);
-                alert(data.error);
+                addAlert(header, data.error);
                 return;
             }
             success();

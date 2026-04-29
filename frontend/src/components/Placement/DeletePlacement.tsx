@@ -6,12 +6,14 @@ import { Form } from "react-bootstrap";
 import '../../styles/Placement.css';
 import '../../styles/Buttons.css';
 import type { Placement } from "@Shared/Placement";
-import { DialogueBox } from "./DialogueBox";
+import { DialogueBox } from "../Alerts/DialogueBox";
 import type { OffCanvasProps } from "../../types/OffCanvasProps";
 import { GenericOffCanvas } from "../SidebarForm/OffCanvas";
 import { GenericFormGroup } from "../SidebarForm/FormGroup";
 import { FormActions } from "../SidebarForm/FormActions";
 import { useSelectOptions } from "../SidebarForm/useSelectOptions";
+import { useAlerts } from "../Alerts/AlertContext";
+import { useToasts } from "../Alerts/ToastContext";
 
 /**
  * Helper function to format dates for backend readability
@@ -26,7 +28,7 @@ function formatDate(date: string): string {
 
 // Empty placement - used as initial state and to reset placement state
 const emptyPlacement = { personId: "", deskId: "", validFrom: "", validTo: null };
-
+const header = "Delete placement"
 /**
  * UpdatePlacement form component - used to update a placement's validTo date
  * @param props {@link DeletePlacementProps} 
@@ -41,6 +43,8 @@ export function DeletePlacement(props: OffCanvasProps) {
     // The selected placement to update
     const [selectedPlacement, setSelectedPlacement] = useState<SingleValue<SelectOption>>(null);
     const [showDelTask, setShowDelTask] = useState(false);
+    const { addToast } = useToasts();
+    const { addAlert } = useAlerts();
 
     // The list of people to choose from in the People-Select component
     const peopleOptions = useSelectOptions<Person>(
@@ -60,8 +64,6 @@ export function DeletePlacement(props: OffCanvasProps) {
         })
     );
 
-
-
     /** Helper function that defines behavior of form-component when placement is successfully updated */
     function success() {
         // The form is reset
@@ -71,7 +73,7 @@ export function DeletePlacement(props: OffCanvasProps) {
         // Increments placements version --> triggers rerendering of Desks table
         props.onNewVersion();
         // Alerts user that the placement was successfully deleted
-        alert("Placement deleted");
+        addToast(header, "Placement successfully deleted");
     }
 
     /** Helper function to fully reset form and the necessary states */
@@ -88,7 +90,7 @@ export function DeletePlacement(props: OffCanvasProps) {
         setShowDelTask(false);
         const token = localStorage.getItem('token');
         if (!token) {
-            alert(`You are not logged in`);
+            addAlert("OBS!", `You are not logged in`);
             return;
         };
         try {
@@ -105,9 +107,9 @@ export function DeletePlacement(props: OffCanvasProps) {
             if (!res.ok) {
                 const data = await res.json();
                 if (res.status === 404) {
-                    alert("Couldn't find the chosen placement, please refresh the page and try again");
+                    addAlert(header, "Couldn't find the chosen placement, please refresh the page and try again");
                 } else {
-                    alert(data.error ?? "Failed to delete placement");
+                    addAlert(header, data.error ?? "Failed to delete placement");
                 }
                 return;
             }
@@ -202,7 +204,7 @@ export function DeletePlacement(props: OffCanvasProps) {
                     <FormActions submitText="Delete" submitVariant={"delete"} onCancel={handleClose} disableSubmit={!selectedPlacement}/>
                 </Form>
             </GenericOffCanvas>
-            <DialogueBox show={showDelTask} onHide={() => setShowDelTask(false)} onPlacementDeleted={submitDelete} />
+            <DialogueBox show={showDelTask} onHide={() => setShowDelTask(false)} onSubmit={submitDelete} title="Confirm deletion" message="Are you sure you want to delete the placement?"/>
         </div>
     )
 }
