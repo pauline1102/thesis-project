@@ -6,7 +6,11 @@ type AlertContextType = { addAlert: (header: string, message: string) => void };
 
 const AlertContext = createContext<AlertContextType | undefined>(undefined);
 
-export function AlertProvider({ children }: { children: React.ReactNode }) {
+
+type AlertProviderProps {
+   children: React.ReactNode; 
+}
+export function AlertProvider(props: ToastProviderProps) {
     const [alert, setAlert] = useState<AlertMessage>({ header: "", message: "" });
     const [show, setShow] = useState(false);
 
@@ -22,7 +26,7 @@ export function AlertProvider({ children }: { children: React.ReactNode }) {
 
     return (
         <AlertContext.Provider value={{ addAlert }}>
-            {children}
+            {props.children}
             <div className="floating-alert-container">
                 <Alert show={show} variant='warning'>
                     <AlertHeading> {alert.header} </AlertHeading>

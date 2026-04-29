@@ -7,7 +7,7 @@ type ToastContextType = { addToast: (header: string, message: string) => void };
 
 const ToastContext = createContext<ToastContextType | undefined>(undefined);
 
-export function ToastProvider({ children }: { children: React.ReactNode }) {
+export function ToastProvider(props: ProviderProps) {
     const [toasts, setToasts] = useState<ToastMessage[]>([]);
 
     function addToast(header: string, message: string) {
@@ -21,7 +21,7 @@ export function ToastProvider({ children }: { children: React.ReactNode }) {
 
     return (
         <ToastContext.Provider value={{ addToast }}>
-            {children}
+            {props.children}
             <ToastContainer position="bottom-end" className="p-3" style={{ zIndex: 9999 }}>
                 {toasts.map((t) => (
                     <Toast key={t.id} onClose={() => removeToast(t.id)} delay={9000} autohide >
