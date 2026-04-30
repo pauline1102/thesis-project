@@ -2,7 +2,7 @@ import { Request, Response } from "express";
 import { spawn } from "child_process";
 import * as model from "../Models/movingplan.model";
 import { Relocation } from "@Shared/Relocation";
-
+import { format01Date, formatFullDate } from "@Shared/functions/formatDate";
 
 export async function generateMovingplan(req: Request, res: Response): Promise<void> {
     try {
@@ -64,7 +64,7 @@ function generateDot(month: string, relocs: Relocation[]): string {
         }
     });
 
-    dot += (` label="Relocations for ${month}-01 | Drawn ${new Date().toISOString().split('T')[0]}";}`);
+    dot += (` label="Relocations for ${format01Date(new Date(month))} | Drawn ${formatFullDate(new Date())}";}`);
 
     return dot;
 }

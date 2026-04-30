@@ -18,19 +18,11 @@ import type { PlacementInfo } from '../../types/IPlacementInfo';
 import type { IRow } from '../../types/IRow';
 import type { Placement } from '@Shared/Placement';
 import { ITUTheme } from '../../styles/TableTheme';
+import { format01Date, formatDateToBackend } from "@Shared/functions/formatDate";
 
 // Configuration for AG Grid
 const modules = [AllCommunityModule, TextEditorModule, TooltipModule];
-const month = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
 
-// helper functions to format date objects
-function formatMonth(date: Date): string {
-    return date.toISOString().slice(0, 10);
-}
-
-function formatDate(date: Date) {
-    return `01 ${month[date.getMonth()]} ${date.getFullYear()}`;
-}
 /**
  * Checks whether a placement is valid in the given time period
  * @param validFrom Placement's validFrom date
@@ -92,7 +84,7 @@ function packPlacementData(placements: PlacResponse[], months: Date[]): Placemen
             id: id
         };
         months.forEach(date => {
-            const dateKey = formatMonth(date);
+            const dateKey = formatDateToBackend(date);
             row[dateKey] = personSelector(date, placs);
         })
         irow.push(row);
@@ -137,8 +129,8 @@ export function DesksTable({ refreshKey, viewMonths }: TableProps) {
         ];
 
         const monthCols: ColDef<IRow>[] = viewMonths!.map((date: Date) => ({
-            field: formatMonth(date),
-            headerName: formatDate(date),
+            field: formatDateToBackend(date),
+            headerName: format01Date(date),
             enableCellChangeFlash: true,
             filter: true,
             tooltipComponent: EmployeeInfoCard,
@@ -157,8 +149,8 @@ export function DesksTable({ refreshKey, viewMonths }: TableProps) {
     // 3. Fetch Placements when months change
     useEffect(() => {
         // format from and to dates for query
-        const from = formatMonth(viewMonths![0]);
-        const to = formatMonth(viewMonths![viewMonths!.length - 1]);
+        const from = formatDateToBackend(viewMonths![0]);
+        const to = formatDateToBackend(viewMonths![viewMonths!.length - 1]);
         fetch(`${import.meta.env.VITE_API_URL}/placements/range?validFrom=${from}&validTo=${to}`)
             .then(r => r.json())
             .then(setPlacements);
