@@ -104,6 +104,7 @@ function PeopleTable({ refreshKey }: TableProps) {
                         columnDefs={colDefs}
                         tooltipShowDelay={500}
                         theme={ITUTheme}
+                        suppressDragLeaveHidesColumns={true}                        
                     />
                 </div>
             </AgGridProvider>

@@ -188,6 +188,7 @@ export function DesksTable({ refreshKey, viewMonths }: TableProps) {
                         columnDefs={colDefs}
                         tooltipShowDelay={500}
                         theme={ITUTheme}
+                        suppressDragLeaveHidesColumns={true}
                     />
                 </div>
             </AgGridProvider>
