@@ -1,10 +1,12 @@
 import {
+    type CellClickedEvent,
     type ColDef,
-    type ITooltipParams} from 'ag-grid-community';
+    type ITooltipParams
+} from 'ag-grid-community';
 import { AllCommunityModule } from 'ag-grid-community';
 import { AgGridProvider, AgGridReact } from 'ag-grid-react';
 import {
-    useEffect, useMemo, useState
+    useEffect, useMemo, useRef, useState
 } from "react";
 import {
     TextEditorModule,
@@ -18,6 +20,7 @@ import type { PlacementInfo } from '../../types/IPlacementInfo';
 import type { IRow } from '../../types/IRow';
 import type { Placement } from '@Shared/Placement';
 import { ITUTheme } from '../../styles/TableTheme';
+import { Overlay } from 'react-bootstrap';
 
 // Configuration for AG Grid
 const modules = [AllCommunityModule, TextEditorModule, TooltipModule];
@@ -111,6 +114,10 @@ export function DesksTable({ refreshKey, viewMonths }: TableProps) {
     // 1. Keep track of our raw data separately
     const [desks, setDesks] = useState<DeskInfo[]>([]);
     const [placements, setPlacements] = useState<PlacResponse[]>([]);
+    const [showOverlay, setShowOverlay] = useState<boolean>(false);
+    const [target, setTarget] = useState<HTMLElement | null>(null);
+    const [selectedEmployee, setSelectedEmployee] = useState<string | null>();
+    const [activeCellId, setActiveCellId] = useState<string | null>(null);
 
     const colDefs = useMemo<ColDef<IRow>[]>(() => {
         const staticCols: ColDef<IRow>[] = [
@@ -128,9 +135,9 @@ export function DesksTable({ refreshKey, viewMonths }: TableProps) {
                 suppressSizeToFit: true,
                 filter: true
             },
-            { 
-                field: 'dep', 
-                headerName: 'Department', 
+            {
+                field: 'dep',
+                headerName: 'Department',
                 pinned: 'left',
                 filter: true
             }
@@ -141,8 +148,8 @@ export function DesksTable({ refreshKey, viewMonths }: TableProps) {
             headerName: formatDate(date),
             enableCellChangeFlash: true,
             filter: true,
-            tooltipComponent: EmployeeInfoCard,
-            tooltipValueGetter: (p: ITooltipParams) => p.value,
+            /* tooltipComponent: EmployeeInfoCard,
+            tooltipValueGetter: (p: ITooltipParams) => p.value, */
 
         }));
         return [...staticCols, ...monthCols];
@@ -179,6 +186,39 @@ export function DesksTable({ refreshKey, viewMonths }: TableProps) {
         }));
     }, [desks, placements, viewMonths]);
 
+    function showEmployeeCard(e: CellClickedEvent) {
+        const cellId = e.value;
+        const targetEl = e.event!.currentTarget as HTMLElement;
+        console.log(cellId);
+
+        if (e.value !== '') {
+            if (activeCellId === cellId) {
+                // If clicking the same cell that's already open, close it
+                setShowOverlay(false);
+                setActiveCellId(null);
+                console.log("activeCellId === cellId is true")
+            } else {
+                // If clicking a new cell, move the tooltip there
+                setTarget(targetEl);
+                setSelectedEmployee(e.value);
+                setActiveCellId(cellId);
+                setShowOverlay(true);
+                console.log("activeCellId === cellId is false")
+            }
+        }
+        /*  if (e.value !== '') {
+             setSelectedEmployee(e.value);
+             setShowOverlay(!showOverlay);
+             console.log(e.event!.target)
+             setTarget(e.event!.target as HTMLElement);
+         } */
+    }
+    function onHideEmpCard() {
+        setShowOverlay(false);
+        setSelectedEmployee('');
+        setTarget(null);
+
+    }
     return (
         <>
             <AgGridProvider modules={modules}>
@@ -189,9 +229,26 @@ export function DesksTable({ refreshKey, viewMonths }: TableProps) {
                         tooltipShowDelay={500}
                         theme={ITUTheme}
                         suppressDragLeaveHidesColumns={true}
+                        //onCellClicked={(e: CellClickedEvent) => !(e.colDef.field === 'id' || e.colDef.field === 'space' || e.colDef.field === 'dep') ? showEmployeeCard(e) : null
+                        onCellClicked={showEmployeeCard}
                     />
                 </div>
             </AgGridProvider>
+            {
+                <Overlay
+                    target={target}
+                    show={showOverlay}
+                    rootClose={true}
+                    onHide={() => onHideEmpCard()}
+                    popperConfig={{
+                        strategy: 'fixed', // This bypasses relative parent offsets
+                    }}
+                    placement='right'>
+                    <EmployeeInfoCard employeeId={selectedEmployee!} />
+ 
+
+                </Overlay>}
+
         </>
     );
 };

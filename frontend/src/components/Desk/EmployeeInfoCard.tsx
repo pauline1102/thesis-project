@@ -1,6 +1,3 @@
-import type {
-    ITooltipParams
-} from 'ag-grid-community';
 import {
     useEffect, useState
 } from "react";
@@ -9,10 +6,14 @@ import type { Person } from "@Shared/Person";
 import type { Position } from '../../types/IPosition';
 import '../../styles/Desk.css'
 
+type EmployeeCardProps = {
+    employeeId: string; 
+}
+
 /**
  * Employee Information Card that appears when you hover over a person in the Desk Table
  */
-export function EmployeeInfoCard(props: ITooltipParams) {
+export function EmployeeInfoCard(props: EmployeeCardProps) {
     // url for static serving of the portraits
     // can maybe me changed, if we make an environment variable for the backend endpoints too
     const baseImageUrl = `${import.meta.env.VITE_API_URL}/portraits/`;
@@ -22,7 +23,7 @@ export function EmployeeInfoCard(props: ITooltipParams) {
     // fetches a specific person by id from the database and sets the person-state
     const getPerson = async () => {
         try {
-            const res = await fetch(`${import.meta.env.VITE_API_URL}/persons/${props.value}`);
+            const res = await fetch(`${import.meta.env.VITE_API_URL}/persons/${props.employeeId}`);
             if (!res.ok) {
                 throw new Error('Failed to load placements from backend');
             }
@@ -36,7 +37,7 @@ export function EmployeeInfoCard(props: ITooltipParams) {
     // fetches a person's positions (Professor, etc) and sets positions state
     const getPositionsForPerson = async () => {
         try {
-            const res = await fetch(`${import.meta.env.VITE_API_URL}/positions/${props.value}`);
+            const res = await fetch(`${import.meta.env.VITE_API_URL}/positions/${props.employeeId}`);
             if (!res.ok) {
                 throw new Error('Failed to load placements from backend');
             }
@@ -48,11 +49,11 @@ export function EmployeeInfoCard(props: ITooltipParams) {
     };
 
     useEffect(() => {
-        if (props.value) {
+        if (props.employeeId) {
             getPerson();
             getPositionsForPerson();
         }
-    }, [props.value]);
+    }, [props.employeeId]);
     if (person) {
         // checks if the person has a portrait, and if yes, it fetches the portrait from the backend
         const image = (

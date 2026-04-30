@@ -187,7 +187,7 @@ export function Floorplan(props: floorplanProps) {
     }, [placementPeople, noPlacementPeople, props.floor]);
 
     function Background() {
-        const imageurl = props.floor === '4T' ? floorplanblank4f : floorplanblank3f
+        const imageurl = props.floor === '4' ? floorplanblank4f : floorplanblank3f
         const [image] = useImage(imageurl);
 
         return image ? <Image image={image} width={BACKGROUND_X} height={STAGE_Y} /> : null;
