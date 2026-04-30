@@ -5,7 +5,11 @@ const month = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "O
  * @param date The date to format
  * @returns The string with the format '01 month YYYY'
  */
-export function format01Date(date: Date) {
+export function format01Date(date: Date | string) {
+    if(typeof(date) === "string"){
+        const datedate = new Date(date);
+        return `01 ${month[datedate.getMonth()]} ${datedate.getFullYear()}`;
+    }
     return `01 ${month[date.getMonth()]} ${date.getFullYear()}`;
 }
 

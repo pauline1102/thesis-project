@@ -12,8 +12,8 @@ export function DisplayPlacement(props: DisplayPlacementProps) {
         <div id="displayPlacementContainer">
             <h6>Current placement:</h6>
             <p>Desk: {pl.deskId}</p>
-            <p>Valid from: {formatFullDate(new Date(pl.validFrom!))}</p>
-            <p id="lastLine"><strong>Valid to: {pl.validTo ? formatFullDate(new Date(pl.validTo!)) : 'Indefinite'}</strong></p>
+            <p>Valid from: {formatFullDate(pl.validFrom!)}</p>
+            <p id="lastLine"><strong>Valid to: {pl.validTo ? formatFullDate(pl.validTo!) : 'Indefinite'}</strong></p>
         </div>
     )
 }

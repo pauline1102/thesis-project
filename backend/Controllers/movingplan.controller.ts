@@ -64,7 +64,7 @@ function generateDot(month: string, relocs: Relocation[]): string {
         }
     });
 
-    dot += (` label="Relocations for ${format01Date(new Date(month))} | Drawn ${formatFullDate(new Date())}";}`);
+    dot += (` label="Relocations for ${format01Date(month)} | Drawn ${formatFullDate(new Date())}";}`);
 
     return dot;
 }

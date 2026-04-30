@@ -51,7 +51,7 @@ export function DeletePlacement(props: OffCanvasProps) {
         placement.personId ? `/placements/${placement.personId}/` : "",
         (pl) => ({
             value: JSON.stringify({ deskId: pl.deskId, validFrom: formatDateToBackend(pl.validFrom) }),
-            label: `Desk: ${pl.deskId}, Valid from: ${formatFullDate(new Date(pl.validFrom))}, Valid to: ${pl.validTo === null ? 'Indefinite' : formatFullDate(new Date(pl.validTo))}`
+            label: `Desk: ${pl.deskId}, Valid from: ${formatFullDate(pl.validFrom)}, Valid to: ${pl.validTo === null ? 'Indefinite' : formatFullDate(pl.validTo)}`
         })
     );
 
