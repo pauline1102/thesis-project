@@ -240,10 +240,8 @@ export function DesksTable({ refreshKey, viewMonths }: TableProps) {
                     show={showOverlay}
                     rootClose={true}
                     onHide={() => onHideEmpCard()}
-                    popperConfig={{
-                        strategy: 'fixed', // This bypasses relative parent offsets
-                    }}
-                    placement='right'>
+                   /*  placement='right' */
+                    >
                     <EmployeeInfoCard employeeId={selectedEmployee!} />
  
 
