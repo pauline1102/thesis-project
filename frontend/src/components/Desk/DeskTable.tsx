@@ -1,6 +1,7 @@
 import {
     type CellClickedEvent,
-    type ColDef
+    type ColDef,
+    type ITooltipParams
 } from 'ag-grid-community';
 import { AllCommunityModule } from 'ag-grid-community';
 import { AgGridProvider, AgGridReact } from 'ag-grid-react';
@@ -188,6 +189,7 @@ export function DesksTable({ refreshKey, viewMonths }: TableProps) {
 
     // used when clicking a cell (with person data)
     function showEmployeeCard(e: CellClickedEvent) {
+        console.log(e.colDef.field);
         if (e.value !== '') {
             setSelectedEmployee(e.value);
             setShowOverlay(true);
@@ -210,15 +212,17 @@ export function DesksTable({ refreshKey, viewMonths }: TableProps) {
                         tooltipShowDelay={500}
                         theme={ITUTheme}
                         suppressDragLeaveHidesColumns={true}
-                        onCellClicked={showEmployeeCard}
+                        onCellClicked={(e) => {
+                            (e.colDef.field !== 'space' && e.colDef.field !== 'dep' && e.colDef.field !== 'id') ? showEmployeeCard(e) : null}}
                     />
-
+                    { selectedEmployee &&
                     <EmployeeInfoCard
-                        employeeId={selectedEmployee!}
+                        employeeId={selectedEmployee}
                         show={showOverlay}
                         onHide={() => onHideEmpCard()}
                         size='sm'
                     />
+}
                 </div>
             </AgGridProvider>
         </>
