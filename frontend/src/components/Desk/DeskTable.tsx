@@ -118,6 +118,7 @@ export function DesksTable({ refreshKey, viewMonths }: TableProps) {
     const [target, setTarget] = useState<HTMLElement | null>(null);
     const [selectedEmployee, setSelectedEmployee] = useState<string | null>();
     const [activeCellId, setActiveCellId] = useState<string | null>(null);
+    const containerRef = useRef<HTMLDivElement>(null);
 
     const colDefs = useMemo<ColDef<IRow>[]>(() => {
         const staticCols: ColDef<IRow>[] = [
@@ -220,7 +221,7 @@ export function DesksTable({ refreshKey, viewMonths }: TableProps) {
 
     }
     return (
-        <>
+        <div ref={containerRef} style={{ position: 'relative', width: '100%', height: '100%' }}>
             <AgGridProvider modules={modules}>
                 <div style={{ width: '100%', height: '100%' }}>
                     <AgGridReact domLayout="normal"
@@ -232,21 +233,21 @@ export function DesksTable({ refreshKey, viewMonths }: TableProps) {
                         //onCellClicked={(e: CellClickedEvent) => !(e.colDef.field === 'id' || e.colDef.field === 'space' || e.colDef.field === 'dep') ? showEmployeeCard(e) : null
                         onCellClicked={showEmployeeCard}
                     />
+                    {
+                        <Overlay
+                            target={target}
+                            show={showOverlay}
+                            rootClose={true}
+                            onHide={() => onHideEmpCard()}
+                            placement="right"
+                            container={containerRef}
+                        >
+                            <EmployeeInfoCard employeeId={selectedEmployee!} />
+
+
+                        </Overlay>}
                 </div>
             </AgGridProvider>
-            {
-                <Overlay
-                    target={target}
-                    show={showOverlay}
-                    rootClose={true}
-                    onHide={() => onHideEmpCard()}
-                   /*  placement='right' */
-                    >
-                    <EmployeeInfoCard employeeId={selectedEmployee!} />
- 
-
-                </Overlay>}
-
-        </>
+        </div>
     );
 };
