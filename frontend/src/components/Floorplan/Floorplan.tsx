@@ -258,7 +258,7 @@ export function Floorplan(props: floorplanProps) {
             </Layer>
             <Layer>
                 <Group>
-                    <Text x={BACKGROUND_X} y={8} text='Parking lot' fontFamily='sans-serif'
+                    <Text x={BACKGROUND_X} y={8} text='Unplaced' fontFamily='sans-serif'
                         fontStyle='bold'
                         fill={"black"}
                         fontSize={20} />
