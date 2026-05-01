@@ -19,6 +19,7 @@ import type { PlacementInfo } from '../../types/IPlacementInfo';
 import type { IRow } from '../../types/IRow';
 import type { Placement } from '@Shared/Placement';
 import { ITUTheme } from '../../styles/TableTheme';
+import { SpaceInfoCard } from './SpaceInfoCard';
 
 // Configuration for AG Grid
 const modules = [AllCommunityModule, TextEditorModule, TooltipModule];
@@ -112,9 +113,9 @@ export function DesksTable({ refreshKey, viewMonths }: TableProps) {
     // 1. Keep track of our raw data separately
     const [desks, setDesks] = useState<DeskInfo[]>([]);
     const [placements, setPlacements] = useState<PlacResponse[]>([]);
+
     const [showOverlay, setShowOverlay] = useState<boolean>(false);
     const [selectedEmployee, setSelectedEmployee] = useState<string | null>();
-    //const containerRef = useRef<HTMLDivElement>(null);
 
     const colDefs = useMemo<ColDef<IRow>[]>(() => {
         const staticCols: ColDef<IRow>[] = [
@@ -130,7 +131,9 @@ export function DesksTable({ refreshKey, viewMonths }: TableProps) {
                 // This tells AG Grid to calculate width based on content
                 initialWidth: 100,
                 suppressSizeToFit: true,
-                filter: true
+                filter: true,
+                tooltipComponent: SpaceInfoCard,
+                tooltipValueGetter: (p: ITooltipParams) => p.value,
             },
             {
                 field: 'dep',
