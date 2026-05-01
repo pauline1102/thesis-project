@@ -3,7 +3,7 @@ export type Space = {
   area: number;
   building: string;
   comment: string;
-  spaceType: string;
+  spacetype: string;
   floor: number;
   department: string;
 };
