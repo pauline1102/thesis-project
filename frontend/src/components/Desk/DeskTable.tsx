@@ -243,7 +243,7 @@ export function DesksTable({ refreshKey, viewMonths }: TableProps) {
                 <div style={{ width: '100%', height: '100%' }}>
                     <div className="search-bar-wrapper" style={{ display: 'flex', flexDirection: 'row', paddingBottom: '1vh', paddingRight: '2px' }}>
                         <div style={{ maxWidth: '200px', marginLeft: "auto" }}>
-                            <SearchBar inputHandler={onFilterTextBoxChanged} />
+                            <SearchBar inputHandler={onFilterTextBoxChanged} id={"filter-text-box"}/>
                         </div>
                     </div>
                     <AgGridReact

@@ -16,7 +16,7 @@ function SearchBar(props: SearchBarProps) {
       </span>
       <input
         type="text"
-        id="filter-text-box"
+        id={props.id}
         className="form-control border-start-0 ps-0"
         placeholder="Search person..."
         onChange={props.inputHandler}

@@ -46,7 +46,7 @@ function PeopleSearchBar() {
 
   return (
    <div className="search-bar-wrapper">
-    <SearchBar inputHandler={inputHandler} onFocus={() =>inputText && setShowResults(true)}/>
+    <SearchBar inputHandler={inputHandler} onFocus={() =>inputText && setShowResults(true)} id={"search-input"}/>
 
       {/* Search List remains below */}
       <div className="position-relative">
