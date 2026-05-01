@@ -8,6 +8,7 @@ import { Card } from 'react-bootstrap';
 import type { Person } from "@Shared/Person";
 import type { Position } from '../../types/IPosition';
 import '../../styles/Desk.css'
+import "../../styles/Card.css";
 
 /**
  * Employee Information Card that appears when you hover over a person in the Desk Table

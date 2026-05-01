@@ -1,0 +1,11 @@
+.toast-header {
+    background-color: rgb(173, 219, 197, 0.7) !important;
+    color: rgb(0, 0, 0); 
+    border-bottom: 1px solid rgb(149, 188, 169);
+}
+
+.toast {
+    border: 1px solid rgb(173, 219, 197);
+    border-radius: 8px;
+    overflow: hidden;
+}
