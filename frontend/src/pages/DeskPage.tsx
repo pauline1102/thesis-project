@@ -6,7 +6,6 @@ import '../styles/index.css';
 import { useContext, useRef, useState } from "react";
 import { DesksTable, } from "../components/Desk/DeskTable";
 import { AddPlacement } from "../components/Placement/AddPlacement";
-import SearchBar from "../components/Desk/SearchBar";
 import { UpdatePlacement } from "../components/Placement/UpdatePlacement";
 import { DeletePlacement } from "../components/Placement/DeletePlacement";
 import { MonthRangeInput } from "../components/Desk/MonthRangeInput";
@@ -119,10 +118,7 @@ function DeskPage() {
                       </DropdownButton>
                     </div> : null}
                   <div className="d-flex align-items-center justify-content-between gap-2">
-                    <div style={{ flex: 1, maxWidth: 300 }}>
-                      <SearchBar />
-                    </div>
-                    <div className="d-flex align-items-center"></div>
+                   
 
                     <Button
                       className="btn-sm" variant="itu" ref={movingplanTarget} onClick={() => setShowMPInput(true)}

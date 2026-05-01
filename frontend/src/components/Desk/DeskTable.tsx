@@ -6,7 +6,8 @@ import {
 import { AllCommunityModule } from 'ag-grid-community';
 import { AgGridProvider, AgGridReact } from 'ag-grid-react';
 import {
-    useEffect, useMemo, useState
+    useCallback,
+    useEffect, useMemo, useRef, useState
 } from "react";
 import {
     TextEditorModule,
@@ -21,6 +22,9 @@ import type { IRow } from '../../types/IRow';
 import type { Placement } from '@Shared/Placement';
 import { ITUTheme } from '../../styles/TableTheme';
 import { SpaceInfoCard } from './SpaceInfoCard';
+import { FaSearch } from 'react-icons/fa';
+import '../../styles/SearchBar.css';
+import SearchBar from './SearchBar';
 
 // Configuration for AG Grid
 const modules = [AllCommunityModule, TextEditorModule, TooltipModule];
@@ -109,6 +113,7 @@ function packPlacementData(placements: PlacResponse[], months: Date[]): Placemen
  * @returns Desk Table (JSX.Element)
  */
 export function DesksTable({ refreshKey, viewMonths }: TableProps) {
+    const gridRef = useRef<AgGridReact>(null);
 
     // change suggestion
     // 1. Keep track of our raw data separately
@@ -125,7 +130,13 @@ export function DesksTable({ refreshKey, viewMonths }: TableProps) {
                 // This tells AG Grid to calculate width based on content
                 initialWidth: 100,
                 suppressSizeToFit: true,
-                filter: true
+                filter: true,
+                filterParams: {
+                    maxNumConditions: 1,
+                    filterOptions: ['contains'],
+                    buttons: ['reset']
+                },
+                getQuickFilterText: () => { return ''; }
             },
             {
                 field: 'space', headerName: 'Space', pinned: 'left', flex: 0,
@@ -133,14 +144,26 @@ export function DesksTable({ refreshKey, viewMonths }: TableProps) {
                 initialWidth: 100,
                 suppressSizeToFit: true,
                 filter: true,
+                filterParams: {
+                    maxNumConditions: 1,
+                    filterOptions: ['contains'],
+                    buttons: ['reset']
+                },
                 tooltipComponent: SpaceInfoCard,
                 tooltipValueGetter: (p: ITooltipParams) => p.value,
+                getQuickFilterText: () => { return ''; }
             },
             {
                 field: 'dep',
                 headerName: 'Department',
                 pinned: 'left',
-                filter: true
+                filter: true,
+                filterParams: {
+                    maxNumConditions: 1,
+                    filterOptions: ['contains'],
+                    buttons: ['reset']
+                },
+                getQuickFilterText: () => { return ''; }
             }
         ];
 
@@ -149,9 +172,11 @@ export function DesksTable({ refreshKey, viewMonths }: TableProps) {
             headerName: formatDate(date),
             enableCellChangeFlash: true,
             filter: true,
-            /* tooltipComponent: EmployeeInfoCard,
-            tooltipValueGetter: (p: ITooltipParams) => p.value, */
-
+            filterParams: {
+                maxNumConditions: 1,
+                filterOptions: ['contains'],
+                buttons: ['reset']
+            }
         }));
         return [...staticCols, ...monthCols];
     }, [viewMonths]);
@@ -202,29 +227,47 @@ export function DesksTable({ refreshKey, viewMonths }: TableProps) {
         setSelectedEmployee('');
 
     }
+
+    const onFilterTextBoxChanged = useCallback(
+        (e: React.ChangeEvent<HTMLInputElement>) => {
+            gridRef.current?.api.setGridOption(
+                "quickFilterText",
+                e.target.value
+            );
+        },
+        []
+    );
     return (
         <>
             <AgGridProvider modules={modules}>
                 <div style={{ width: '100%', height: '100%' }}>
-                    <AgGridReact domLayout="normal"
+                    <div className="search-bar-wrapper" style={{ display: 'flex', flexDirection: 'row', paddingBottom: '1vh', paddingRight: '2px' }}>
+                        <div style={{ maxWidth: '200px', marginLeft: "auto" }}>
+                            <SearchBar inputHandler={onFilterTextBoxChanged} />
+                        </div>
+                    </div>
+                    <AgGridReact
+                        domLayout="normal"
+                        ref={gridRef}
                         rowData={rowData}
                         columnDefs={colDefs}
                         tooltipShowDelay={500}
                         theme={ITUTheme}
                         suppressDragLeaveHidesColumns={true}
                         onCellClicked={(e) => {
-                            (e.colDef.field !== 'space' && e.colDef.field !== 'dep' && e.colDef.field !== 'id') ? showEmployeeCard(e) : null}}
+                            (e.colDef.field !== 'space' && e.colDef.field !== 'dep' && e.colDef.field !== 'id') ? showEmployeeCard(e) : null
+                        }}
                     />
-                    { selectedEmployee &&
-                    <EmployeeInfoCard
-                        employeeId={selectedEmployee}
-                        show={showOverlay}
-                        onHide={() => onHideEmpCard()}
-                        size='sm'
-                    />
-}
+                    {selectedEmployee &&
+                        <EmployeeInfoCard
+                            employeeId={selectedEmployee}
+                            show={showOverlay}
+                            onHide={() => onHideEmpCard()}
+                            size='sm'
+                        />
+                    }
                 </div>
-            </AgGridProvider>
+            </AgGridProvider >
         </>
     );
 };

@@ -3,7 +3,7 @@ import { AuthContext } from "../App";
 import '../styles/Floorplan.css'
 import { Floorplan } from "../components/Floorplan/Floorplan";
 import { AddPlacement } from "../components/Placement/AddPlacement";
-import SearchBar from "../components/Desk/SearchBar";
+import PeopleSearchBar from "../components/Desk/PeopleSearchBar";
 import { UpdatePlacement } from "../components/Placement/UpdatePlacement";
 import { DeletePlacement } from "../components/Placement/DeletePlacement";
 import { useModalManager } from "../useModalManager";
@@ -51,7 +51,7 @@ export function FloorplanPage() {
                                         </DropdownButton>
                                     </div> : null}
                                 <div className="d-flex gap-2 mb-2 mr-5">
-                                    <SearchBar />
+                                    <PeopleSearchBar />
 
                                 </div>
 
