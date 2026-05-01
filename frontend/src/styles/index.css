@@ -12,9 +12,9 @@
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 
-  --bs-primary: rgb(85, 230, 143);
+  --bs-primary:rgb(187, 220, 204);
   /* Set the RGB version for focus glows (use a color picker to get the 3 numbers) */
-  --bs-primary-rgb: rgb(85, 230, 143);
+  --bs-primary-rgb: rgb(187, 220, 204);
 }
 
 a {
@@ -51,12 +51,12 @@ button {
   font-size: 1em;
   font-weight: 500;
   font-family: inherit;
-  background-color: rgb(85, 230, 143);
+  background-color: rgb(187, 220, 204);
   cursor: pointer;
   transition: border-color 0.25s;
 }
 button:hover {
-  border-color: rgb(85, 230, 143);
+  border-color: rgb(187, 220, 204);
 }
 button:focus,
 button:focus-visible {
@@ -64,30 +64,30 @@ button:focus-visible {
 }
 
 .btn-primary {
-  background-color:rgb(85, 230, 143);
+  background-color: rgb(238, 196, 222);
   color: rgb(0, 0, 0);
 }
 
 .popover-header {
-  background-color: rgb(250, 221, 253) !important;
+  background-color:  rgb(238, 196, 222) !important;
     color: rgb(29, 22, 29); 
     border-bottom: 1px solid rgb(141, 124, 143); 
 }
 
 .card-header {
-  background-color: rgb(250, 221, 253) !important;
+  background-color:  rgb(238, 196, 222) !important;
     color: rgb(29, 22, 29); 
     border-bottom: 1px solid rgb(141, 124, 143); 
 }
 
 .toast-header {
-    background-color: rgba(85, 230, 143, 0.5) !important;
-    color: rgb(0, 0, 0); /* Darker purple for the text */
-    border-bottom: 1px solid rgb(71, 196, 121);
+    background-color: rgb(173, 219, 197, 0.7) !important;
+    color: rgb(0, 0, 0); 
+    border-bottom: 1px solid rgb(149, 188, 169);
 }
 
 .toast {
-    border: 1px solid rgb(71, 196, 121);
+    border: 1px solid rgb(173, 219, 197);
     border-radius: 8px;
     overflow: hidden;
 }
@@ -113,8 +113,15 @@ button:focus-visible {
     color: #747bff;
   }
   button {
-    background-color: rgb(85, 230, 143);
+    background-color: rgb(187, 220, 204);
   }
 }
 
-
+/* ITU's color scheme:
+Green: rgb(173, 219, 197)
+Pink: rgb(238, 196, 222)
+Light red: rgb(255, 207, 206)
+Red: rgb(255, 160, 166)
+Dark blue: rgb(0, 93, 127)
+Yellow: rgb(255, 222, 170) 
+*/
