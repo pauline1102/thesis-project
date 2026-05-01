@@ -1,6 +1,7 @@
 import {
     type ColDef,
-    type ITooltipParams} from 'ag-grid-community';
+    type ITooltipParams
+} from 'ag-grid-community';
 import { AllCommunityModule } from 'ag-grid-community';
 import { AgGridProvider, AgGridReact } from 'ag-grid-react';
 import {
@@ -18,6 +19,7 @@ import type { PlacementInfo } from '../../types/IPlacementInfo';
 import type { IRow } from '../../types/IRow';
 import type { Placement } from '@Shared/Placement';
 import { ITUTheme } from '../../styles/TableTheme';
+import { SpaceInfoCard } from './SpaceInfoCard';
 
 // Configuration for AG Grid
 const modules = [AllCommunityModule, TextEditorModule, TooltipModule];
@@ -111,7 +113,25 @@ export function DesksTable({ refreshKey, viewMonths }: TableProps) {
     // 1. Keep track of our raw data separately
     const [desks, setDesks] = useState<DeskInfo[]>([]);
     const [placements, setPlacements] = useState<PlacResponse[]>([]);
+    /* const [spaces, setSpaces] = useState<Space[]>([]);
+    const [space, setSpace] = useState<Space>(); */
 
+    // fetches a specific person by id from the database and sets the person-state
+    /* async function getSpace() {
+        try {
+            const res = await fetch(`${import.meta.env.VITE_API_URL}/spaces/`);
+            if (!res.ok) {
+                throw new Error('Failed to load placements from backend');
+            }
+            const spaces = await res.json();
+            setSpaces(spaces);
+        } catch (err: any) {
+            console.log("Error");
+        }
+    };
+     useEffect(() => {
+        getSpace(); 
+    }, []); */
     const colDefs = useMemo<ColDef<IRow>[]>(() => {
         const staticCols: ColDef<IRow>[] = [
             {
@@ -126,11 +146,13 @@ export function DesksTable({ refreshKey, viewMonths }: TableProps) {
                 // This tells AG Grid to calculate width based on content
                 initialWidth: 100,
                 suppressSizeToFit: true,
-                filter: true
+                filter: true,
+                tooltipComponent: SpaceInfoCard,
+                tooltipValueGetter: (p: ITooltipParams) => p.value,
             },
-            { 
-                field: 'dep', 
-                headerName: 'Department', 
+            {
+                field: 'dep',
+                headerName: 'Department',
                 pinned: 'left',
                 filter: true
             }
