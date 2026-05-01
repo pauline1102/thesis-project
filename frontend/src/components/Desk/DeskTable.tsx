@@ -1,6 +1,6 @@
 import {
-    type ColDef,
-    type ITooltipParams
+    type CellClickedEvent,
+    type ColDef
 } from 'ag-grid-community';
 import { AllCommunityModule } from 'ag-grid-community';
 import { AgGridProvider, AgGridReact } from 'ag-grid-react';
@@ -113,25 +113,10 @@ export function DesksTable({ refreshKey, viewMonths }: TableProps) {
     // 1. Keep track of our raw data separately
     const [desks, setDesks] = useState<DeskInfo[]>([]);
     const [placements, setPlacements] = useState<PlacResponse[]>([]);
-    /* const [spaces, setSpaces] = useState<Space[]>([]);
-    const [space, setSpace] = useState<Space>(); */
 
-    // fetches a specific person by id from the database and sets the person-state
-    /* async function getSpace() {
-        try {
-            const res = await fetch(`${import.meta.env.VITE_API_URL}/spaces/`);
-            if (!res.ok) {
-                throw new Error('Failed to load placements from backend');
-            }
-            const spaces = await res.json();
-            setSpaces(spaces);
-        } catch (err: any) {
-            console.log("Error");
-        }
-    };
-     useEffect(() => {
-        getSpace(); 
-    }, []); */
+    const [showOverlay, setShowOverlay] = useState<boolean>(false);
+    const [selectedEmployee, setSelectedEmployee] = useState<string | null>();
+
     const colDefs = useMemo<ColDef<IRow>[]>(() => {
         const staticCols: ColDef<IRow>[] = [
             {
@@ -163,8 +148,8 @@ export function DesksTable({ refreshKey, viewMonths }: TableProps) {
             headerName: formatDate(date),
             enableCellChangeFlash: true,
             filter: true,
-            tooltipComponent: EmployeeInfoCard,
-            tooltipValueGetter: (p: ITooltipParams) => p.value,
+            /* tooltipComponent: EmployeeInfoCard,
+            tooltipValueGetter: (p: ITooltipParams) => p.value, */
 
         }));
         return [...staticCols, ...monthCols];
@@ -201,6 +186,20 @@ export function DesksTable({ refreshKey, viewMonths }: TableProps) {
         }));
     }, [desks, placements, viewMonths]);
 
+    // used when clicking a cell (with person data)
+    function showEmployeeCard(e: CellClickedEvent) {
+        if (e.value !== '') {
+            setSelectedEmployee(e.value);
+            setShowOverlay(true);
+
+        }
+    }
+    // hides employee card
+    function onHideEmpCard() {
+        setShowOverlay(false);
+        setSelectedEmployee('');
+
+    }
     return (
         <>
             <AgGridProvider modules={modules}>
@@ -211,6 +210,14 @@ export function DesksTable({ refreshKey, viewMonths }: TableProps) {
                         tooltipShowDelay={500}
                         theme={ITUTheme}
                         suppressDragLeaveHidesColumns={true}
+                        onCellClicked={showEmployeeCard}
+                    />
+
+                    <EmployeeInfoCard
+                        employeeId={selectedEmployee!}
+                        show={showOverlay}
+                        onHide={() => onHideEmpCard()}
+                        size='sm'
                     />
                 </div>
             </AgGridProvider>

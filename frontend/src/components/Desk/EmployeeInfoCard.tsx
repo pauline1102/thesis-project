@@ -1,18 +1,31 @@
-import type {
-    ITooltipParams
-} from 'ag-grid-community';
 import {
     useEffect, useState
 } from "react";
-import { Card } from 'react-bootstrap';
+import { Col, Modal, Row } from 'react-bootstrap';
 import type { Person } from "@Shared/Person";
 import type { Position } from '../../types/IPosition';
 import '../../styles/Desk.css'
 
+type EmployeeModalProps = {
+    employeeId: string;
+    onHide: () => void;
+    show: boolean;
+    size: "sm" | "lg" | "xl" | undefined
+}
+type InfoRowProps = {
+    label: string;
+    value: string;
+}
+const InfoRow = ({ label, value }: InfoRowProps) => (
+    <div className="info-row">
+        <div className="info-label">{label}</div>
+        <div className="info-value">{value}</div>
+    </div>
+);
 /**
- * Employee Information Card that appears when you hover over a person in the Desk Table
+ * Employee Information Modal that appears when you hover over a person in the Desk Table
  */
-export function EmployeeInfoCard(props: ITooltipParams) {
+export function EmployeeInfoCard(props: EmployeeModalProps) {
     // url for static serving of the portraits
     // can maybe me changed, if we make an environment variable for the backend endpoints too
     const baseImageUrl = `${import.meta.env.VITE_API_URL}/portraits/`;
@@ -22,7 +35,7 @@ export function EmployeeInfoCard(props: ITooltipParams) {
     // fetches a specific person by id from the database and sets the person-state
     const getPerson = async () => {
         try {
-            const res = await fetch(`${import.meta.env.VITE_API_URL}/persons/${props.value}`);
+            const res = await fetch(`${import.meta.env.VITE_API_URL}/persons/${props.employeeId}`);
             if (!res.ok) {
                 throw new Error('Failed to load placements from backend');
             }
@@ -36,7 +49,7 @@ export function EmployeeInfoCard(props: ITooltipParams) {
     // fetches a person's positions (Professor, etc) and sets positions state
     const getPositionsForPerson = async () => {
         try {
-            const res = await fetch(`${import.meta.env.VITE_API_URL}/positions/${props.value}`);
+            const res = await fetch(`${import.meta.env.VITE_API_URL}/positions/${props.employeeId}`);
             if (!res.ok) {
                 throw new Error('Failed to load placements from backend');
             }
@@ -48,50 +61,89 @@ export function EmployeeInfoCard(props: ITooltipParams) {
     };
 
     useEffect(() => {
-        if (props.value) {
+        if (props.employeeId) {
             getPerson();
             getPositionsForPerson();
         }
-    }, [props.value]);
+    }, [props.employeeId]);
     if (person) {
         // checks if the person has a portrait, and if yes, it fetches the portrait from the backend
         const image = (
             (person.portrait !== null) ?
-                <Card.Img className="portrait" src={baseImageUrl + (person.portrait)} alt="Employee portrait" /> :
+                <img className="portrait" src={baseImageUrl + (person.portrait)} alt="Employee portrait" /> :
                 ''
         );
         return (
-            <>
-                <Card style={{ textAlign: "left", padding: "0" }}>
-                    <Card.Header> Employee info </Card.Header>
-                    <Card.Body >
-                        <Card.Subtitle className="text-muted "> {person?.ituusername} </Card.Subtitle>
-                        <Card.Title> {person.fullname} </Card.Title> <br />
-                        {image}
-                        <Card.Text >
-                            Email: <br /> {person.email || person.ituusername + "@itu.dk" || ''}
-                        </Card.Text>
-                        <Card.Text >
-                            Department: <br /> {person.departmentid}
-                        </Card.Text>
-                        <Card.Text >
-                            Positions: <br /> {positions?.map((e, index) =>
-                                <span key={index}>
-                                    {e.position}
-                                </span>)}
-                        </Card.Text>
-                        <Card.Text >
-                            Type: <br /> {person.persontype}
-                        </Card.Text>
-                        <Card.Text >
-                            Start date: <br /> {person.startdate}
-                        </Card.Text>
-                        <Card.Text >
-                            End date:  <br /> {person.enddate}
-                        </Card.Text>
-                    </Card.Body>
-                </Card>
-            </>
+            <Modal
+                show={props.show}
+                onHide={props.onHide}
+                size={props.size || "lg"}
+                centered
+                className="person-modal"
+            >
+                <Modal.Header closeButton className="modalHeader">
+                    <Modal.Title>{person.fullname}</Modal.Title>
+                </Modal.Header>
+
+                <Modal.Body>
+                    <Row className="mb-4 align-items-start">
+                        <Col md={8}>
+                            {person?.ituusername && (
+                                <InfoRow label="ITU username" value={person.ituusername} />
+                            )}
+
+                            {(person.email || person.ituusername) && (
+                                <InfoRow
+                                    label="Email"
+                                    value={
+                                        person.email ||
+                                        `${person.ituusername}@itu.dk`
+                                    }
+                                />
+                            )}
+
+                            {person.departmentid && (
+                                <InfoRow
+                                    label="Department"
+                                    value={person.departmentid}
+                                />
+                            )}
+
+                            {positions && positions?.length > 0 && (
+                                <InfoRow
+                                    label="Positions"
+                                    value={positions.map((e) => e.position).join(", ")}
+                                />
+                            )}
+
+                            {person.persontype && (
+                                <InfoRow
+                                    label="Type"
+                                    value={person.persontype}
+                                />
+                            )}
+
+                            {person.startdate && (
+                                <InfoRow
+                                    label="Start date"
+                                    value={person.startdate}
+                                />
+                            )}
+
+                            {person.enddate && (
+                                <InfoRow
+                                    label="End date"
+                                    value={person.enddate}
+                                />
+                            )}
+                        </Col>
+
+                        <Col md={4} className="text-center">
+                            {image}
+                        </Col>
+                    </Row>
+                </Modal.Body>
+            </Modal>
         );
     } else {
         return;
