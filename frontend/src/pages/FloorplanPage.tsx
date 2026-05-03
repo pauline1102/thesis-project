@@ -58,7 +58,7 @@ export function FloorplanPage() {
                             </Col>
                         </Row>
                         <Row style={{ height: '90%' }}>
-                            <Col > <Floorplan floor={floor} /> </Col>
+                            <Col > <Floorplan floor={floor} version={modal.version} /> </Col>
                         </Row>
                     </Container>
                     <div>
