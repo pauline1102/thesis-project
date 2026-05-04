@@ -33,6 +33,7 @@ export function DeletePlaceholder(props: OffCanvasProps) {
     const [isSearchable] = useState(true);
     // Shows the confirmation dialogue box
     const [showDelTask, setShowDelTask] = useState(false);
+    const [selectedPlaceholder, setSelectedPlaceholder] = useState<boolean>(false);
 
     const { addToast } = useToasts();
     const { addAlert } = useAlerts();
@@ -54,6 +55,8 @@ export function DeletePlaceholder(props: OffCanvasProps) {
         props.onHide();
         // Increments placements version --> triggers rerendering of Desks table
         props.onNewVersion();
+        //
+        setSelectedPlaceholder(false);
         // Alerts user that the placement was successfully updated
         addToast(header, "Placeholder successfully deleted!");
     }
@@ -115,7 +118,11 @@ export function DeletePlaceholder(props: OffCanvasProps) {
             if (actionMeta.name === "Placeholder") {
                 const id = Number(inputValue!.value);
                 setPlaceholder({ id: id, fullname: inputValue!.label });
+                setSelectedPlaceholder(true);
             }
+        } else if (actionMeta.action === 'clear') {
+            setPlaceholder(emptyPlaceholder);
+            setSelectedPlaceholder(false);
         }
     }
 
@@ -124,6 +131,7 @@ export function DeletePlaceholder(props: OffCanvasProps) {
      */
     function handleClose() {
         props.onHide();
+        setSelectedPlaceholder(false);
     }
     return (
         <div>
@@ -145,7 +153,7 @@ export function DeletePlaceholder(props: OffCanvasProps) {
                             onChange={handleSelectChange}
                         />
                     </GenericFormGroup>
-                    <FormActions submitText="Delete" submitVariant="delete" onCancel={handleClose} disableSubmit={!placeholder} />
+                    <FormActions submitText="Delete" submitVariant="delete" onCancel={handleClose} disableSubmit={!selectedPlaceholder} />
                 </Form>
             </GenericOffCanvas>
             <DialogueBox show={showDelTask} onHide={() => setShowDelTask(false)} onSubmit={submitDeletion} title="Confirm deletion" message={`Delete placeholder "${placeholder.fullname}" and all its placements?`} />
