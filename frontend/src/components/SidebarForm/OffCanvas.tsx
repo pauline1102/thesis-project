@@ -1,5 +1,6 @@
 import type { OffCanvasProps } from "../../types/OffCanvasProps";
 import { Offcanvas, OffcanvasBody, OffcanvasHeader, OffcanvasTitle } from 'react-bootstrap';
+import "../../styles/Sidebar.css";
 
 
 export function GenericOffCanvas(props: Partial<OffCanvasProps>) {
