@@ -9,12 +9,12 @@ import type { PersonShort } from '@Shared/PersonShort';
 import type { KonvaEventObject } from 'konva/lib/Node';
 import type { Person } from '@Shared/Person';
 
-const PARKINGLOT_X = 1430;
-const PARKINGLOT_Y = 40;
 const BACKGROUND_X = 1400;
 const STAGE_Y = 1312;
-const STAGE_X = 1520;
+const STAGE_X = 1430;
 const HEIGHT_PARKINGLOT = STAGE_Y - 50;
+const PARKINGLOT_X = BACKGROUND_X+30;
+const PARKINGLOT_Y = 30;
 const SCALE = 0.6;
 const SCALE_STAGE = 0.9;
 
@@ -23,6 +23,7 @@ const SCALE_STAGE = 0.9;
 
 type floorplanProps = {
     floor: string;
+    version: number; 
 }
 type Coordinates = {
     x: number;
@@ -139,7 +140,7 @@ function Person({ x, y, id, rotation, onDragEnd, onDragStart, scale }: component
     );
 };
 
-export function Floorplan(props: floorplanProps) {
+export function Floorplan({floor, version}: floorplanProps) {
     const [deskData, setDeskData] = useState<DeskFigure[]>([]);
     const [placementPeople, setPlacementPeople] = useState<PlacementInfoFP[]>([]);
     const [noPlacementPeople, setNoPlacementPeople] = useState<PersonShort[]>([]);
@@ -147,16 +148,16 @@ export function Floorplan(props: floorplanProps) {
     const [draggingId, setDraggingId] = useState<string | null>(null);
 
     useEffect(() => {
-        fetch(`${import.meta.env.VITE_API_URL}/placements/floorplan?floor=${props.floor}`).then(r => r.json()).then(setPlacementPeople);
-    }, [props.floor]);
+        fetch(`${import.meta.env.VITE_API_URL}/placements/floorplan?floor=${floor}`).then(r => r.json()).then(setPlacementPeople);
+    }, [floor, version]);
 
     useEffect(() => {
-        fetch(`${import.meta.env.VITE_API_URL}/desks/deskfigures?floor=${props.floor}`).then(r => r.json()).then(setDeskData);
-    }, [props.floor]);
+        fetch(`${import.meta.env.VITE_API_URL}/desks/deskfigures?floor=${floor}`).then(r => r.json()).then(setDeskData);
+    }, [floor]);
 
     useEffect(() => {
         fetch(`${import.meta.env.VITE_API_URL}/persons/peopleWoPlac/`).then(r => r.json()).then(setNoPlacementPeople);
-    }, [props.floor]);
+    }, [floor, version]);
 
     useEffect(() => {
         const placed: PersonUI[] = placementPeople.map((p) => {
@@ -184,10 +185,10 @@ export function Floorplan(props: floorplanProps) {
             };
         });
         setPeople([...placed, ...unplaced]);
-    }, [placementPeople, noPlacementPeople, props.floor]);
+    }, [placementPeople, noPlacementPeople, floor, version]);
 
     function Background() {
-        const imageurl = props.floor === '4' ? floorplanblank4f : floorplanblank3f
+        const imageurl = floor === '4' ? floorplanblank4f : floorplanblank3f
         const [image] = useImage(imageurl);
 
         return image ? <Image image={image} width={BACKGROUND_X} height={STAGE_Y} /> : null;
@@ -258,11 +259,11 @@ export function Floorplan(props: floorplanProps) {
             </Layer>
             <Layer>
                 <Group>
-                    <Text x={BACKGROUND_X} y={8} text='Parking lot' fontFamily='sans-serif'
+                    <Text x={BACKGROUND_X} y={8} text='Unplaced' fontFamily='sans-serif'
                         fontStyle='bold'
                         fill={"black"}
                         fontSize={20} />
-                    <Rect x={BACKGROUND_X} y={PARKINGLOT_Y} width={110} height={HEIGHT_PARKINGLOT} fill="#edeaea" stroke="#959494" />
+                    <Rect x={BACKGROUND_X} y={PARKINGLOT_Y} width={110} height={HEIGHT_PARKINGLOT} fill="#edeaea" stroke="#959494" cornerRadius={10}/>
                 </Group>
                 {Object.entries(deskData).map(([index, desk]) => (
                     <Desk

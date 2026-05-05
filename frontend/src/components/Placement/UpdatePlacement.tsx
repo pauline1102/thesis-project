@@ -14,16 +14,7 @@ import { useSelectOptions } from "../SidebarForm/useSelectOptions";
 import { DisplayPlacement } from "./DisplayPlacement";
 import { useAlerts } from "../Alerts/AlertContext";
 import { useToasts } from "../Alerts/ToastContext";
-
-/**
- * Helper function to format dates for backend readability
- * @param date The date to format
- * @returns The formatted date ('yyyy-mm-dd')
- */
-function formatDate(date: string): string {
-    const x = new Date(date);
-    return x.toLocaleDateString('en-CA');
-}
+import { formatDateToBackend, formatFullDate } from "@Shared/functions/formatDate";
 
 // Empty placement - used as initial state and to reset placement state
 const emptyPlacement = { personId: "", deskId: "", validFrom: "", validTo: null };
@@ -74,8 +65,8 @@ export function UpdatePlacement(props: OffCanvasProps) {
     const placementOptions = useSelectOptions<Placement>(
         placement.personId ? `/placements/${placement.personId}/` : "",
         (pl) => ({
-            value: JSON.stringify({ deskId: pl.deskId, validFrom: formatDate(pl.validFrom), validTo: pl.validTo === null ? null : formatDate(pl.validTo) }),
-            label: `Desk: ${pl.deskId}, Valid from: ${formatDate(pl.validFrom)}, Valid to: ${pl.validTo === null ? null : formatDate(pl.validTo)}`
+            value: JSON.stringify({ deskId: pl.deskId, validFrom: pl.validFrom, validTo: pl.validTo === null ? null : formatDateToBackend(pl.validTo) }),
+            label: `Desk: ${pl.deskId}, Valid from: ${formatFullDate(pl.validFrom)}, Valid to: ${pl.validTo === null ? 'Indefinite' : formatFullDate(pl.validTo)}`
         })
     );
 
@@ -104,7 +95,14 @@ export function UpdatePlacement(props: OffCanvasProps) {
         // resets selectedValidTo
         setSelectedValidTo('');
         // resets validToChecked
-        setValidToChecked(false); 
+        setValidToChecked(false);
+    }
+
+    function resetValidTo() {
+        setHasError(noError);
+        setValidToChanged(false);
+        setSelectedValidTo('');
+        setValidToChecked(false);
     }
 
     /**
@@ -158,8 +156,8 @@ export function UpdatePlacement(props: OffCanvasProps) {
 
         // value is fx Date
         const { name, value } = event.target;
-       // console.log("input change value: ", value);
-       // Empty value happens in case of user selecting "clear" in the validTo input field
+        // console.log("input change value: ", value);
+        // Empty value happens in case of user selecting "clear" in the validTo input field
         if (value === '') {
             // when user clears input field, we reset the error for the date input field
             setHasError(noError);
@@ -168,18 +166,18 @@ export function UpdatePlacement(props: OffCanvasProps) {
             // resets selected valid to value
             setSelectedValidTo('');
             // resets placement to the original placement value (from database)
-            setPlacement({...placement, validTo: OGPlacement.validTo})
+            setPlacement({ ...placement, validTo: OGPlacement.validTo })
             return;
         }
         // checks whether the selected value is equal to the existing valid to
-         if (OGPlacement.validTo !== null && OGPlacement.validTo === value + "-01") {
+        if (OGPlacement.validTo !== null && OGPlacement.validTo === value + "-01") {
             setSelectedValidTo(value);
             setValidToChecked(false);
             // sets error
             setHasError({ hasError: true, errorMessage: "This is the current value of the valid to date. You need to pick a new valid to-date." });
             // ensure that you cannot update placement, because the value has not changed
             setValidToChanged(false);
-            return; 
+            return;
         }
 
         if (name === "validTo") {
@@ -188,11 +186,11 @@ export function UpdatePlacement(props: OffCanvasProps) {
             // indicate that validTo has been changed to enable updating
             setValidToChanged(true);
             // set noError
-            setHasError(noError); 
-            setValidToChecked(false); 
+            setHasError(noError);
+            setValidToChecked(false);
             // update placement to the selected value
             setPlacement({ ...placement, validTo: value + "-01" });
-        }       
+        }
     }
 
     /** 
@@ -207,17 +205,18 @@ export function UpdatePlacement(props: OffCanvasProps) {
                 setSelectedPlacement(null);
                 setPlacement({ ...placement, personId: String(inputValue!.value) });
                 setOGPlacement({ ...placement, personId: String(inputValue!.value) });
+                resetValidTo(); 
             }
             else if (actionMeta.name === "Placement") {
                 const { deskId, validFrom, validTo } = JSON.parse(inputValue!.value);
-                const valTo = validTo === null ? null : formatDate(validTo);
+                const valTo = validTo === null ? null : formatDateToBackend(validTo);
                 setSelectedPlacement(inputValue);
-                setPlacement({ ...placement, deskId: deskId, validFrom: formatDate(validFrom), validTo: valTo });
-                setOGPlacement({ ...placement, deskId: deskId, validFrom: formatDate(validFrom), validTo: valTo});
+                setPlacement({ ...placement, deskId: deskId, validFrom: formatDateToBackend(validFrom), validTo: valTo });
+                setOGPlacement({ ...placement, deskId: deskId, validFrom: formatDateToBackend(validFrom), validTo: valTo });
+                resetValidTo(); 
             }
-            console.log(placement);
+            //console.log(placement);
         }
-
 
         // Handles if a select field is cleared
         else if (actionMeta.action === 'clear') {
@@ -227,22 +226,19 @@ export function UpdatePlacement(props: OffCanvasProps) {
             else if (actionMeta.name === 'Placement') {
                 setPlacement({ ...placement, deskId: "" });
                 setSelectedPlacement(null);
-                setHasError(noError);
-                setValidToChanged(false);
-                setSelectedValidTo('');
-                setValidToChecked(false); 
+                resetValidTo(); 
             }
         }
     }
 
-    function handleRemoveValidTo(e: React.ChangeEvent<HTMLInputElement>){
+    function handleRemoveValidTo(e: React.ChangeEvent<HTMLInputElement>) {
         const validTo = e.target.checked ? null : OGPlacement.validTo;
-        e.target.checked ? setValidToChanged(true) : setValidToChanged(false); 
-        console.log("handleRemoveValidTo",validTo)
+        e.target.checked ? setValidToChanged(true) : setValidToChanged(false);
+        //console.log("handleRemoveValidTo",validTo)
         setValidToChecked(e.target.checked);
         setSelectedValidTo('');
-        setPlacement({...placement, validTo: validTo});
-        console.log(placement);
+        setPlacement({ ...placement, validTo: validTo });
+        //console.log(placement);
     }
 
     /**
@@ -273,7 +269,8 @@ export function UpdatePlacement(props: OffCanvasProps) {
                     />
                 </GenericFormGroup>
 
-                <GenericFormGroup label="Chosen person's placements:" required className="mb-3">
+                <GenericFormGroup label="Placement:" required className="mb-3">
+
                     <Select
                         className="basic-select"
                         classNamePrefix="select"
@@ -288,18 +285,19 @@ export function UpdatePlacement(props: OffCanvasProps) {
                     />
                 </GenericFormGroup>
 
-                {(selectedPlacement) ? <DisplayPlacement  deskId={OGPlacement.deskId!} validFrom={OGPlacement.validFrom} validTo={OGPlacement.validTo!}/> : undefined}
+                {(selectedPlacement) ? <DisplayPlacement deskId={OGPlacement.deskId!} validFrom={OGPlacement.validFrom} validTo={OGPlacement.validTo!} /> : undefined}
                 <GenericFormGroup label="New valid to:" className="mb-3">
-                    <Form.Check name="RemoveValidTo" label="Remove set valid to" checked={validToChecked} disabled={OGPlacement.validTo === null || !placement.deskId || !placement.personId || !placement.validFrom } onChange={handleRemoveValidTo} reverse style={{marginTop: '-30px'}}/>
-            
-                    <Form.Control 
-                        type="month" 
-                        name="validTo" 
+
+                    <Form.Check name="RemoveValidTo" label="Set to 'Indefinite'" checked={validToChecked} disabled={OGPlacement.validTo === null || !placement.deskId || !placement.personId || !placement.validFrom} onChange={handleRemoveValidTo} reverse style={{ marginTop: '-31px' }} />
+
+                    <Form.Control
+                        type="month"
+                        name="validTo"
                         value={selectedValidTo}
-                        onChange={handleInputChange} 
-                        disabled={!placement.personId} 
-                        isValid={validToChanged && !validToChecked} 
-                        isInvalid={hasError.hasError} 
+                        onChange={handleInputChange}
+                        disabled={!placement.personId}
+                        isValid={validToChanged && !validToChecked}
+                        isInvalid={hasError.hasError}
                     />
 
                     {/* This shows when isInvalid is true */}
@@ -308,9 +306,7 @@ export function UpdatePlacement(props: OffCanvasProps) {
                     </Form.Control.Feedback>
                 </GenericFormGroup>
 
-                <FormActions submitText="Update" submitVariant="add" onCancel={handleClose} disableSubmit={!placement.deskId || !placement.personId || !placement.validFrom || !validToChanged } />
-
-
+                <FormActions submitText="Update" submitVariant="add" onCancel={handleClose} disableSubmit={!placement.deskId || !placement.personId || !placement.validFrom || !validToChanged} />
             </Form>
         </GenericOffCanvas>
     )

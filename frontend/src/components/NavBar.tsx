@@ -1,15 +1,27 @@
 import { useContext } from 'react';
 import { Container, Navbar, Nav, Stack } from 'react-bootstrap';
-import { Link } from 'react-router-dom';
+import { Link, useLocation } from 'react-router-dom';
 import "../styles/NavBar.css";
 
 import { AuthContext } from '../App';
 import { LogoutUser } from './Login/LogoutUser';
 
 function NavBar() {
+  const pathNames = new Map<string, string>([
+    ['/desks/', 'Placements'], 
+    ['/people/', 'People'],
+    ['/floorplan/', 'Floorplan'],
+    ['/', 'Home']]
+  ); 
+
+function NavbarTitle() {
+  const location = useLocation();
+
+  return <h2>{pathNames.get(location?.pathname) || "App"}</h2>;
+}
   const { user } = useContext(AuthContext);
   return (
-    <Navbar id="navbar" fixed="top" expand="sm" className="custom-navbar border-bottom shadow-sm">
+    <Navbar id="navbar" fixed="top" expand="md" className="custom-navbar border-bottom shadow-sm">
       <Container fluid className="px-4">
         {/* The Home Button */}
         <Navbar.Brand as={Link} to="/" className="d-flex align-items-center p-0 overflow-hidden">
@@ -19,7 +31,9 @@ function NavBar() {
           <div className="seatit-text-box">
             SeatIT
           </div>
+          
         </Navbar.Brand>
+        <div id='title' className='me-auto'><NavbarTitle/></div>
 
         {/* The Hamburger Button (only visible on small screens) */}
         <Navbar.Toggle aria-controls="basic-navbar-nav" />
@@ -31,26 +45,25 @@ function NavBar() {
             <Nav >
               <Nav.Link as={Link} to="/people/" className="d-flex flex-column align-items-center mx-2">
                 <i className="bi bi-people-fill fs-3"></i>
-                <span style={{ fontSize: '0.75rem', fontWeight: 'bold' }}>People</span>
+                <span className='nav-icon'>People</span>
               </Nav.Link>
               <Nav.Link as={Link} to="/desks/" className="d-flex flex-column align-items-center mx-2">
                 <i className="bi bi-building-fill fs-3"></i>
-                <span style={{ fontSize: '0.75rem', fontWeight: 'bold'}}>Desks</span>
+                <span className='nav-icon'>Placements</span>
               </Nav.Link>
               <Nav.Link as={Link} to="/floorplan/" className="d-flex flex-column align-items-center mx-2">
                 <i className="bi bi-grid-3x3-gap-fill fs-3" ></i>
-                <span style={{ fontSize: '0.75rem', fontWeight: 'bold' }}>Floorplan</span>
+                <span className='nav-icon'>Floorplan</span>
               </Nav.Link>
-            </Nav>
-            
-            <Nav>
-              {user ?
+               {user ?
                 <LogoutUser /> :
                 <Nav.Link as={Link} to="/" className="d-flex flex-column align-items-center mx-2">
                   <i className="bi bi-person-circle fs-3"></i>
-                  <span style={{ fontSize: '0.75rem', fontWeight: 'bold' }}>Login</span>
+                  <span className='nav-icon'>Login</span>
                 </Nav.Link>
               }
+    
+             
             </Nav>
           </Stack>
         </Navbar.Collapse>

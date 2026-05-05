@@ -5,27 +5,16 @@ import { Col, Modal, Row } from 'react-bootstrap';
 import type { Person } from "@Shared/Person";
 import type { Position } from '../../types/IPosition';
 import '../../styles/Desk.css'
+import "../../styles/Card.css";
+import { InfoRow} from '../Desk/InfoRow';
+import type { InfoModalProps } from "../../types/InfoModalProps";
+import { formatFullDate } from "@Shared/functions/formatDate";
 
-type EmployeeModalProps = {
-    employeeId: string;
-    onHide: () => void;
-    show: boolean;
-    size: "sm" | "lg" | "xl" | undefined
-}
-type InfoRowProps = {
-    label: string;
-    value: string;
-}
-const InfoRow = ({ label, value }: InfoRowProps) => (
-    <div className="info-row">
-        <div className="info-label">{label}</div>
-        <div className="info-value">{value}</div>
-    </div>
-);
+
 /**
  * Employee Information Modal that appears when you hover over a person in the Desk Table
  */
-export function EmployeeInfoCard(props: EmployeeModalProps) {
+export function EmployeeInfoCard(props: InfoModalProps) {
     // url for static serving of the portraits
     // can maybe me changed, if we make an environment variable for the backend endpoints too
     const baseImageUrl = `${import.meta.env.VITE_API_URL}/portraits/`;
@@ -35,7 +24,7 @@ export function EmployeeInfoCard(props: EmployeeModalProps) {
     // fetches a specific person by id from the database and sets the person-state
     const getPerson = async () => {
         try {
-            const res = await fetch(`${import.meta.env.VITE_API_URL}/persons/${props.employeeId}`);
+            const res = await fetch(`${import.meta.env.VITE_API_URL}/persons/${props.id}`);
             if (!res.ok) {
                 throw new Error('Failed to load placements from backend');
             }
@@ -49,7 +38,7 @@ export function EmployeeInfoCard(props: EmployeeModalProps) {
     // fetches a person's positions (Professor, etc) and sets positions state
     const getPositionsForPerson = async () => {
         try {
-            const res = await fetch(`${import.meta.env.VITE_API_URL}/positions/${props.employeeId}`);
+            const res = await fetch(`${import.meta.env.VITE_API_URL}/positions/${props.id}`);
             if (!res.ok) {
                 throw new Error('Failed to load placements from backend');
             }
@@ -61,11 +50,11 @@ export function EmployeeInfoCard(props: EmployeeModalProps) {
     };
 
     useEffect(() => {
-        if (props.employeeId) {
+        if (props.id) {
             getPerson();
             getPositionsForPerson();
         }
-    }, [props.employeeId]);
+    }, [props.id]);
     if (person) {
         // checks if the person has a portrait, and if yes, it fetches the portrait from the backend
         const image = (
@@ -79,7 +68,7 @@ export function EmployeeInfoCard(props: EmployeeModalProps) {
                 onHide={props.onHide}
                 size={props.size || "lg"}
                 centered
-                className="person-modal"
+                className="info-modal"
             >
                 <Modal.Header closeButton className="modalHeader">
                     <Modal.Title>{person.fullname}</Modal.Title>
@@ -126,14 +115,14 @@ export function EmployeeInfoCard(props: EmployeeModalProps) {
                             {person.startdate && (
                                 <InfoRow
                                     label="Start date"
-                                    value={person.startdate}
+                                    value={formatFullDate(person.startdate)}
                                 />
                             )}
 
                             {person.enddate && (
                                 <InfoRow
                                     label="End date"
-                                    value={person.enddate}
+                                    value={formatFullDate(person.enddate)}
                                 />
                             )}
                         </Col>

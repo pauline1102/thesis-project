@@ -10,6 +10,7 @@ import type { TableProps } from '../../types/TableProps';
 import '../../styles/People.css';
 import { PortraitTooltip } from './PortraitTooltip';
 import { ITUTheme } from '../../styles/TableTheme';
+import { formatFullDate } from '@Shared/functions/formatDate';
 
 // Configuration for AG Grid
 const modules = [AllCommunityModule, TextEditorModule, TooltipModule];
@@ -74,7 +75,14 @@ function PeopleTable({ refreshKey }: TableProps) {
                 if (person.persontype === "Employee") {
                     person.email = person.ituusername + "@itu.dk"
                 };
-            });
+
+                if (person.startdate) {
+                    person.startdate = formatFullDate(person.startdate)
+                }
+                if (person.enddate) {
+                    person.enddate = formatFullDate(person.enddate)
+                }
+            }); 
             setRowData(people);
         } catch (error) {
             console.log(error);

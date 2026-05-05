@@ -62,7 +62,7 @@ function App() {
     <AuthContext.Provider value={{ user, setUser }}>
       <div>
         <BrowserRouter basename="/~mpthesis/">
-          <NavBar />
+          <NavBar/>
           <div style={{ paddingTop: "40px" }}>
             <Routes>
               <Route path="/" element={<HomePage />} />

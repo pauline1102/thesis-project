@@ -70,12 +70,12 @@ export function AddPlacement(props: OffCanvasProps) {
         event.preventDefault();
         const token = localStorage.getItem('token');
         if (!token) {
-            addAlert("OBS!",`You are not logged in`);
+            addAlert("OBS!", `You are not logged in`);
             return;
         };
         //console.log(placement.validFrom, placement.validTo);
         if (placement.validTo !== null && placement.validFrom > placement.validTo) {
-            addAlert(header,"The valid from date cannot be later than the valid to date");
+            addAlert(header, "The valid from date cannot be later than the valid to date");
             return;
         };
         try {
@@ -116,8 +116,7 @@ export function AddPlacement(props: OffCanvasProps) {
             setPlacement({ ...placement, validFrom: value + "-01" });
         }
         else if (name === "validTo") {
-            // OBS value === null or '' ?? 
-            const newValidTo = value === null ? null : value + "-01";
+            const newValidTo = value === '' ? null : value + "-01";
             setPlacement({ ...placement, validTo: newValidTo });
         }
         console.log(placement);
@@ -180,15 +179,13 @@ export function AddPlacement(props: OffCanvasProps) {
                     />
                 </GenericFormGroup>
 
-                <div id="dates">
-                    <GenericFormGroup label="Valid from:" required className="mb-3">
-                        <Form.Control type="month" name="validFrom" required={true} onChange={handleInputChange} />
-                    </GenericFormGroup>
+                <GenericFormGroup label="Valid from:" required className="mb-3">
+                    <Form.Control type="month" name="validFrom" required={true} onChange={handleInputChange} />
+                </GenericFormGroup>
 
-                    <GenericFormGroup label="Valid to:" className="mb-3">
-                        <Form.Control type="month" name="validTo" onChange={handleInputChange} />
-                    </GenericFormGroup>
-                </div>
+                <GenericFormGroup label="Valid to:" className="mb-3">
+                    <Form.Control type="month" name="validTo" onChange={handleInputChange} />
+                </GenericFormGroup>
 
                 <FormActions submitText="Add" submitVariant="add" onCancel={handleClose} disableSubmit={!placement.deskId || !placement.personId || !placement.validFrom} />
 

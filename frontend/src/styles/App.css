@@ -1,56 +1,55 @@
 #root {
-  width: 100%;
-  height: 100%;
-  margin: 2rem;
-  padding: 1rem;
-  text-align: left;
+    width: 100%;
+    height: 100%;
+    margin-top: 40px;
+    padding: 1rem;
+    padding-bottom: 0;
+    text-align: left;
 }
 
-.homepage{
+.homepage {
     width: 500px;
     overflow-wrap: normal;
     height: fit-content;
 }
 
-.homepageContainer{
+.homepageContainer {
     width: 100%;
     height: 90vh;
     display: flex;
     justify-content: center;
 }
 
-.homepage h1{
+.homepage h1 {
     text-align: center;
     padding-bottom: 5vh;
 }
 
-#loggedIn{
+#loggedIn {
     align-items: center;
     display: flex;
     flex-direction: column;
 }
 
-.logoutbutton{
-    display:flex;
+.logoutbutton {
+    display: flex;
     flex-direction: column;
     align-items: center;
-    width: 90%;
-    border-radius: 20%;
-    color: grey;
-    
+    color: rgb(105, 105, 105);
 
 }
-.logoutbutton:hover{
-    color: black; 
+
+.logoutbutton:hover {
+    color: black;
     border: transparent;
 }
 
-.login-button-form{
+.login-button-form {
     margin-top: 10px;
     margin-left: auto;
 }
 
-.loginform{
+.loginform {
     display: flex;
     flex-direction: column;
     align-items: center;

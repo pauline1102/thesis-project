@@ -14,16 +14,7 @@ import { FormActions } from "../SidebarForm/FormActions";
 import { useSelectOptions } from "../SidebarForm/useSelectOptions";
 import { useAlerts } from "../Alerts/AlertContext";
 import { useToasts } from "../Alerts/ToastContext";
-
-/**
- * Helper function to format dates for backend readability
- * @param date The date to format
- * @returns The formatted date ('yyyy-mm-dd')
- */
-function formatDate(date: string): string {
-    const x = new Date(date);
-    return x.toLocaleDateString('en-CA');
-}
+import { formatFullDate, formatDateToBackend } from "../../../../Shared/functions/formatDate";
 
 
 // Empty placement - used as initial state and to reset placement state
@@ -59,8 +50,8 @@ export function DeletePlacement(props: OffCanvasProps) {
     const placementOptions = useSelectOptions<Placement>(
         placement.personId ? `/placements/${placement.personId}/` : "",
         (pl) => ({
-            value: JSON.stringify({ deskId: pl.deskId, validFrom: formatDate(pl.validFrom) }),
-            label: `Desk: ${pl.deskId}, Valid from: ${formatDate(pl.validFrom)}, Valid to: ${pl.validTo === null ? null : formatDate(pl.validTo)}`
+            value: JSON.stringify({ deskId: pl.deskId, validFrom: formatDateToBackend(pl.validFrom) }),
+            label: `Desk: ${pl.deskId}, Valid from: ${formatFullDate(pl.validFrom)}, Valid to: ${pl.validTo === null ? 'Indefinite' : formatFullDate(pl.validTo)}`
         })
     );
 
@@ -136,7 +127,7 @@ export function DeletePlacement(props: OffCanvasProps) {
             else if (actionMeta.name === "Placement") {
                 setSelectedPlacement(inputValue);
                 const { deskId, validFrom } = JSON.parse(inputValue!.value);
-                setPlacement({ ...placement, deskId: deskId, validFrom: formatDate(validFrom) });
+                setPlacement({ ...placement, deskId: deskId, validFrom: formatDateToBackend(validFrom) });
             }
         }
         // Handles if a select field is cleared
@@ -186,7 +177,7 @@ export function DeletePlacement(props: OffCanvasProps) {
                         />
                     </GenericFormGroup>
 
-                    <GenericFormGroup label="Chosen person's placements:" required className="mb-3">
+                    <GenericFormGroup label="Placement:" required className="mb-3">
                         <Select
                             className="basic-select"
                             classNamePrefix="select"
