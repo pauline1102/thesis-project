@@ -104,17 +104,14 @@ function DeskPage() {
       <ToastProvider>
         <AlertProvider>
           <Container fluid className="px-1" style={{ height: '80vh' }} >
-           {/*  <Row className="align-items-center mb-1 mt-1" >
-              <h1>Placements</h1>
-            </Row> */}
             <Row className="d-flex align-items-center flex-nowrap mt-1 mb-1">
-             <Col className="d-flex align-items-center"> 
+              <Col className="d-flex align-items-center">
 
                 <ButtonGroup>
                   <Button
                     className="btn-sm" variant="itu" ref={target} onClick={() => setShowRangeInput(!showRangeInput)}
                     data-bs-toggle="tooltip" data-bs-placement="bottom" title="Choose months for table">
-                    <i className="bi bi-calendar-range"/>
+                    <i className="bi bi-calendar-range" />
                   </Button>
 
                   <Button
@@ -124,27 +121,25 @@ function DeskPage() {
                   </Button>
 
                 </ButtonGroup>
-                <Col style={{ maxWidth: 250 }}>
-                  <SearchBar />
-                </Col>
+                <SearchBar />
               </Col>
               <Col className="d-flex align-items-center gap-2 justify-content-end">
                 {user && (
-                      <DropdownButton className={"text-end"} id={"dropdown-button"} title={"Manage placements"} variant={"itu"} >
-                        <DropdownItem onClick={() => modal.open('ADD')}> Add placement </DropdownItem>
-                        <DropdownItem onClick={() => modal.open('UPDATE')}>Update placement</DropdownItem>
-                        <DropdownItem onClick={() => modal.open('DELETE')}>Delete placement</DropdownItem>
-                      </DropdownButton>
-                    )}
-                    <Button
-                      className="btn-sm" variant="itu" ref={movingplanTarget} onClick={() => setShowMPInput(true)}
-                      data-bs-toggle="tooltip" data-bs-placement="bottom" title="Generate moving plan">
-                      <i className="bi bi-truck"></i>
-                    </Button>
+                  <DropdownButton className={"text-end"} id={"dropdown-button"} title={"Manage placements"} variant={"itu"} >
+                    <DropdownItem onClick={() => modal.open('ADD')}> Add placement </DropdownItem>
+                    <DropdownItem onClick={() => modal.open('UPDATE')}>Update placement</DropdownItem>
+                    <DropdownItem onClick={() => modal.open('DELETE')}>Delete placement</DropdownItem>
+                  </DropdownButton>
+                )}
+                <Button
+                  className="btn-sm" variant="itu" ref={movingplanTarget} onClick={() => setShowMPInput(true)}
+                  data-bs-toggle="tooltip" data-bs-placement="bottom" title="Generate moving plan">
+                  <i className="bi bi-truck"></i>
+                </Button>
               </Col>
             </Row>
             <Row style={{ height: '90%' }}>
-              <DesksTable refreshKey={modal.version} viewMonths={months} /> 
+              <DesksTable refreshKey={modal.version} viewMonths={months} />
             </Row>
           </Container >
           <div>
