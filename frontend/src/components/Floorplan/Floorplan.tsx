@@ -9,12 +9,12 @@ import type { PersonShort } from '@Shared/PersonShort';
 import type { KonvaEventObject } from 'konva/lib/Node';
 import type { Person } from '@Shared/Person';
 
-const PARKINGLOT_X = 1430;
-const PARKINGLOT_Y = 40;
 const BACKGROUND_X = 1400;
 const STAGE_Y = 1312;
-const STAGE_X = 1520;
+const STAGE_X = 1430;
 const HEIGHT_PARKINGLOT = STAGE_Y - 50;
+const PARKINGLOT_X = BACKGROUND_X+30;
+const PARKINGLOT_Y = 30;
 const SCALE = 0.6;
 const SCALE_STAGE = 0.9;
 

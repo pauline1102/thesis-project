@@ -103,19 +103,19 @@ function DeskPage() {
     <>
       <ToastProvider>
         <AlertProvider>
-          <Container fluid className="px-1" style={{ height: '80vh' }} >
-            <Row className="d-flex align-items-center flex-nowrap mt-1 mb-1">
+          <Container fluid className="px-1" style={{ height: '85vh'}} >
+            <Row className="d-flex align-items-center flex-nowrap mt-2 mb-1">
               <Col className="d-flex align-items-center">
 
                 <ButtonGroup>
                   <Button
-                    className="btn-sm" variant="itu" ref={target} onClick={() => setShowRangeInput(!showRangeInput)}
+                    className="btn" variant="itu" ref={target} onClick={() => setShowRangeInput(!showRangeInput)}
                     data-bs-toggle="tooltip" data-bs-placement="bottom" title="Choose months for table">
                     <i className="bi bi-calendar-range" />
                   </Button>
 
                   <Button
-                    className="btn-sm" onClick={clearDynamicView} variant="outline-itu"
+                    className="btn" onClick={clearDynamicView} variant="outline-itu"
                     data-bs-toggle="tooltip" data-bs-placement="bottom" title="Show default table view">
                     Default
                   </Button>
@@ -132,7 +132,7 @@ function DeskPage() {
                   </DropdownButton>
                 )}
                 <Button
-                  className="btn-sm" variant="itu" ref={movingplanTarget} onClick={() => setShowMPInput(true)}
+                  className="btn" variant="itu" ref={movingplanTarget} onClick={() => setShowMPInput(true)}
                   data-bs-toggle="tooltip" data-bs-placement="bottom" title="Generate moving plan">
                   <i className="bi bi-truck"></i>
                 </Button>

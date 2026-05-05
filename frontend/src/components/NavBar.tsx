@@ -26,13 +26,14 @@ function NavbarTitle() {
         {/* The Home Button */}
         <Navbar.Brand as={Link} to="/" className="d-flex align-items-center p-0 overflow-hidden">
           <div className="itu-logo-box">
-            <span className='nav-icon'className="itu-logo-text">ITU</span>
+            <span className="itu-logo-text">ITU</span>
           </div>
           <div className="seatit-text-box">
             SeatIT
           </div>
-          <div id='title'><NavbarTitle/></div>
+          
         </Navbar.Brand>
+        <div id='title' className='me-auto'><NavbarTitle/></div>
 
         {/* The Hamburger Button (only visible on small screens) */}
         <Navbar.Toggle aria-controls="basic-navbar-nav" />

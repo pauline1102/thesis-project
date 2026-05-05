@@ -27,7 +27,7 @@ export function FloorplanPage() {
         <>
             <ToastProvider>
                 <AlertProvider>
-                    <Container fluid className="px-1" style={{ height: 650, width: 1380 }}  >
+                    <Container fluid className="px-1" style={{ height: 650, width: 1375 }}  >
                         <Row>
                             <h6>{floor.substring(0, 1)}. floor</h6>
                         </Row>
