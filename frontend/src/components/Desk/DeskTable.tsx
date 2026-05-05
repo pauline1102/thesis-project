@@ -115,8 +115,10 @@ export function DesksTable({ refreshKey, viewMonths }: TableProps) {
     const [desks, setDesks] = useState<DeskInfo[]>([]);
     const [placements, setPlacements] = useState<PlacResponse[]>([]);
 
-    const [showOverlay, setShowOverlay] = useState<boolean>(false);
+    const [showEmpInfo, setShowEmpInfo] = useState<boolean>(false);
     const [selectedEmployee, setSelectedEmployee] = useState<string | null>();
+    const [showSpaceInfo, setShowSpaceInfo] = useState<boolean>(false);
+    const [selectedSpace, setSelectedSpace] = useState<string | null>();
 
     const colDefs = useMemo<ColDef<IRow>[]>(() => {
         const staticCols: ColDef<IRow>[] = [
@@ -132,9 +134,9 @@ export function DesksTable({ refreshKey, viewMonths }: TableProps) {
                 // This tells AG Grid to calculate width based on content
                 initialWidth: 100,
                 suppressSizeToFit: true,
-                filter: true,
+                filter: true/* 
                 tooltipComponent: SpaceInfoCard,
-                tooltipValueGetter: (p: ITooltipParams) => p.value,
+                tooltipValueGetter: (p: ITooltipParams) => p.value, */
             },
             {
                 field: 'dep',
@@ -188,18 +190,33 @@ export function DesksTable({ refreshKey, viewMonths }: TableProps) {
     }, [desks, placements, viewMonths]);
 
     // used when clicking a cell (with person data)
-    function showEmployeeCard(e: CellClickedEvent) {
+    function showInfoCard(e: CellClickedEvent) {
         console.log(e.colDef.field);
         if (e.value !== '') {
-            setSelectedEmployee(e.value);
-            setShowOverlay(true);
+            if(e.colDef.field === 'space'){
+                console.log("space has been activated")
+                setSelectedSpace(e.value)
+                setShowSpaceInfo(true);
+            } else {
+                setSelectedEmployee(e.value);
+                setShowEmpInfo(true);
+            }
+            
 
         }
     }
     // hides employee card
     function onHideEmpCard() {
-        setShowOverlay(false);
-        setSelectedEmployee('');
+        if (showEmpInfo) {
+            setShowEmpInfo(false);
+            setSelectedEmployee('');
+        }
+
+        if (showSpaceInfo){
+            setShowSpaceInfo(false);
+            setSelectedSpace('');
+        }
+        
 
     }
     return (
@@ -213,16 +230,25 @@ export function DesksTable({ refreshKey, viewMonths }: TableProps) {
                         theme={ITUTheme}
                         suppressDragLeaveHidesColumns={true}
                         onCellClicked={(e) => {
-                            (e.colDef.field !== 'space' && e.colDef.field !== 'dep' && e.colDef.field !== 'id') ? showEmployeeCard(e) : null}}
+                            (e.colDef.field !== 'dep' && e.colDef.field !== 'id') ? showInfoCard(e) : null}}
                     />
                     { selectedEmployee &&
                     <EmployeeInfoCard
-                        employeeId={selectedEmployee}
-                        show={showOverlay}
+                        id={selectedEmployee}
+                        show={showEmpInfo}
                         onHide={() => onHideEmpCard()}
                         size='sm'
                     />
-}
+                    }
+
+                    { selectedSpace &&
+                    <SpaceInfoCard
+                        id={selectedSpace}
+                        show={showSpaceInfo}
+                        onHide={() => onHideEmpCard()}
+                        size='sm'
+                    />
+                    }
                 </div>
             </AgGridProvider>
         </>
