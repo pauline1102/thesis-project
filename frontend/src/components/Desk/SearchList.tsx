@@ -1,5 +1,6 @@
 import type { Person } from "@Shared/Person";
 import { ListGroup, Overlay, Popover, PopoverBody } from "react-bootstrap";
+import "../../styles/Popover.css";
 
 interface ListProps {
   input: string;

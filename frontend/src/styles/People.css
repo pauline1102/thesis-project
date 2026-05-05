@@ -6,7 +6,7 @@
 
 .portraitTooltip{
     width: 25em;
-    border: 5px solid rgb(250, 221, 253);;
+    border: 5px solid rgb(238, 196, 222);
     margin-bottom: 10%;
     filter: drop-shadow(8px 8px 10px);
 }

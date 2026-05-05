@@ -5,6 +5,7 @@ import { Col, Modal, Row } from 'react-bootstrap';
 import type { Person } from "@Shared/Person";
 import type { Position } from '../../types/IPosition';
 import '../../styles/Desk.css'
+import "../../styles/Card.css";
 import { InfoRow} from '../Desk/InfoRow';
 import type { InfoModalProps } from "../../types/InfoModalProps";
 import { formatFullDate } from "@Shared/functions/formatDate";
