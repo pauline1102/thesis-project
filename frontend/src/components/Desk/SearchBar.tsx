@@ -45,7 +45,7 @@ function SearchBar() {
 
 
   return (
-    <div className="search-bar-wrapper">
+    <div className="search-bar-wrapper" style={{maxWidth: '250px'}}>
       {/* InputGroup makes the icon and input act as one unit */}
       <div id="search" className="input-group input-group-sm">
         <span className="input-group-text bg-white border-end-0">
