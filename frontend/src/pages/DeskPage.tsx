@@ -3,7 +3,7 @@ import { Container, Row, Col, Button, DropdownButton, DropdownItem, ButtonGroup 
 import '../styles/App.css';
 import '../styles/Buttons.css';
 import '../styles/index.css';
-import { useContext, useRef, useState } from "react";
+import { useCallback, useContext, useRef, useState } from "react";
 import { DesksTable, } from "../components/Desk/DeskTable";
 import { AddPlacement } from "../components/Placement/AddPlacement";
 import { UpdatePlacement } from "../components/Placement/UpdatePlacement";
@@ -14,6 +14,8 @@ import { useModalManager } from "../useModalManager";
 import { GenerateMovingplan } from "../components/Movingplan/GenerateMovingplan";
 import { AlertProvider } from "../components/Alerts/AlertContext";
 import { ToastProvider } from "../components/Alerts/ToastContext";
+import SearchBar from "../components/Desk/SearchBar";
+import type { AgGridReact } from "ag-grid-react";
 
 
 /**
@@ -56,6 +58,7 @@ function subtractMonthsToDate(date: Date, months: number) {
 function DeskPage() {
   const { user } = useContext(AuthContext);
   const modal = useModalManager();
+  const gridRef = useRef<AgGridReact>(null);
 
   const [currentDate] = useState(new Date(new Date().setDate(1)));
   const [backCount] = useState(2);
@@ -98,6 +101,16 @@ function DeskPage() {
   function clearDynamicView() {
     setMonths(currentDateRange());
   }
+
+  const onFilterTextBoxChanged = useCallback(
+          (e: React.ChangeEvent<HTMLInputElement>) => {
+              gridRef.current?.api.setGridOption(
+                  "quickFilterText",
+                  e.target.value
+              );
+          },
+          []
+      );
   return (
     <>
       <ToastProvider>
@@ -120,7 +133,7 @@ function DeskPage() {
                   </Button>
 
                 </ButtonGroup>
-                <SearchBar />
+                <SearchBar inputHandler={onFilterTextBoxChanged} id={"filter-text-box"}/>
               </Col>
               <Col className="d-flex align-items-center gap-2 justify-content-end">
                 {user && (
@@ -138,7 +151,7 @@ function DeskPage() {
               </Col>
             </Row>
             <Row style={{ height: '90%' }}>
-              <DesksTable refreshKey={modal.version} viewMonths={months} />
+              <DesksTable refreshKey={modal.version} viewMonths={months} gridRef={gridRef} />
             </Row>
           </Container >
           <div>

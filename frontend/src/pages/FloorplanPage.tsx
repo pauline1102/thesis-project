@@ -38,7 +38,7 @@ export function FloorplanPage() {
                                     <DropdownItem active={floor === '4'} onClick={() => { setFloor('4'); setFloorLabel(FOURTH_FLOOR_LABEL); }}>{FOURTH_FLOOR_LABEL}</DropdownItem>
                                     <DropdownItem active={floor === '3'} onClick={() => { setFloor('3'); setFloorLabel(THIRD_FLOOR_LABEL); }}>{THIRD_FLOOR_LABEL}</DropdownItem>
                                 </DropdownButton>
-                                <SearchBar />
+                                <PeopleSearchBar />
                               
 
                             </Col>
@@ -50,9 +50,10 @@ export function FloorplanPage() {
                                             <DropdownItem onClick={() => modal.open('UPDATE')}>Update placement</DropdownItem>
                                             <DropdownItem onClick={() => modal.open('DELETE')}>Delete placement</DropdownItem>
                                         </DropdownButton>
-                                    </div> : null}
+                                    </div>)}
                                 <div className="d-flex gap-2 mb-2 mr-5">
                                     <PeopleSearchBar />
+                                    </div>
 
 
 

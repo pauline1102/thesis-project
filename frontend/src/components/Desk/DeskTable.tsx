@@ -1,12 +1,10 @@
 import {
     type CellClickedEvent,
-    type ColDef,
-    type ITooltipParams
+    type ColDef
 } from 'ag-grid-community';
 import { AllCommunityModule } from 'ag-grid-community';
 import { AgGridProvider, AgGridReact } from 'ag-grid-react';
-import {
-    useCallback, useEffect, useMemo, useRef, useState} from "react";
+import { useEffect, useMemo, useState} from "react";
 import {
     TextEditorModule,
     TooltipModule,
@@ -21,9 +19,7 @@ import type { Placement } from '@Shared/Placement';
 import { ITUTheme } from '../../styles/TableTheme';
 import { format01Date, formatDateToBackend } from "@Shared/functions/formatDate";
 import { SpaceInfoCard } from './SpaceInfoCard';
-import { FaSearch } from 'react-icons/fa';
 import '../../styles/SearchBar.css';
-import SearchBar from './SearchBar';
 
 // Configuration for AG Grid
 const modules = [AllCommunityModule, TextEditorModule, TooltipModule];
@@ -102,8 +98,8 @@ function packPlacementData(placements: PlacResponse[], months: Date[]): Placemen
  * @param param0 the "version number" of the table
  * @returns Desk Table (JSX.Element)
  */
-export function DesksTable({ refreshKey, viewMonths }: TableProps) {
-    const gridRef = useRef<AgGridReact>(null);
+export function DesksTable({ refreshKey, viewMonths, gridRef }: TableProps) {
+    //const gridRef = useRef<AgGridReact>(null);
 
     // change suggestion
     // 1. Keep track of our raw data separately
@@ -234,24 +230,10 @@ export function DesksTable({ refreshKey, viewMonths }: TableProps) {
 
     }
 
-    const onFilterTextBoxChanged = useCallback(
-        (e: React.ChangeEvent<HTMLInputElement>) => {
-            gridRef.current?.api.setGridOption(
-                "quickFilterText",
-                e.target.value
-            );
-        },
-        []
-    );
     return (
         <>
             <AgGridProvider modules={modules}>
                 <div style={{ width: '100%', height: '100%' }}>
-                    <div className="search-bar-wrapper" style={{ display: 'flex', flexDirection: 'row', paddingBottom: '1vh', paddingRight: '2px' }}>
-                        <div style={{ maxWidth: '200px', marginLeft: "auto" }}>
-                            <SearchBar inputHandler={onFilterTextBoxChanged} id={"filter-text-box"}/>
-                        </div>
-                    </div>
                     <AgGridReact
                         domLayout="normal"
                         ref={gridRef}
