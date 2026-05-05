@@ -35,15 +35,6 @@ body {
   padding-top: 5px;
 }
 
-
-/* Adding 'body' makes this selector more 'specific' than Bootstrap's */
-body h1 {
-  font-weight: 500 !important;
-  color: #000000 !important;
-  font-size: 65px;
-  letter-spacing: -1px;
-}
-
 button {
   border-radius: 8px;
   border: 1px solid transparent;

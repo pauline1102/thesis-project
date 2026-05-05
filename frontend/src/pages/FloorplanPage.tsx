@@ -32,7 +32,6 @@ export function FloorplanPage() {
                         <Row className="align-items-center mb-1 mt-1" >
                             <Col>
                                 <Stack>
-                                    <h1 style={{ paddingLeft: '1vh' }}>Floorplan</h1>
                                     <h6 style={{ marginBottom: '-1vh', marginTop: '-1vh', paddingLeft: '1vh' }}>{floor.substring(0, 1)}. floor</h6>
                                 </Stack>
 

@@ -1,4 +1,4 @@
-import { Col, Container, DropdownButton, DropdownItem, Row  } from 'react-bootstrap';
+import { Container, DropdownButton, DropdownItem, Row  } from 'react-bootstrap';
 
 import { AddPlaceholder } from "../components/Placeholder/AddPlaceholder";
 import { DeletePlaceholder } from "../components/Placeholder/DeletePlaceholder";
@@ -29,11 +29,7 @@ function PeoplePage() {
       <ToastProvider>
         <AlertProvider>
           <Container fluid className="px-1" style={{ height: 650 }}>
-            <Row className="align-items-center mb-3 mt-1">
-              <Col>
-                <h1 className="mb-0">People</h1>
-              </Col>
-              <Col xs="auto" className="d-flex align-items-start gap-2">
+            <Row className="d-flex flex-row align-items-center mb-3 mt-1">
                 {user ?
                   <div className="d-grid">
                     <DropdownButton className={"text-end"} id={"dropdown-button"} title={"Manage people"} variant={"itu"} >
@@ -44,7 +40,7 @@ function PeoplePage() {
                   </div>
                   : null
                 }
-              </Col>
+      
             </Row>
             <Row style={{ height: '90%' }}>
               <PeopleTable refreshKey={pageVersion} />
