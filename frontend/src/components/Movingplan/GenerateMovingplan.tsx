@@ -3,6 +3,7 @@ import { GenericFormGroup } from "../SidebarForm/FormGroup";
 import { FormActions } from "../SidebarForm/FormActions";
 import { useState } from "react";
 import { useAlerts } from "../Alerts/AlertContext";
+import "../../styles/Popover.css";
 
 type MovingplanInputProps = {
     show: boolean;

@@ -1,17 +1,17 @@
-import type {
-    ITooltipParams
-} from 'ag-grid-community';
+
 import {
     useEffect, useState
 } from "react";
-import { Card } from 'react-bootstrap';
+import { Col, Modal, Row } from 'react-bootstrap';
 import '../../styles/Desk.css'
 import type { Space } from '@Shared/Space';
+import type { InfoModalProps } from '../../types/InfoModalProps';
+import { InfoRow } from './InfoRow';
 
 /**
  * Employee Information Card that appears when you hover over a person in the Desk Table
  */
-export function SpaceInfoCard(props: ITooltipParams) {
+export function SpaceInfoCard(props: InfoModalProps) {
     const [spaces, setSpaces] = useState<Space[]>([]);
     const [space, setSpace] = useState<Space>();
 
@@ -30,12 +30,12 @@ export function SpaceInfoCard(props: ITooltipParams) {
     };
 
     useEffect(() => {
-        console.log(props.value);
+        console.log(props.id);
         getSpaces(); 
     }, []);
 
     useEffect(() => {
-       const space = spaces.find(s => s.id === props.value);
+       const space = spaces.find(s => s.id === props.id);
        console.log(space); 
        
        setSpace(space); 
@@ -43,8 +43,62 @@ export function SpaceInfoCard(props: ITooltipParams) {
     if (space) {
        
         return (
-            <>
-                <Card style={{ textAlign: "left", padding: "0", width: '200px'}}>
+            <Modal
+                show={props.show}
+                onHide={props.onHide}
+                size={props.size || "lg"}
+                centered
+                className="info-modal"
+            >
+                <Modal.Header closeButton className="modalHeader">
+                    <Modal.Title>{space.id}</Modal.Title>
+                </Modal.Header>
+                <Modal.Body>
+                    <Row className="mb-4 align-items-start">
+                        <Col md={8}>
+                            {space.building && (
+                                <InfoRow label="Building" value={space.building} />
+                            )}
+
+                            {space.floor && (
+                                <InfoRow
+                                    label="Floor"
+                                    value={space.floor.toString()}
+                                />
+                            )}
+
+                            {space.area && (
+                                <InfoRow
+                                    label="Area"
+                                    value={space.area + " m²"}
+                                />
+                            )}
+
+                            {space.spacetype && (
+                                <InfoRow
+                                    label="Type"
+                                    value={space.spacetype === 'openArea' ? 'Open area' : 'Office'}
+                                />
+                            )}
+
+                            {space.department && (
+                                <InfoRow
+                                    label="Department"
+                                    value={space.department}
+                                />
+                            )}
+
+                            {space.comment && (
+                                <InfoRow
+                                    label="Comment(s)"
+                                    value={space.comment}
+                                />
+                            )}
+                        </Col>
+                    </Row>
+                </Modal.Body>
+            </Modal>
+               /*  <Card style={{ textAlign: "left", padding: "0", width: '200px'}}>
                     <Card.Header> Space info </Card.Header>
                     <Card.Body >
                         <Card.Title> {space.id} </Card.Title> 
@@ -69,7 +123,7 @@ export function SpaceInfoCard(props: ITooltipParams) {
                         
                     </Card.Body>
                 </Card>
-            </>
+            </> */
         );
     } else {
         return;

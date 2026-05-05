@@ -116,8 +116,7 @@ export function AddPlacement(props: OffCanvasProps) {
             setPlacement({ ...placement, validFrom: value + "-01" });
         }
         else if (name === "validTo") {
-            // OBS value === null or '' ?? 
-            const newValidTo = value === null ? null : value + "-01";
+            const newValidTo = value === '' ? null : value + "-01";
             setPlacement({ ...placement, validTo: newValidTo });
         }
         console.log(placement);

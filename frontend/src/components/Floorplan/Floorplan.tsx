@@ -23,6 +23,7 @@ const SCALE_STAGE = 0.9;
 
 type floorplanProps = {
     floor: string;
+    version: number; 
 }
 type Coordinates = {
     x: number;
@@ -139,7 +140,7 @@ function Person({ x, y, id, rotation, onDragEnd, onDragStart, scale }: component
     );
 };
 
-export function Floorplan(props: floorplanProps) {
+export function Floorplan({floor, version}: floorplanProps) {
     const [deskData, setDeskData] = useState<DeskFigure[]>([]);
     const [placementPeople, setPlacementPeople] = useState<PlacementInfoFP[]>([]);
     const [noPlacementPeople, setNoPlacementPeople] = useState<PersonShort[]>([]);
@@ -147,16 +148,16 @@ export function Floorplan(props: floorplanProps) {
     const [draggingId, setDraggingId] = useState<string | null>(null);
 
     useEffect(() => {
-        fetch(`${import.meta.env.VITE_API_URL}/placements/floorplan?floor=${props.floor}`).then(r => r.json()).then(setPlacementPeople);
-    }, [props.floor]);
+        fetch(`${import.meta.env.VITE_API_URL}/placements/floorplan?floor=${floor}`).then(r => r.json()).then(setPlacementPeople);
+    }, [floor, version]);
 
     useEffect(() => {
-        fetch(`${import.meta.env.VITE_API_URL}/desks/deskfigures?floor=${props.floor}`).then(r => r.json()).then(setDeskData);
-    }, [props.floor]);
+        fetch(`${import.meta.env.VITE_API_URL}/desks/deskfigures?floor=${floor}`).then(r => r.json()).then(setDeskData);
+    }, [floor]);
 
     useEffect(() => {
         fetch(`${import.meta.env.VITE_API_URL}/persons/peopleWoPlac/`).then(r => r.json()).then(setNoPlacementPeople);
-    }, [props.floor]);
+    }, [floor, version]);
 
     useEffect(() => {
         const placed: PersonUI[] = placementPeople.map((p) => {
@@ -184,10 +185,10 @@ export function Floorplan(props: floorplanProps) {
             };
         });
         setPeople([...placed, ...unplaced]);
-    }, [placementPeople, noPlacementPeople, props.floor]);
+    }, [placementPeople, noPlacementPeople, floor, version]);
 
     function Background() {
-        const imageurl = props.floor === '4' ? floorplanblank4f : floorplanblank3f
+        const imageurl = floor === '4' ? floorplanblank4f : floorplanblank3f
         const [image] = useImage(imageurl);
 
         return image ? <Image image={image} width={BACKGROUND_X} height={STAGE_Y} /> : null;
@@ -258,7 +259,7 @@ export function Floorplan(props: floorplanProps) {
             </Layer>
             <Layer>
                 <Group>
-                    <Text x={BACKGROUND_X} y={8} text='Parking lot' fontFamily='sans-serif'
+                    <Text x={BACKGROUND_X} y={8} text='Unplaced' fontFamily='sans-serif'
                         fontStyle='bold'
                         fill={"black"}
                         fontSize={20} />

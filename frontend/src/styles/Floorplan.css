@@ -18,9 +18,9 @@
 .dropdown-item.active, 
 .dropdown-item:active{
     color: black;
-    background-color: #feeeff;
+    background-color: rgb(238, 196, 222);
 }
 
 .dropdown-item:hover{
-    background-color: rgb(245, 218, 253);
+    background-color: rgb(238, 196, 222, 0.5);
 }

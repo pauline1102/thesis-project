@@ -76,7 +76,6 @@ export function AddGuest(props: OffCanvasProps) {
      */
     const handleInputChange = (event: React.ChangeEvent<HTMLInputElement>) => {
         inputChangeHandler(setGuest, event);
-        console.log(guest);
     }
 
     /**
