@@ -14,16 +14,7 @@ import { useSelectOptions } from "../SidebarForm/useSelectOptions";
 import { DisplayPlacement } from "./DisplayPlacement";
 import { useAlerts } from "../Alerts/AlertContext";
 import { useToasts } from "../Alerts/ToastContext";
-
-/**
- * Helper function to format dates for backend readability
- * @param date The date to format
- * @returns The formatted date ('yyyy-mm-dd')
- */
-function formatDate(date: string): string {
-    const x = new Date(date);
-    return x.toLocaleDateString('en-CA');
-}
+import { formatDateToBackend, formatFullDate } from "@Shared/functions/formatDate";
 
 // Empty placement - used as initial state and to reset placement state
 const emptyPlacement = { personId: "", deskId: "", validFrom: "", validTo: null };
@@ -74,8 +65,8 @@ export function UpdatePlacement(props: OffCanvasProps) {
     const placementOptions = useSelectOptions<Placement>(
         placement.personId ? `/placements/${placement.personId}/` : "",
         (pl) => ({
-            value: JSON.stringify({ deskId: pl.deskId, validFrom: formatDate(pl.validFrom), validTo: pl.validTo === null ? null : formatDate(pl.validTo) }),
-            label: `Desk: ${pl.deskId}, Valid from: ${formatDate(pl.validFrom)}, Valid to: ${pl.validTo === null ? null : formatDate(pl.validTo)}`
+            value: JSON.stringify({ deskId: pl.deskId, validFrom: pl.validFrom, validTo: pl.validTo === null ? null : formatDateToBackend(pl.validTo) }),
+            label: `Desk: ${pl.deskId}, Valid from: ${formatFullDate(pl.validFrom)}, Valid to: ${pl.validTo === null ? 'Indefinite' : formatFullDate(pl.validTo)}`
         })
     );
 
@@ -210,14 +201,13 @@ export function UpdatePlacement(props: OffCanvasProps) {
             }
             else if (actionMeta.name === "Placement") {
                 const { deskId, validFrom, validTo } = JSON.parse(inputValue!.value);
-                const valTo = validTo === null ? null : formatDate(validTo);
+                const valTo = validTo === null ? null : formatDateToBackend(validTo);
                 setSelectedPlacement(inputValue);
-                setPlacement({ ...placement, deskId: deskId, validFrom: formatDate(validFrom), validTo: valTo });
-                setOGPlacement({ ...placement, deskId: deskId, validFrom: formatDate(validFrom), validTo: valTo});
+                setPlacement({ ...placement, deskId: deskId, validFrom: formatDateToBackend(validFrom), validTo: valTo });
+                setOGPlacement({ ...placement, deskId: deskId, validFrom: formatDateToBackend(validFrom), validTo: valTo});
             }
             console.log(placement);
         }
-
 
         // Handles if a select field is cleared
         else if (actionMeta.action === 'clear') {
@@ -273,7 +263,7 @@ export function UpdatePlacement(props: OffCanvasProps) {
                     />
                 </GenericFormGroup>
 
-                <GenericFormGroup label="Chosen person's placements:" required className="mb-3">
+                <GenericFormGroup label={`Chosen person's placements:`} required className="mb-3">
                     <Select
                         className="basic-select"
                         classNamePrefix="select"
@@ -290,7 +280,7 @@ export function UpdatePlacement(props: OffCanvasProps) {
 
                 {(selectedPlacement) ? <DisplayPlacement  deskId={OGPlacement.deskId!} validFrom={OGPlacement.validFrom} validTo={OGPlacement.validTo!}/> : undefined}
                 <GenericFormGroup label="New valid to:" className="mb-3">
-                    <Form.Check name="RemoveValidTo" label="Remove set valid to" checked={validToChecked} disabled={OGPlacement.validTo === null || !placement.deskId || !placement.personId || !placement.validFrom } onChange={handleRemoveValidTo} reverse style={{marginTop: '-30px'}}/>
+                    <Form.Check name="RemoveValidTo" label="Set to 'Indefinite'" checked={validToChecked} disabled={OGPlacement.validTo === null || !placement.deskId || !placement.personId || !placement.validFrom } onChange={handleRemoveValidTo} reverse style={{marginTop: '-30px'}}/>
             
                     <Form.Control 
                         type="month" 
@@ -309,8 +299,6 @@ export function UpdatePlacement(props: OffCanvasProps) {
                 </GenericFormGroup>
 
                 <FormActions submitText="Update" submitVariant="add" onCancel={handleClose} disableSubmit={!placement.deskId || !placement.personId || !placement.validFrom || !validToChanged } />
-
-
             </Form>
         </GenericOffCanvas>
     )
