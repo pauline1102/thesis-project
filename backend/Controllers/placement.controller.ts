@@ -4,6 +4,7 @@ import { Placement } from "../../Shared/Placement";
 import { isDeskAvailable, isDeskAvailableUpdate } from "../Models/desk.model";
 import { isPersonAvailable, isPersonAvailableUpdate } from "../Models/person.model";
 import { PlacementInfoFP } from "@Shared/PlacementInfoFP";
+import { formatFullDate } from "@Shared/functions/formatDate";
 
 /**
  * Retrieves all placements in a given time period
@@ -40,8 +41,8 @@ export async function getAllPlacements(req: Request, res: Response): Promise<voi
  */
 export async function getTodaysPlacements(req: Request, res: Response): Promise<void> {
     try {
-        const floor = req.query.floor as string; 
-        console.log("floor", floor); 
+        const floor = req.query.floor as string;
+        console.log("floor", floor);
         const placements: PlacementInfoFP[] = await model.getTodaysPlacements(floor);
 
         res.json(placements);
@@ -65,16 +66,16 @@ export async function getTodaysPlacements(req: Request, res: Response): Promise<
 export async function addPlacement(req: Request, res: Response): Promise<void> {
     try {
         const placement: Placement = req.body;
-        
+
         // Checks if the desk and person is available in the given time period
         const deskAvailable = await isDeskAvailable(placement);
         const personAvailable = await isPersonAvailable(placement);
-        if (!deskAvailable) {
-            res.status(409).json({ error: 'Desk is not available in that time period' });
+        if (deskAvailable.personId !== "") {
+            res.status(409).json({ error: `Desk unavailable: ${deskAvailable.deskId} is already occupied by ${deskAvailable.personId} from ${formatFullDate(deskAvailable.validFrom)} ${deskAvailable.validTo ? 'to ' + formatFullDate(deskAvailable.validTo) : 'onwards'}.` });
             return;
         }
-        if (!personAvailable) {
-            res.status(409).json({ error: 'Person already has a desk in this time period'});
+        if (personAvailable.personId !== "") {
+            res.status(409).json({ error: `Person unavailable: ${personAvailable.personId} is already seated at desk ${personAvailable.deskId} from ${formatFullDate(personAvailable.validFrom)} ${personAvailable.validTo ? 'to ' + formatFullDate(personAvailable.validTo) : 'onwards'}.` });
             return;
         }
         //console.log(placement); 
@@ -103,20 +104,20 @@ export async function updatePlacement(req: Request, res: Response): Promise<void
         // Checks if the desk and person is available in the given time period
         const deskAvailable = await isDeskAvailableUpdate(placement);
         const personAvailable = await isPersonAvailableUpdate(placement);
-        
-        if (!deskAvailable) {
-            res.status(409).json({ error: 'Desk is not available in that time period' });
+
+        if (deskAvailable.personId !== "") {
+            res.status(409).json({ error: `Desk unavailable: ${deskAvailable.deskId} is already occupied by ${deskAvailable.personId} from ${formatFullDate(deskAvailable.validFrom)} ${deskAvailable.validTo ? 'to ' + formatFullDate(deskAvailable.validTo) : 'onwards'}.` });
             return;
         }
-        if (!personAvailable) {
-            res.status(409).json({ error: 'Person already has a desk in this time period'});
+        if (personAvailable.personId !== "") {
+            res.status(409).json({ error: `Person unavailable: ${personAvailable.personId} is already seated at desk ${personAvailable.deskId} from ${formatFullDate(personAvailable.validFrom)} ${personAvailable.validTo ? 'to ' + formatFullDate(personAvailable.validTo!) : 'onwards'}.` });
             return;
         }
 
         const assignment = await model.updatePlacement(placement);
         res.status(200).json(assignment);
     } catch (error) {
-        console.log("Caught error:", error); 
+        console.log("Caught error:", error);
         if (error instanceof Error) {
             res.status(400).send(error.message);
         } else {
@@ -132,17 +133,17 @@ export async function updatePlacement(req: Request, res: Response): Promise<void
  * @returns 400 with an error message on failure
  */
 export async function getPersonPlacements(req: Request, res: Response): Promise<void> {
-  try {
-    const id = req.params.personId as string;
-    const placements: Placement[] = await model.getPersonPlacements(id);
-    res.status(200).json(placements); 
-  } catch (error) {
-    if (error instanceof Error) {
-      res.status(400).send(error.message);
-    } else {
-      res.status(400).send("Unknown error occurred");
+    try {
+        const id = req.params.personId as string;
+        const placements: Placement[] = await model.getPersonPlacements(id);
+        res.status(200).json(placements);
+    } catch (error) {
+        if (error instanceof Error) {
+            res.status(400).send(error.message);
+        } else {
+            res.status(400).send("Unknown error occurred");
+        }
     }
-  }
 }
 
 /**

@@ -7,7 +7,8 @@
     flex-direction: row;
     justify-content: flex-end;
 }
-.monthDatePickers{
+
+.monthDatePickers {
     display: flex;
     flex-direction: row;
     justify-content: space-between;
@@ -18,22 +19,65 @@ label {
     margin-left: -6px;
 }
 
-.portrait{
-    width: 8em;
-    border-radius: 90%;
+.portrait {
+    width: 220px;
+    height: 220px;
+    border-radius: 10%;
     margin-bottom: 10%;
+    border: 2px solid rgb(250, 221, 253);
+    box-shadow: 9px 9px 10px;
+    object-fit: cover;
+    max-width: 100%;
+
 }
-#searchBarMain{
+
+#searchBarMain {
     position-anchor: inherit;
 }
 
-#search{
+#search {
     margin-left: 10px;
 }
+
 #search-icon {
     margin-right: 10px;
 }
 
-#search-input{
+#search-input {
     background: transparent;
 }
+
+.person-modal .modal-content {
+    border-radius: 14px;
+    padding: 8px;
+}
+
+.modalHeader {
+    border-bottom: 1px solid #eee;
+    padding-bottom: 12px;
+    background-color: rgb(250, 221, 253);
+}
+
+.info-row {
+    margin-bottom: 18px;
+}
+
+.info-label {
+    font-weight: 600;
+    color: #444;
+    font-size: 14px;
+    margin-bottom: 4px;
+}
+
+.info-value {
+    font-size: 15px;
+    color: #222;
+    line-height: 1.5;
+    word-break: break-word;
+}
+/* 
+.person-modal img {
+    max-width: 100%;
+    border-radius: 12px;
+    object-fit: cover;
+} */

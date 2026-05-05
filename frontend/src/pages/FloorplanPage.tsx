@@ -20,6 +20,8 @@ export function FloorplanPage() {
     const modal = useModalManager();
     const [floor, setFloor] = useState<string>("4");
     const [floorLabel, setFloorLabel] = useState<string>(FOURTH_FLOOR_LABEL);
+    const month = ["January", "February", "Marts", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
+
 
    
 
@@ -33,7 +35,11 @@ export function FloorplanPage() {
                             <Col>
                                 <Stack>
                                     <h1 style={{ paddingLeft: '1vh' }}>Floorplan</h1>
-                                    <h6 style={{ marginBottom: '-1vh', marginTop: '-1vh', paddingLeft: '1vh' }}>{floor.substring(0, 1)}. floor</h6>
+                                    <div style={{ marginTop: '-1vh', paddingLeft: '1vh',
+        lineHeight: "1.2" }}>
+                                        <h6 style={{ margin: 0 }}>Showing placements for {month[new Date().getMonth()]}, {new Date().getFullYear()}.</h6>
+                                        <p style={{ margin: 0 }}><strong>Playground mode.</strong> <i>No data will be altered, when using the drag-and-drop functionality.</i></p>
+                                    </div>
                                 </Stack>
 
                             </Col>
@@ -58,7 +64,7 @@ export function FloorplanPage() {
                             </Col>
                         </Row>
                         <Row style={{ height: '90%' }}>
-                            <Col > <Floorplan floor={floor} /> </Col>
+                            <Col > <Floorplan floor={floor} version={modal.version} /> </Col>
                         </Row>
                     </Container>
                     <div>

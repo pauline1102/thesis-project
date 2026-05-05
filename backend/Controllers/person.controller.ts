@@ -44,7 +44,6 @@ export async function getPerson(req: Request, res: Response): Promise<void> {
 }
 
 export async function getPeopleWOPlacementToday(req: Request,res: Response){
-  console.log("getPeopleWOPlacementToday triggered");
   try {
     const people: PersonShort[] = await model.getPeopleWithoutPlacementToday(); 
     res.json(people);

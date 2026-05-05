@@ -33,7 +33,6 @@ export async function getPlacements(from: string, to: string): Promise<Placement
  * @returns An array of {@link Placement} objects
  */
 export async function getTodaysPlacements(floor: string): Promise<PlacementInfoFP[]> {
-  console.log("placement.model triggered"); 
  // const fl: string = floor; 
   const result = await pool.query<PlacementInfoFP>(
     `
