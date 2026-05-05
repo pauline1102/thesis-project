@@ -23,20 +23,19 @@ export async function getAllDesks(): Promise<Desk[]> {
  */
 export async function isDeskAvailable(potentialPlacement: Placement): Promise<Placement> {
   const { deskId, personId, validFrom, validTo }: Placement = potentialPlacement;
-  //console.log("isDeskAvailable", DeskId, ValidTo, ValidFrom); 
   const conflict = await pool.query(`
     SELECT pl.DeskId AS "deskId", pe.fullname AS "personId", pl.ValidFrom AS "validFrom", pl.ValidTo AS "validTo"
     FROM Placement pl
     FULL JOIN Person pe ON pl.PersonId = pe.Id
     WHERE DeskId = $1
     AND (
-        (ValidFrom BETWEEN $2 AND $3)
-        OR
-        ($3 IS NULL AND ValidFrom <= $2)
-        OR
-        (ValidFrom <= $2 AND (ValidTo >= $2 OR ValidTo IS NULL OR ValidTo >= $3))
-    )
-    ORDER BY DeskId, ValidFrom;`, [deskId, validFrom, validTo])
+          -- new period starts before existing ends (or existing is ongoing)
+          $2 < COALESCE(pl.ValidTo, 'infinity'::date)
+        AND
+          -- new period ends after existing starts 
+          COALESCE($3, 'infinity'::date) > pl.ValidFrom
+        )
+      ORDER BY pl.ValidFrom;`, [deskId, validFrom, validTo])
 
   if (conflict.rowCount === 0) {
     return { deskId: "", personId: "", validFrom: "", validTo: "" };
@@ -53,21 +52,20 @@ export async function isDeskAvailable(potentialPlacement: Placement): Promise<Pl
  */
 export async function isDeskAvailableUpdate(potentialPlacement: Placement): Promise<Placement> {
   const { deskId, personId, validFrom, validTo }: Placement = potentialPlacement;
-  //console.log("isDeskAvailable", DeskId, ValidTo, ValidFrom); 
   const conflict = await pool.query(`
     SELECT pl.DeskId AS "deskId", pe.fullname AS "personId", pl.ValidFrom AS "validFrom", pl.ValidTo AS "validTo"
     FROM Placement pl
     FULL JOIN Person pe ON pl.PersonId = pe.Id
     WHERE DeskId = $1
-    AND ValidFrom != $2
-    AND (
-        (ValidFrom BETWEEN $2 AND $3)
-        OR
-        ($3 IS NULL AND ValidFrom <= $2)
-        OR
-        (ValidFrom <= $2 AND (ValidTo >= $2 OR ValidTo IS NULL OR ValidTo >= $3))
-    )
-    ORDER BY DeskId, ValidFrom;`, [deskId, validFrom, validTo],)
+    AND (pl.ValidFrom <> $3 AND pl.PersonId <> $2)  -- exclude the row being updated
+        AND (
+          -- new period starts before existing ends (or existing is ongoing)
+          $3 < COALESCE(pl.ValidTo, 'infinity'::date)
+        AND
+          -- new period ends after existing starts 
+          COALESCE($4, 'infinity'::date) > pl.ValidFrom
+        )
+      ORDER BY pl.ValidFrom;`, [deskId, personId, validFrom, validTo],)
   if (conflict.rowCount === 0) {
     return { deskId: "", personId: "", validFrom: "", validTo: "" };
   } else {
