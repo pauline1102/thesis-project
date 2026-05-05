@@ -4,6 +4,7 @@ import { Placement } from "../../Shared/Placement";
 import { isDeskAvailable, isDeskAvailableUpdate } from "../Models/desk.model";
 import { isPersonAvailable, isPersonAvailableUpdate } from "../Models/person.model";
 import { PlacementInfoFP } from "@Shared/PlacementInfoFP";
+import { formatFullDate } from "@Shared/functions/formatDate";
 
 /**
  * Retrieves all placements in a given time period
@@ -70,12 +71,11 @@ export async function addPlacement(req: Request, res: Response): Promise<void> {
         const deskAvailable = await isDeskAvailable(placement);
         const personAvailable = await isPersonAvailable(placement);
         if (deskAvailable.personId !== "") {
-            res.status(409).json({ error: `Conflict: Desk ${deskAvailable.deskId} is already occupied by ${deskAvailable.personId} from ${deskAvailable.validFrom} to ${deskAvailable.validTo}!` });
+            res.status(409).json({ error: `Desk unavailable: ${deskAvailable.deskId} is already occupied by ${deskAvailable.personId} from ${formatFullDate(deskAvailable.validFrom)} ${deskAvailable.validTo ? 'to ' + formatFullDate(deskAvailable.validTo) : 'onwards'}.` });
             return;
         }
         if (personAvailable.personId !== "") {
-            //OBS: Add formatFullDate to validFrom and validTo once main is merged...
-            res.status(409).json({ error: `Conflict: ${personAvailable.personId} is already seated at desk ${personAvailable.deskId} from ${personAvailable.validFrom} to ${personAvailable.validTo}!` });
+            res.status(409).json({ error: `Person unavailable: ${personAvailable.personId} is already seated at desk ${personAvailable.deskId} from ${formatFullDate(personAvailable.validFrom)} ${personAvailable.validTo ? 'to ' + formatFullDate(personAvailable.validTo) : 'onwards'}.` });
             return;
         }
         //console.log(placement); 
@@ -106,12 +106,11 @@ export async function updatePlacement(req: Request, res: Response): Promise<void
         const personAvailable = await isPersonAvailableUpdate(placement);
 
         if (deskAvailable.personId !== "") {
-            res.status(409).json({ error: `Conflict: Desk ${deskAvailable.deskId} is already occupied by ${deskAvailable.personId} from ${deskAvailable.validFrom} to ${deskAvailable.validTo}!` });
+            res.status(409).json({ error: `Desk unavailable: ${deskAvailable.deskId} is already occupied by ${deskAvailable.personId} from ${formatFullDate(deskAvailable.validFrom)} ${deskAvailable.validTo ? 'to ' + formatFullDate(deskAvailable.validTo) : 'onwards'}.` });
             return;
         }
         if (personAvailable.personId !== "") {
-            //OBS: Add formatFullDate to validFrom and validTo once main is merged...
-            res.status(409).json({ error: `Conflict: ${personAvailable.personId} is already seated at desk ${personAvailable.deskId} from ${personAvailable.validFrom} to ${personAvailable.validTo}!` });
+            res.status(409).json({ error: `Person unavailable: ${personAvailable.personId} is already seated at desk ${personAvailable.deskId} from ${formatFullDate(personAvailable.validFrom)} ${personAvailable.validTo ? 'to ' + formatFullDate(personAvailable.validTo!) : 'onwards'}.` });
             return;
         }
 
