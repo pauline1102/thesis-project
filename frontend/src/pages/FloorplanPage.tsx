@@ -51,12 +51,6 @@ export function FloorplanPage() {
                                             <DropdownItem onClick={() => modal.open('DELETE')}>Delete placement</DropdownItem>
                                         </DropdownButton>
                                     </div>)}
-                                <div className="d-flex gap-2 mb-2 mr-5">
-                                    <PeopleSearchBar />
-                                    </div>
-
-
-
                             </Col>
                         </Row>
 
