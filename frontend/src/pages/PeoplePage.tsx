@@ -29,16 +29,15 @@ function PeoplePage() {
       <ToastProvider>
         <AlertProvider>
           <Container fluid className="px-1" style={{ height: 650 }}>
-            <Row className="d-flex flex-row align-items-center mb-3 mt-1">
-                {user ?
-                  <div className="d-grid">
+            <Row className="d-flex flex-row align-items-center mb-1 mt-1">
+                {user &&
+                  (<div className="d-grid">
                     <DropdownButton className={"text-end"} id={"dropdown-button"} title={"Manage people"} variant={"itu"} >
                       <DropdownItem onClick={() => setaddPlaceholderShow(true)}> Add placeholder </DropdownItem>
                       <DropdownItem onClick={() => setDeletePlaceholderShow(true)}> Delete placeholder </DropdownItem>
                       <DropdownItem onClick={() => setaddGuestShow(true)}> Add guest</DropdownItem>
                     </DropdownButton>
-                  </div>
-                  : null
+                  </div>)
                 }
       
             </Row>
