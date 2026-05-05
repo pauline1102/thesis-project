@@ -7,6 +7,7 @@ import type { Position } from '../../types/IPosition';
 import '../../styles/Desk.css'
 import { InfoRow} from '../Desk/InfoRow';
 import type { InfoModalProps } from "../../types/InfoModalProps";
+import { formatFullDate } from "@Shared/functions/formatDate";
 
 
 /**
@@ -113,14 +114,14 @@ export function EmployeeInfoCard(props: InfoModalProps) {
                             {person.startdate && (
                                 <InfoRow
                                     label="Start date"
-                                    value={person.startdate}
+                                    value={formatFullDate(person.startdate)}
                                 />
                             )}
 
                             {person.enddate && (
                                 <InfoRow
                                     label="End date"
-                                    value={person.enddate}
+                                    value={formatFullDate(person.enddate)}
                                 />
                             )}
                         </Col>
