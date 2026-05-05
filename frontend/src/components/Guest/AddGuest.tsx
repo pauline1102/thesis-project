@@ -103,15 +103,13 @@ export function AddGuest(props: OffCanvasProps) {
                     <Form.Control type="email" name="email" onChange={handleInputChange} />
                 </GenericFormGroup>
 
-                <div id="dates">
-                    <GenericFormGroup label="Start date:" required className="mb-3">
-                        <Form.Control type="date" name="startdate" required={true} onChange={handleInputChange} />
-                    </GenericFormGroup>
+                <GenericFormGroup label="Start date:" required className="mb-3">
+                    <Form.Control type="date" name="startdate" required={true} onChange={handleInputChange} />
+                </GenericFormGroup>
 
-                    <GenericFormGroup label="End date:" className="mb-3">
-                        <Form.Control type="date" name="enddate" onChange={handleInputChange} />
-                    </GenericFormGroup>
-                </div>
+                <GenericFormGroup label="End date:" className="mb-3">
+                    <Form.Control type="date" name="enddate" onChange={handleInputChange} />
+                </GenericFormGroup>
 
                 <FormActions submitText="Add" submitVariant="add" onCancel={handleClose} disableSubmit={(!guest.fullname || !guest.startdate || !guest.email)} />
             </Form>

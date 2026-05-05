@@ -177,7 +177,7 @@ export function DeletePlacement(props: OffCanvasProps) {
                         />
                     </GenericFormGroup>
 
-                    <GenericFormGroup label="Chosen person's placements:" required className="mb-3">
+                    <GenericFormGroup label="Placement:" required className="mb-3">
                         <Select
                             className="basic-select"
                             classNamePrefix="select"

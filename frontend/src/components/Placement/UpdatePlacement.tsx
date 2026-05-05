@@ -269,7 +269,8 @@ export function UpdatePlacement(props: OffCanvasProps) {
                     />
                 </GenericFormGroup>
 
-                <GenericFormGroup label={`Chosen person's placements:`} required className="mb-3">
+                <GenericFormGroup label="Placement:" required className="mb-3">
+
                     <Select
                         className="basic-select"
                         classNamePrefix="select"
@@ -286,7 +287,8 @@ export function UpdatePlacement(props: OffCanvasProps) {
 
                 {(selectedPlacement) ? <DisplayPlacement deskId={OGPlacement.deskId!} validFrom={OGPlacement.validFrom} validTo={OGPlacement.validTo!} /> : undefined}
                 <GenericFormGroup label="New valid to:" className="mb-3">
-                    <Form.Check name="RemoveValidTo" label="Set to 'Indefinite'" checked={validToChecked} disabled={OGPlacement.validTo === null || !placement.deskId || !placement.personId || !placement.validFrom} onChange={handleRemoveValidTo} reverse style={{ marginTop: '-30px' }} />
+
+                    <Form.Check name="RemoveValidTo" label="Set to 'Indefinite'" checked={validToChecked} disabled={OGPlacement.validTo === null || !placement.deskId || !placement.personId || !placement.validFrom} onChange={handleRemoveValidTo} reverse style={{ marginTop: '-31px' }} />
 
                     <Form.Control
                         type="month"
