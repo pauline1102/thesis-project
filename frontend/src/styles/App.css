@@ -34,10 +34,7 @@
     display:flex;
     flex-direction: column;
     align-items: center;
-    width: 90%;
-    border-radius: 20%;
-    color: grey;
-    
+    color: rgb(105, 105, 105);
 
 }
 .logoutbutton:hover{
