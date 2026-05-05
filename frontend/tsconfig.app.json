@@ -35,5 +35,5 @@
       "@Shared/*": ["../Shared/*"]
     }
   },
-  "include": ["src"]
+  "include": ["src", "../Shared/functions"]
 }
