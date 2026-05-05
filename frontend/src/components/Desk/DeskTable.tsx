@@ -6,9 +6,7 @@ import {
 import { AllCommunityModule } from 'ag-grid-community';
 import { AgGridProvider, AgGridReact } from 'ag-grid-react';
 import {
-    useCallback,
-    useEffect, useMemo, useRef, useState
-} from "react";
+    useCallback, useEffect, useMemo, useRef, useState} from "react";
 import {
     TextEditorModule,
     TooltipModule,
