@@ -103,7 +103,7 @@ function DeskPage() {
     <>
       <ToastProvider>
         <AlertProvider>
-          <Container fluid className="px-1" style={{ height: '80vh', paddingTop:'' }} >
+          <Container fluid className="px-1" style={{ height: '80vh' }} >
            {/*  <Row className="align-items-center mb-1 mt-1" >
               <h1>Placements</h1>
             </Row> */}
