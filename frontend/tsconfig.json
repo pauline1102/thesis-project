@@ -1,17 +1,11 @@
 {
+  "files": [],
   "references": [
     { "path": "./tsconfig.app.json" },
-    { "path": "./tsconfig.node.json" },    
-  ],
+    { "path": "./tsconfig.node.json" }
+  ], 
   "compilerOptions": {
-    "composite": true,
-    "paths": {
-      "@shared/*": ["../Shared/*"]
-    }
-  },
-  "include": [
-    "src/**/*.ts", 
-    "src/**/*.tsx", 
-    "../Shared/**/*.ts" // This tells TS to actually look at these files
-  ]
+    "outDir": "./dist",
+    "rootDir": "./"
+  }
 }
