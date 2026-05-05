@@ -206,7 +206,7 @@ export function UpdatePlacement(props: OffCanvasProps) {
                 setPlacement({ ...placement, deskId: deskId, validFrom: formatDateToBackend(validFrom), validTo: valTo });
                 setOGPlacement({ ...placement, deskId: deskId, validFrom: formatDateToBackend(validFrom), validTo: valTo});
             }
-            console.log(placement);
+            //console.log(placement);
         }
 
         // Handles if a select field is cleared
