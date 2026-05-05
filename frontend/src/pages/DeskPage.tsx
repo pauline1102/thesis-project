@@ -103,53 +103,48 @@ function DeskPage() {
     <>
       <ToastProvider>
         <AlertProvider>
-          <Container fluid className="px-1" style={{ height: 650 }} >
-            <Row className="align-items-center mb-1 mt-1" >
-              <Col>
-                <h1>Desks</h1>
+          <Container fluid className="px-1" style={{ height: '80vh', paddingTop:'' }} >
+           {/*  <Row className="align-items-center mb-1 mt-1" >
+              <h1>Placements</h1>
+            </Row> */}
+            <Row className="d-flex align-items-center flex-nowrap mt-1 mb-1">
+             <Col className="d-flex align-items-center"> 
+
+                <ButtonGroup>
+                  <Button
+                    className="btn-sm" variant="itu" ref={target} onClick={() => setShowRangeInput(!showRangeInput)}
+                    data-bs-toggle="tooltip" data-bs-placement="bottom" title="Choose months for table">
+                    <i className="bi bi-calendar-range"/>
+                  </Button>
+
+                  <Button
+                    className="btn-sm" onClick={clearDynamicView} variant="outline-itu"
+                    data-bs-toggle="tooltip" data-bs-placement="bottom" title="Show default table view">
+                    Default
+                  </Button>
+
+                </ButtonGroup>
+                <Col style={{ maxWidth: 250 }}>
+                  <SearchBar />
+                </Col>
               </Col>
-              <Col xs="auto" className="d-flex align-items-start gap-2">
-                <div className="d-flex flex-column gap-2 w-100">
-                  {user ?
-                    <div className="d-flex justify-content-end">
+              <Col className="d-flex align-items-center gap-2 justify-content-end">
+                {user && (
                       <DropdownButton className={"text-end"} id={"dropdown-button"} title={"Manage placements"} variant={"itu"} >
                         <DropdownItem onClick={() => modal.open('ADD')}> Add placement </DropdownItem>
                         <DropdownItem onClick={() => modal.open('UPDATE')}>Update placement</DropdownItem>
                         <DropdownItem onClick={() => modal.open('DELETE')}>Delete placement</DropdownItem>
                       </DropdownButton>
-                    </div> : null}
-                  <div className="d-flex align-items-center justify-content-between gap-2">
-                    <div style={{ flex: 1, maxWidth: 300 }}>
-                      <SearchBar />
-                    </div>
-                    <div className="d-flex align-items-center"></div>
-
+                    )}
                     <Button
                       className="btn-sm" variant="itu" ref={movingplanTarget} onClick={() => setShowMPInput(true)}
                       data-bs-toggle="tooltip" data-bs-placement="bottom" title="Generate moving plan">
                       <i className="bi bi-truck"></i>
                     </Button>
-
-                    <ButtonGroup>
-                      <Button
-                        className="btn-sm" variant="itu" ref={target} onClick={() => setShowRangeInput(!showRangeInput)}
-                        data-bs-toggle="tooltip" data-bs-placement="bottom" title="Choose months for table">
-                        <i className="bi bi-calendar-range"></i>
-                      </Button>
-
-                      <Button
-                        className="btn-sm" onClick={clearDynamicView} variant="outline-itu"
-                        data-bs-toggle="tooltip" data-bs-placement="bottom" title="Show default table view">
-                        Default
-                      </Button>
-
-                    </ButtonGroup>
-                  </div>
-                </div>
               </Col>
             </Row>
             <Row style={{ height: '90%' }}>
-              <Col > <DesksTable refreshKey={modal.version} viewMonths={months} /> </Col>
+              <DesksTable refreshKey={modal.version} viewMonths={months} /> 
             </Row>
           </Container >
           <div>
