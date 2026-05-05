@@ -262,7 +262,7 @@ export function Floorplan(props: floorplanProps) {
                         fontStyle='bold'
                         fill={"black"}
                         fontSize={20} />
-                    <Rect x={BACKGROUND_X} y={PARKINGLOT_Y} width={110} height={HEIGHT_PARKINGLOT} fill="#edeaea" stroke="#959494" />
+                    <Rect x={BACKGROUND_X} y={PARKINGLOT_Y} width={110} height={HEIGHT_PARKINGLOT} fill="#edeaea" stroke="#959494" cornerRadius={10}/>
                 </Group>
                 {Object.entries(deskData).map(([index, desk]) => (
                     <Desk
