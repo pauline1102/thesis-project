@@ -238,11 +238,11 @@ export function UpdatePlacement(props: OffCanvasProps) {
     function handleRemoveValidTo(e: React.ChangeEvent<HTMLInputElement>){
         const validTo = e.target.checked ? null : OGPlacement.validTo;
         e.target.checked ? setValidToChanged(true) : setValidToChanged(false); 
-        console.log("handleRemoveValidTo",validTo)
+        //console.log("handleRemoveValidTo",validTo)
         setValidToChecked(e.target.checked);
         setSelectedValidTo('');
         setPlacement({...placement, validTo: validTo});
-        console.log(placement);
+        //console.log(placement);
     }
 
     /**
