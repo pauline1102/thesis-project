@@ -2,6 +2,8 @@ import { useState } from "react";
 import { Button, Overlay, Popover, PopoverBody, PopoverHeader } from "react-bootstrap"
 import '../../styles/Desk.css';
 import '../../styles/Buttons.css';
+import "../../styles/Popover.css";
+
 
 type MonthRangeTypeProps = {
     show: boolean;

@@ -1,0 +1,11 @@
+
+.floating-alert-container {
+  position: fixed;   
+  top: 100px;         
+  left: 50%;         
+  transform: translateX(-50%); 
+  z-index: 1060;     
+  width: auto;
+  min-width: 300px;
+  max-width: 90%;    
+}

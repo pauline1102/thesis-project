@@ -20,20 +20,12 @@ import type { PlacementInfo } from '../../types/IPlacementInfo';
 import type { IRow } from '../../types/IRow';
 import type { Placement } from '@Shared/Placement';
 import { ITUTheme } from '../../styles/TableTheme';
+import { format01Date, formatDateToBackend } from "@Shared/functions/formatDate";
 import { SpaceInfoCard } from './SpaceInfoCard';
 
 // Configuration for AG Grid
 const modules = [AllCommunityModule, TextEditorModule, TooltipModule];
-const month = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
 
-// helper functions to format date objects
-function formatMonth(date: Date): string {
-    return date.toISOString().slice(0, 10);
-}
-
-function formatDate(date: Date) {
-    return `01 ${month[date.getMonth()]} ${date.getFullYear()}`;
-}
 /**
  * Checks whether a placement is valid in the given time period
  * @param validFrom Placement's validFrom date
@@ -95,7 +87,7 @@ function packPlacementData(placements: PlacResponse[], months: Date[]): Placemen
             id: id
         };
         months.forEach(date => {
-            const dateKey = formatMonth(date);
+            const dateKey = formatDateToBackend(date);
             row[dateKey] = personSelector(date, placs);
         })
         irow.push(row);
@@ -115,8 +107,10 @@ export function DesksTable({ refreshKey, viewMonths }: TableProps) {
     const [desks, setDesks] = useState<DeskInfo[]>([]);
     const [placements, setPlacements] = useState<PlacResponse[]>([]);
 
-    const [showOverlay, setShowOverlay] = useState<boolean>(false);
+    const [showEmpInfo, setShowEmpInfo] = useState<boolean>(false);
     const [selectedEmployee, setSelectedEmployee] = useState<string | null>();
+    const [showSpaceInfo, setShowSpaceInfo] = useState<boolean>(false);
+    const [selectedSpace, setSelectedSpace] = useState<string | null>();
 
     const colDefs = useMemo<ColDef<IRow>[]>(() => {
         const staticCols: ColDef<IRow>[] = [
@@ -132,9 +126,9 @@ export function DesksTable({ refreshKey, viewMonths }: TableProps) {
                 // This tells AG Grid to calculate width based on content
                 initialWidth: 100,
                 suppressSizeToFit: true,
-                filter: true,
+                filter: true/* 
                 tooltipComponent: SpaceInfoCard,
-                tooltipValueGetter: (p: ITooltipParams) => p.value,
+                tooltipValueGetter: (p: ITooltipParams) => p.value, */
             },
             {
                 field: 'dep',
@@ -145,8 +139,8 @@ export function DesksTable({ refreshKey, viewMonths }: TableProps) {
         ];
 
         const monthCols: ColDef<IRow>[] = viewMonths!.map((date: Date) => ({
-            field: formatMonth(date),
-            headerName: formatDate(date),
+            field: formatDateToBackend(date),
+            headerName: format01Date(date),
             enableCellChangeFlash: true,
             filter: true,
             /* tooltipComponent: EmployeeInfoCard,
@@ -165,8 +159,8 @@ export function DesksTable({ refreshKey, viewMonths }: TableProps) {
     // 3. Fetch Placements when months change
     useEffect(() => {
         // format from and to dates for query
-        const from = formatMonth(viewMonths![0]);
-        const to = formatMonth(viewMonths![viewMonths!.length - 1]);
+        const from = formatDateToBackend(viewMonths![0]);
+        const to = formatDateToBackend(viewMonths![viewMonths!.length - 1]);
         fetch(`${import.meta.env.VITE_API_URL}/placements/range?validFrom=${from}&validTo=${to}`)
             .then(r => r.json())
             .then(setPlacements);
@@ -188,18 +182,33 @@ export function DesksTable({ refreshKey, viewMonths }: TableProps) {
     }, [desks, placements, viewMonths]);
 
     // used when clicking a cell (with person data)
-    function showEmployeeCard(e: CellClickedEvent) {
+    function showInfoCard(e: CellClickedEvent) {
         console.log(e.colDef.field);
         if (e.value !== '') {
-            setSelectedEmployee(e.value);
-            setShowOverlay(true);
+            if(e.colDef.field === 'space'){
+                console.log("space has been activated")
+                setSelectedSpace(e.value)
+                setShowSpaceInfo(true);
+            } else {
+                setSelectedEmployee(e.value);
+                setShowEmpInfo(true);
+            }
+            
 
         }
     }
     // hides employee card
     function onHideEmpCard() {
-        setShowOverlay(false);
-        setSelectedEmployee('');
+        if (showEmpInfo) {
+            setShowEmpInfo(false);
+            setSelectedEmployee('');
+        }
+
+        if (showSpaceInfo){
+            setShowSpaceInfo(false);
+            setSelectedSpace('');
+        }
+        
 
     }
     return (
@@ -213,16 +222,25 @@ export function DesksTable({ refreshKey, viewMonths }: TableProps) {
                         theme={ITUTheme}
                         suppressDragLeaveHidesColumns={true}
                         onCellClicked={(e) => {
-                            (e.colDef.field !== 'space' && e.colDef.field !== 'dep' && e.colDef.field !== 'id') ? showEmployeeCard(e) : null}}
+                            (e.colDef.field !== 'dep' && e.colDef.field !== 'id') ? showInfoCard(e) : null}}
                     />
                     { selectedEmployee &&
                     <EmployeeInfoCard
-                        employeeId={selectedEmployee}
-                        show={showOverlay}
+                        id={selectedEmployee}
+                        show={showEmpInfo}
                         onHide={() => onHideEmpCard()}
                         size='sm'
                     />
-}
+                    }
+
+                    { selectedSpace &&
+                    <SpaceInfoCard
+                        id={selectedSpace}
+                        show={showSpaceInfo}
+                        onHide={() => onHideEmpCard()}
+                        size='sm'
+                    />
+                    }
                 </div>
             </AgGridProvider>
         </>

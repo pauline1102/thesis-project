@@ -1,6 +1,7 @@
 import { createContext, useContext, useState } from 'react';
 import { Alert, AlertHeading, Button } from 'react-bootstrap';
 import type { ProviderProps } from './ContextProps';
+import "../../styles/Alert.css"
 
 type AlertMessage = { header: string; message: string };
 type AlertContextType = { addAlert: (header: string, message: string) => void };

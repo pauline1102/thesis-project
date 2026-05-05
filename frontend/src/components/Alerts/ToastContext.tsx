@@ -2,6 +2,7 @@
 import { createContext, useContext, useState } from 'react';
 import { Toast, ToastContainer } from 'react-bootstrap';
 import type { ProviderProps } from './ContextProps';
+import "../../styles/Toast.css";
 
 type ToastMessage = { id: number; header: string; message: string };
 type ToastContextType = { addToast: (header: string, message: string) => void };

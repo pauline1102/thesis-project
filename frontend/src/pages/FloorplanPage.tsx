@@ -20,6 +20,8 @@ export function FloorplanPage() {
     const modal = useModalManager();
     const [floor, setFloor] = useState<string>("4");
     const [floorLabel, setFloorLabel] = useState<string>(FOURTH_FLOOR_LABEL);
+    const month = ["January", "February", "Marts", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
+
 
 
 
@@ -28,8 +30,10 @@ export function FloorplanPage() {
             <ToastProvider>
                 <AlertProvider>
                     <Container fluid className="px-1" style={{ height: 650, width: 1375 }}  >
-                        <Row>
-                            <h6>{floor.substring(0, 1)}. floor</h6>
+                        <Row style={{ marginTop: '-1vh', paddingLeft: '1vh',
+        lineHeight: "1.2" }}>
+                            <h6 style={{ margin: 0 }}>Showing placements for {month[new Date().getMonth()]}, {new Date().getFullYear()}.</h6>
+                            <p style={{ margin: 0 }}><strong>Playground mode.</strong> <i>No data will be altered, when using the drag-and-drop functionality.</i></p>
                         </Row>
                         <Row className="d-flex align-items-center justify-content-between mt-1 mb-1">
                             <Col xs="auto" className="d-flex align-items-center gap-2">
@@ -53,8 +57,9 @@ export function FloorplanPage() {
 
                             </Col>
                         </Row>
-                        <Row>
-                            <Floorplan floor={floor} />
+
+                        <Row style={{ height: '90%' }}>
+                            <Col > <Floorplan floor={floor} version={modal.version} /> </Col>
                         </Row>
                     </Container>
                     <div>
