@@ -4,7 +4,7 @@ import {
 } from 'ag-grid-community';
 import { AllCommunityModule } from 'ag-grid-community';
 import { AgGridProvider, AgGridReact } from 'ag-grid-react';
-import { useEffect, useMemo, useState} from "react";
+import { useEffect, useMemo, useState } from "react";
 import {
     TextEditorModule,
     TooltipModule,
@@ -93,13 +93,18 @@ function packPlacementData(placements: PlacResponse[], months: Date[]): Placemen
     return irow;
 }
 
+const deskFilterParams = {
+    maxNumConditions: 1,
+    filterOptions: ['contains'],
+    buttons: ['reset']
+}
+
 /**
  * The Desk Table containing desks and placements for each of the desks
  * @param param0 the "version number" of the table
  * @returns Desk Table (JSX.Element)
  */
 export function DesksTable({ refreshKey, viewMonths, gridRef }: TableProps) {
-    //const gridRef = useRef<AgGridReact>(null);
 
     // change suggestion
     // 1. Keep track of our raw data separately
@@ -119,12 +124,11 @@ export function DesksTable({ refreshKey, viewMonths, gridRef }: TableProps) {
                 initialWidth: 100,
                 suppressSizeToFit: true,
                 filter: true,
-                filterParams: {
-                    maxNumConditions: 1,
-                    filterOptions: ['contains'],
-                    buttons: ['reset']
-                },
-                getQuickFilterText: () => { return ''; }
+                filterParams: deskFilterParams,
+                getQuickFilterText: () => { return ''; },
+                cellRendererParams: {
+                    suppressMouseEventHandling: () => true,
+                }
             },
             {
                 field: 'space', headerName: 'Space', pinned: 'left', flex: 0,
@@ -133,11 +137,7 @@ export function DesksTable({ refreshKey, viewMonths, gridRef }: TableProps) {
                 suppressSizeToFit: true,
 
                 filter: true,
-                filterParams: {
-                    maxNumConditions: 1,
-                    filterOptions: ['contains'],
-                    buttons: ['reset']
-                },
+                filterParams: deskFilterParams,
                 getQuickFilterText: () => { return ''; }
             },
             {
@@ -145,12 +145,11 @@ export function DesksTable({ refreshKey, viewMonths, gridRef }: TableProps) {
                 headerName: 'Department',
                 pinned: 'left',
                 filter: true,
-                filterParams: {
-                    maxNumConditions: 1,
-                    filterOptions: ['contains'],
-                    buttons: ['reset']
-                },
-                getQuickFilterText: () => { return ''; }
+                filterParams: deskFilterParams,
+                getQuickFilterText: () => { return ''; },
+                cellRendererParams: {
+                    suppressMouseEventHandling: () => true,
+                }
             }
         ];
 
@@ -159,11 +158,7 @@ export function DesksTable({ refreshKey, viewMonths, gridRef }: TableProps) {
             headerName: format01Date(date),
             enableCellChangeFlash: true,
             filter: true,
-            filterParams: {
-                maxNumConditions: 1,
-                filterOptions: ['contains'],
-                buttons: ['reset']
-            }
+            filterParams: deskFilterParams
         }));
         return [...staticCols, ...monthCols];
     }, [viewMonths]);
@@ -203,7 +198,7 @@ export function DesksTable({ refreshKey, viewMonths, gridRef }: TableProps) {
     function showInfoCard(e: CellClickedEvent) {
         console.log(e.colDef.field);
         if (e.value !== '') {
-            if(e.colDef.field === 'space'){
+            if (e.colDef.field === 'space') {
                 console.log("space has been activated")
                 setSelectedSpace(e.value)
                 setShowSpaceInfo(true);
@@ -211,7 +206,7 @@ export function DesksTable({ refreshKey, viewMonths, gridRef }: TableProps) {
                 setSelectedEmployee(e.value);
                 setShowEmpInfo(true);
             }
-            
+
 
         }
     }
@@ -222,11 +217,11 @@ export function DesksTable({ refreshKey, viewMonths, gridRef }: TableProps) {
             setSelectedEmployee('');
         }
 
-        if (showSpaceInfo){
+        if (showSpaceInfo) {
             setShowSpaceInfo(false);
             setSelectedSpace('');
         }
-        
+
 
     }
 
@@ -243,24 +238,25 @@ export function DesksTable({ refreshKey, viewMonths, gridRef }: TableProps) {
                         theme={ITUTheme}
                         suppressDragLeaveHidesColumns={true}
                         onCellClicked={(e) => {
-                            (e.colDef.field !== 'dep' && e.colDef.field !== 'id') ? showInfoCard(e) : null}}
+                            (e.colDef.field !== 'dep' && e.colDef.field !== 'id') ? showInfoCard(e) : null
+                        }}
                     />
-                    { selectedEmployee &&
-                    <EmployeeInfoCard
-                        id={selectedEmployee}
-                        show={showEmpInfo}
-                        onHide={() => onHideEmpCard()}
-                        size='sm'
-                    />
+                    {selectedEmployee &&
+                        <EmployeeInfoCard
+                            id={selectedEmployee}
+                            show={showEmpInfo}
+                            onHide={() => onHideEmpCard()}
+                            size='sm'
+                        />
                     }
 
-                    { selectedSpace &&
-                    <SpaceInfoCard
-                        id={selectedSpace}
-                        show={showSpaceInfo}
-                        onHide={() => onHideEmpCard()}
-                        size='sm'
-                    />
+                    {selectedSpace &&
+                        <SpaceInfoCard
+                            id={selectedSpace}
+                            show={showSpaceInfo}
+                            onHide={() => onHideEmpCard()}
+                            size='sm'
+                        />
                     }
                 </div>
             </AgGridProvider >
