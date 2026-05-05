@@ -1,6 +1,8 @@
 import {
+    type CellClickedEvent,
     type ColDef,
-    type ITooltipParams} from 'ag-grid-community';
+    type ITooltipParams
+} from 'ag-grid-community';
 import { AllCommunityModule } from 'ag-grid-community';
 import { AgGridProvider, AgGridReact } from 'ag-grid-react';
 import {
@@ -19,6 +21,7 @@ import type { IRow } from '../../types/IRow';
 import type { Placement } from '@Shared/Placement';
 import { ITUTheme } from '../../styles/TableTheme';
 import { format01Date, formatDateToBackend } from "@Shared/functions/formatDate";
+import { SpaceInfoCard } from './SpaceInfoCard';
 
 // Configuration for AG Grid
 const modules = [AllCommunityModule, TextEditorModule, TooltipModule];
@@ -104,6 +107,11 @@ export function DesksTable({ refreshKey, viewMonths }: TableProps) {
     const [desks, setDesks] = useState<DeskInfo[]>([]);
     const [placements, setPlacements] = useState<PlacResponse[]>([]);
 
+    const [showEmpInfo, setShowEmpInfo] = useState<boolean>(false);
+    const [selectedEmployee, setSelectedEmployee] = useState<string | null>();
+    const [showSpaceInfo, setShowSpaceInfo] = useState<boolean>(false);
+    const [selectedSpace, setSelectedSpace] = useState<string | null>();
+
     const colDefs = useMemo<ColDef<IRow>[]>(() => {
         const staticCols: ColDef<IRow>[] = [
             {
@@ -118,11 +126,13 @@ export function DesksTable({ refreshKey, viewMonths }: TableProps) {
                 // This tells AG Grid to calculate width based on content
                 initialWidth: 100,
                 suppressSizeToFit: true,
-                filter: true
+                filter: true/* 
+                tooltipComponent: SpaceInfoCard,
+                tooltipValueGetter: (p: ITooltipParams) => p.value, */
             },
-            { 
-                field: 'dep', 
-                headerName: 'Department', 
+            {
+                field: 'dep',
+                headerName: 'Department',
                 pinned: 'left',
                 filter: true
             }
@@ -133,8 +143,8 @@ export function DesksTable({ refreshKey, viewMonths }: TableProps) {
             headerName: format01Date(date),
             enableCellChangeFlash: true,
             filter: true,
-            tooltipComponent: EmployeeInfoCard,
-            tooltipValueGetter: (p: ITooltipParams) => p.value,
+            /* tooltipComponent: EmployeeInfoCard,
+            tooltipValueGetter: (p: ITooltipParams) => p.value, */
 
         }));
         return [...staticCols, ...monthCols];
@@ -171,6 +181,36 @@ export function DesksTable({ refreshKey, viewMonths }: TableProps) {
         }));
     }, [desks, placements, viewMonths]);
 
+    // used when clicking a cell (with person data)
+    function showInfoCard(e: CellClickedEvent) {
+        console.log(e.colDef.field);
+        if (e.value !== '') {
+            if(e.colDef.field === 'space'){
+                console.log("space has been activated")
+                setSelectedSpace(e.value)
+                setShowSpaceInfo(true);
+            } else {
+                setSelectedEmployee(e.value);
+                setShowEmpInfo(true);
+            }
+            
+
+        }
+    }
+    // hides employee card
+    function onHideEmpCard() {
+        if (showEmpInfo) {
+            setShowEmpInfo(false);
+            setSelectedEmployee('');
+        }
+
+        if (showSpaceInfo){
+            setShowSpaceInfo(false);
+            setSelectedSpace('');
+        }
+        
+
+    }
     return (
         <>
             <AgGridProvider modules={modules}>
@@ -181,7 +221,26 @@ export function DesksTable({ refreshKey, viewMonths }: TableProps) {
                         tooltipShowDelay={500}
                         theme={ITUTheme}
                         suppressDragLeaveHidesColumns={true}
+                        onCellClicked={(e) => {
+                            (e.colDef.field !== 'dep' && e.colDef.field !== 'id') ? showInfoCard(e) : null}}
                     />
+                    { selectedEmployee &&
+                    <EmployeeInfoCard
+                        id={selectedEmployee}
+                        show={showEmpInfo}
+                        onHide={() => onHideEmpCard()}
+                        size='sm'
+                    />
+                    }
+
+                    { selectedSpace &&
+                    <SpaceInfoCard
+                        id={selectedSpace}
+                        show={showSpaceInfo}
+                        onHide={() => onHideEmpCard()}
+                        size='sm'
+                    />
+                    }
                 </div>
             </AgGridProvider>
         </>
