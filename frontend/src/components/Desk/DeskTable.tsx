@@ -1,13 +1,10 @@
 import {
     type CellClickedEvent,
-    type ColDef,
-    type ITooltipParams
+    type ColDef
 } from 'ag-grid-community';
 import { AllCommunityModule } from 'ag-grid-community';
 import { AgGridProvider, AgGridReact } from 'ag-grid-react';
-import {
-    useEffect, useMemo, useState
-} from "react";
+import { useEffect, useMemo, useState} from "react";
 import {
     TextEditorModule,
     TooltipModule,
@@ -22,6 +19,7 @@ import type { Placement } from '@Shared/Placement';
 import { ITUTheme } from '../../styles/TableTheme';
 import { format01Date, formatDateToBackend } from "@Shared/functions/formatDate";
 import { SpaceInfoCard } from './SpaceInfoCard';
+import '../../styles/SearchBar.css';
 
 // Configuration for AG Grid
 const modules = [AllCommunityModule, TextEditorModule, TooltipModule];
@@ -100,7 +98,8 @@ function packPlacementData(placements: PlacResponse[], months: Date[]): Placemen
  * @param param0 the "version number" of the table
  * @returns Desk Table (JSX.Element)
  */
-export function DesksTable({ refreshKey, viewMonths }: TableProps) {
+export function DesksTable({ refreshKey, viewMonths, gridRef }: TableProps) {
+    //const gridRef = useRef<AgGridReact>(null);
 
     // change suggestion
     // 1. Keep track of our raw data separately
@@ -119,22 +118,39 @@ export function DesksTable({ refreshKey, viewMonths }: TableProps) {
                 // This tells AG Grid to calculate width based on content
                 initialWidth: 100,
                 suppressSizeToFit: true,
-                filter: true
+                filter: true,
+                filterParams: {
+                    maxNumConditions: 1,
+                    filterOptions: ['contains'],
+                    buttons: ['reset']
+                },
+                getQuickFilterText: () => { return ''; }
             },
             {
                 field: 'space', headerName: 'Space', pinned: 'left', flex: 0,
                 // This tells AG Grid to calculate width based on content
                 initialWidth: 100,
                 suppressSizeToFit: true,
-                filter: true/* 
-                tooltipComponent: SpaceInfoCard,
-                tooltipValueGetter: (p: ITooltipParams) => p.value, */
+
+                filter: true,
+                filterParams: {
+                    maxNumConditions: 1,
+                    filterOptions: ['contains'],
+                    buttons: ['reset']
+                },
+                getQuickFilterText: () => { return ''; }
             },
             {
                 field: 'dep',
                 headerName: 'Department',
                 pinned: 'left',
-                filter: true
+                filter: true,
+                filterParams: {
+                    maxNumConditions: 1,
+                    filterOptions: ['contains'],
+                    buttons: ['reset']
+                },
+                getQuickFilterText: () => { return ''; }
             }
         ];
 
@@ -143,9 +159,11 @@ export function DesksTable({ refreshKey, viewMonths }: TableProps) {
             headerName: format01Date(date),
             enableCellChangeFlash: true,
             filter: true,
-            /* tooltipComponent: EmployeeInfoCard,
-            tooltipValueGetter: (p: ITooltipParams) => p.value, */
-
+            filterParams: {
+                maxNumConditions: 1,
+                filterOptions: ['contains'],
+                buttons: ['reset']
+            }
         }));
         return [...staticCols, ...monthCols];
     }, [viewMonths]);
@@ -211,11 +229,14 @@ export function DesksTable({ refreshKey, viewMonths }: TableProps) {
         
 
     }
+
     return (
         <>
             <AgGridProvider modules={modules}>
                 <div style={{ width: '100%', height: '100%' }}>
-                    <AgGridReact domLayout="normal"
+                    <AgGridReact
+                        domLayout="normal"
+                        ref={gridRef}
                         rowData={rowData}
                         columnDefs={colDefs}
                         tooltipShowDelay={500}
@@ -242,7 +263,7 @@ export function DesksTable({ refreshKey, viewMonths }: TableProps) {
                     />
                     }
                 </div>
-            </AgGridProvider>
+            </AgGridProvider >
         </>
     );
 };

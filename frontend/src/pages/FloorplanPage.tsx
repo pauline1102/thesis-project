@@ -3,7 +3,7 @@ import { AuthContext } from "../App";
 import '../styles/Floorplan.css'
 import { Floorplan } from "../components/Floorplan/Floorplan";
 import { AddPlacement } from "../components/Placement/AddPlacement";
-import SearchBar from "../components/Desk/SearchBar";
+import PeopleSearchBar from "../components/Desk/PeopleSearchBar";
 import { UpdatePlacement } from "../components/Placement/UpdatePlacement";
 import { DeletePlacement } from "../components/Placement/DeletePlacement";
 import { useModalManager } from "../useModalManager";
@@ -38,7 +38,7 @@ export function FloorplanPage() {
                                     <DropdownItem active={floor === '4'} onClick={() => { setFloor('4'); setFloorLabel(FOURTH_FLOOR_LABEL); }}>{FOURTH_FLOOR_LABEL}</DropdownItem>
                                     <DropdownItem active={floor === '3'} onClick={() => { setFloor('3'); setFloorLabel(THIRD_FLOOR_LABEL); }}>{THIRD_FLOOR_LABEL}</DropdownItem>
                                 </DropdownButton>
-                                <SearchBar />
+                                <PeopleSearchBar />
                               
 
                             </Col>
@@ -51,6 +51,11 @@ export function FloorplanPage() {
                                             <DropdownItem onClick={() => modal.open('DELETE')}>Delete placement</DropdownItem>
                                         </DropdownButton>
                                     </div>)}
+                                <div className="d-flex gap-2 mb-2 mr-5">
+                                    <PeopleSearchBar />
+                                    </div>
+
+
 
                             </Col>
                         </Row>
