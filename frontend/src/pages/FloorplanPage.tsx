@@ -26,8 +26,8 @@ export function FloorplanPage() {
         <>
             <ToastProvider>
                 <AlertProvider>
-                    <Container fluid className="px-1" style={{ height: 650, width: 1375 }}  >
-                        <Row style={{marginTop:'-20px', marginBottom:'-5px'}}>
+                    <Container fluid className="px-1" style={{ height: 650, width: 1370 }}  >
+                        <Row style={{ marginBottom:'-5px'}}>
                               <span title={`Showing placements for ${month[new Date().getMonth()]}, ${new Date().getFullYear()}.\nPlayground mode. No data will be altered, when using the drag-and-drop functionality.`}>
                                     <i className="bi bi-info-circle"></i>
                                 </span>
@@ -54,8 +54,8 @@ export function FloorplanPage() {
                             </Col>
                         </Row>
 
-                        <Row style={{ height: '90%' }}>
-                            <Col > <Floorplan floor={floor} version={modal.version} /> </Col>
+                        <Row>
+                            <Floorplan floor={floor} version={modal.version} />
                         </Row>
                     </Container>
                     <div>
