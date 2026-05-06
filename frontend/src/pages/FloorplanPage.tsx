@@ -45,7 +45,7 @@ export function FloorplanPage() {
                             <Col xs="auto" className="ms-auto">
                                 {user && (
                                     <div className="d-grid">
-                                        <DropdownButton className={"text-end"} id={"dropdown-button"} title={<i className="bi bi-pencil"></i>} variant={"itu"} >
+                                        <DropdownButton className={"text-end"} id={"manage-button"} title={<i className="bi bi-pencil"></i>} variant={"itu"} >
                                             <DropdownItem onClick={() => modal.open('ADD')}> Add placement </DropdownItem>
                                             <DropdownItem onClick={() => modal.open('UPDATE')}>Update placement</DropdownItem>
                                             <DropdownItem onClick={() => modal.open('DELETE')}>Delete placement</DropdownItem>

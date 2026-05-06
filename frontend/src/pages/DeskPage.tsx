@@ -116,7 +116,7 @@ function DeskPage() {
       <ToastProvider>
         <AlertProvider>
           <Container fluid className="px-1" style={{ height: '85vh'}} >
-            <Row className="d-flex align-items-center flex-nowrap mt-2 mb-1">
+            <Row className="d-flex align-items-center flex-nowrap mt-2 mb-1" style={{minHeight:'45px'}}>
               <Col className="d-flex align-items-center">
 
                 <ButtonGroup>
@@ -136,18 +136,18 @@ function DeskPage() {
                 <SearchBar inputHandler={onFilterTextBoxChanged} id={"filter-text-box"}/>
               </Col>
               <Col className="d-flex align-items-center gap-2 justify-content-end">
-                {user && (
-                  <DropdownButton className={"text-end"} id={"dropdown-button"} title={<i className="bi bi-pencil"></i>} variant={"itu"} >
-                    <DropdownItem onClick={() => modal.open('ADD')}> Add placement </DropdownItem>
-                    <DropdownItem onClick={() => modal.open('UPDATE')}>Update placement</DropdownItem>
-                    <DropdownItem onClick={() => modal.open('DELETE')}>Delete placement</DropdownItem>
-                  </DropdownButton>
-                )}
                 <Button
                   className="btn" variant="itu" ref={movingplanTarget} onClick={() => setShowMPInput(true)}
                   data-bs-toggle="tooltip" data-bs-placement="bottom" title="Generate moving plan">
                   <i className="bi bi-truck"></i>
                 </Button>
+                {user && (
+                  <DropdownButton className={"text-end"} id={"manage-button"} title={<i className="bi bi-pencil"></i>} variant={"itu"} >
+                    <DropdownItem onClick={() => modal.open('ADD')}> Add placement </DropdownItem>
+                    <DropdownItem onClick={() => modal.open('UPDATE')}>Update placement</DropdownItem>
+                    <DropdownItem onClick={() => modal.open('DELETE')}>Delete placement</DropdownItem>
+                  </DropdownButton>
+                )}
               </Col>
             </Row>
             <Row style={{ height: '90%' }}>
