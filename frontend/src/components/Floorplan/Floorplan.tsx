@@ -20,13 +20,12 @@ const HEIGHT_PARKINGLOT = BACKGROUND_Y - 40;
 const PARKINGLOT_X = BACKGROUND_X + 30;
 const PARKINGLOT_Y = 30;
 
-
-
-
-
 type floorplanProps = {
     floor: string;
     version: number;
+}
+type backgroundProps = {
+    floor: string;
 }
 type Coordinates = {
     x: number;
@@ -52,7 +51,7 @@ type componentProps = {
     onDragEnd?: (pos: Coordinates) => void;
     onDragStart?: (id: string) => void;
     scale: number;
-    onClick?: (e: KonvaEventObject<MouseEvent>) => void;
+    onClick?: (id: string) => void;
 }
 
 
@@ -113,9 +112,7 @@ function Person({ x, y, id, rotation, onDragEnd, onDragStart, scale, onClick }: 
                 };
                 onDragEnd?.(newPos);
             }}
-            onClick={(e) => {
-                onClick!(e);
-            }}
+            onClick={(_e) => onClick!(id)}
 
         >
             <Rect
@@ -146,6 +143,13 @@ function Person({ x, y, id, rotation, onDragEnd, onDragStart, scale, onClick }: 
         </Group>
     );
 };
+
+ function Background({floor}: backgroundProps) {
+        const imageurl = floor === '4' ? floorplanblank4f : floorplanblank3f
+        const [image] = useImage(imageurl);
+
+        return image ? <Image image={image} width={BACKGROUND_X} height={BACKGROUND_Y} /> : null;
+    }
 
 export function Floorplan({ floor, version }: floorplanProps) {
     const [deskData, setDeskData] = useState<DeskFigure[]>([]);
@@ -196,12 +200,7 @@ export function Floorplan({ floor, version }: floorplanProps) {
         setPeople([...placed, ...unplaced]);
     }, [placementPeople, noPlacementPeople, floor, version]);
 
-    function Background() {
-        const imageurl = floor === '4' ? floorplanblank4f : floorplanblank3f
-        const [image] = useImage(imageurl);
 
-        return image ? <Image image={image} width={BACKGROUND_X} height={BACKGROUND_Y} /> : null;
-    }
 
     function getNearbyDesk(pos: Coordinates, currentPersonId: string) {
         const SNAP_DISTANCE = 40;
@@ -265,22 +264,19 @@ export function Floorplan({ floor, version }: floorplanProps) {
         setShowPersonInfo(false);
     }
 
-    function showPersonInfoHandler(e: KonvaEventObject<MouseEvent>) {
-        var id = e.target.attrs.text;
-        const person = people.find(e => e.id.startsWith(id));
-        id = (person !== undefined) ? person.id : '';
+    function showPersonInfoHandler(id: string) {
+        console.log(id);
         setSelectedPerson(id);
         setShowPersonInfo(true);
     }
 
 
+
     return (
         <div>
-
-
             <Stage width={STAGE_X} height={STAGE_Y} scale={{ x: SCALE_STAGE, y: SCALE_STAGE }}>
                 <Layer>
-                    <Background />
+                    <Background floor={floor}/>
                 </Layer>
                 <Layer>
                     <Group>
@@ -323,13 +319,13 @@ export function Floorplan({ floor, version }: floorplanProps) {
                                 setDraggingId(null);
                                 handlePersonDragEnd(p.id, pos);
                             }}
-                            onClick={showPersonInfoHandler}
+                            onClick={(_e) => showPersonInfoHandler(p.id)}
                         />
                     })
                     }
                 </Layer>
             </Stage>
-            <EmployeeInfoCard id={selectedPerson} onHide={hidePersonInfo} show={showPersonInfo} size={'sm'} />
+            <EmployeeInfoCard key={selectedPerson} onHide={hidePersonInfo} show={showPersonInfo} size={'sm'} id={selectedPerson} />
         </div>
     )
 }
