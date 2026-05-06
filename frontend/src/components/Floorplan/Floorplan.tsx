@@ -8,6 +8,7 @@ import type { PlacementInfoFP } from '@Shared/PlacementInfoFP';
 import type { PersonShort } from '@Shared/PersonShort';
 import type { KonvaEventObject } from 'konva/lib/Node';
 import type { Person } from '@Shared/Person';
+import { EmployeeInfoCard } from '../Desk/EmployeeInfoCard';
 
 const BACKGROUND_X = 1400;
 const BACKGROUND_Y = 1312;
@@ -19,13 +20,12 @@ const HEIGHT_PARKINGLOT = BACKGROUND_Y - 40;
 const PARKINGLOT_X = BACKGROUND_X + 30;
 const PARKINGLOT_Y = 30;
 
-
-
-
-
 type floorplanProps = {
     floor: string;
     version: number;
+}
+type backgroundProps = {
+    floor: string;
 }
 type Coordinates = {
     x: number;
@@ -51,6 +51,7 @@ type componentProps = {
     onDragEnd?: (pos: Coordinates) => void;
     onDragStart?: (id: string) => void;
     scale: number;
+    onClick?: (id: string) => void;
 }
 
 
@@ -92,7 +93,7 @@ function Desk({ x, y, id, rotation, inUse: isActive, scale }: componentProps) {
     );
 };
 
-function Person({ x, y, id, rotation, onDragEnd, onDragStart, scale }: componentProps) {
+function Person({ x, y, id, rotation, onDragEnd, onDragStart, scale, onClick }: componentProps) {
     return (
         <Group
             scale={{ x: scale, y: scale }}
@@ -111,6 +112,7 @@ function Person({ x, y, id, rotation, onDragEnd, onDragStart, scale }: component
                 };
                 onDragEnd?.(newPos);
             }}
+            onClick={(_e) => onClick!(id)}
 
         >
             <Rect
@@ -142,12 +144,21 @@ function Person({ x, y, id, rotation, onDragEnd, onDragStart, scale }: component
     );
 };
 
+ function Background({floor}: backgroundProps) {
+        const imageurl = floor === '4' ? floorplanblank4f : floorplanblank3f
+        const [image] = useImage(imageurl);
+
+        return image ? <Image image={image} width={BACKGROUND_X} height={BACKGROUND_Y} /> : null;
+    }
+
 export function Floorplan({ floor, version }: floorplanProps) {
     const [deskData, setDeskData] = useState<DeskFigure[]>([]);
     const [placementPeople, setPlacementPeople] = useState<PlacementInfoFP[]>([]);
     const [noPlacementPeople, setNoPlacementPeople] = useState<PersonShort[]>([]);
     const [people, setPeople] = useState<PersonUI[]>([]);
     const [draggingId, setDraggingId] = useState<string | null>(null);
+    const [showPersonInfo, setShowPersonInfo] = useState<boolean>(false);
+    const [selectedPerson, setSelectedPerson] = useState<string>('');
 
     useEffect(() => {
         fetch(`${import.meta.env.VITE_API_URL}/placements/floorplan?floor=${floor}`).then(r => r.json()).then(setPlacementPeople);
@@ -181,7 +192,7 @@ export function Floorplan({ floor, version }: floorplanProps) {
                 id: id,
                 displayName: id.substring(0, 4),
                 x: PARKINGLOT_X,
-                y: index * 35 + 50,
+                y: index * 35 + 40,
                 deskId: undefined,
                 rotation: 0
             };
@@ -189,12 +200,7 @@ export function Floorplan({ floor, version }: floorplanProps) {
         setPeople([...placed, ...unplaced]);
     }, [placementPeople, noPlacementPeople, floor, version]);
 
-    function Background() {
-        const imageurl = floor === '4' ? floorplanblank4f : floorplanblank3f
-        const [image] = useImage(imageurl);
 
-        return image ? <Image image={image} width={BACKGROUND_X} height={BACKGROUND_Y} /> : null;
-    }
 
     function getNearbyDesk(pos: Coordinates, currentPersonId: string) {
         const SNAP_DISTANCE = 40;
@@ -215,8 +221,7 @@ export function Floorplan({ floor, version }: floorplanProps) {
 
     function handlePersonDragEnd(id: string, newPos: Coordinates) {
         const desk = getNearbyDesk(newPos, id);
-        console.log(people);
-        console.log(people.filter(q => (q.x >= PARKINGLOT_X && q.y >= PARKINGLOT_Y)).length)
+        //console.log(people.filter(q => (q.x >= PARKINGLOT_X && q.y >= PARKINGLOT_Y)).length)
         setPeople(prev =>
             prev.map(p => {
                 if (p.id !== id) return p;
@@ -253,53 +258,72 @@ export function Floorplan({ floor, version }: floorplanProps) {
         );
     }
 
+    function hidePersonInfo() {
+        setSelectedPerson('');
+        setShowPersonInfo(false);
+    }
+
+    function showPersonInfoHandler(id: string) {
+        setSelectedPerson(id);
+        setShowPersonInfo(true);
+    }
+
+
 
     return (
-        <Stage width={STAGE_X} height={STAGE_Y} scale={{ x: SCALE_STAGE, y: SCALE_STAGE }}>
-            <Layer>
-                <Background />
-            </Layer>
-            <Layer>
-                <Group>
-                    <Text x={BACKGROUND_X} y={8} text='Unplaced' fontFamily='sans-serif'
-                        fontStyle='bold'
-                        fill={"black"}
-                        fontSize={20} />
-                    <Rect x={BACKGROUND_X} y={PARKINGLOT_Y} width={110} height={HEIGHT_PARKINGLOT} fill="#edeaea" stroke="#959494" cornerRadius={10}/>
-                </Group>
-                {Object.entries(deskData).map(([index, desk]) => (
-                    <Desk
-                        key={index}
-                        x={desk.x}
-                        y={desk.y}
-                        id={desk.id}
-                        rotation={desk.rotation}
-                        textColor={desk.color}
-                        inUse={!placementPeople.some(p => p.deskid === desk.id)}
-                        scale={SCALE} />
-                ))}
-                {Object.entries(people).map(([, p]) => {
-                    const isDragging = draggingId === p.id;
-                    const isInParking = !p.deskId;
+        <div>
+            <Stage width={STAGE_X} height={STAGE_Y} scale={{ x: SCALE_STAGE, y: SCALE_STAGE }}>
+                <Layer>
+                    <Background floor={floor}/>
+                </Layer>
+                <Layer>
+                    <Group>
+                        <Rect x={BACKGROUND_X} y={8} width={113} height={HEIGHT_PARKINGLOT} fill="rgba(234, 244, 239, 0.64)" stroke="rgba(173, 219, 197, 0.7)" cornerRadius={8} />
+                        <Text x={BACKGROUND_X} y={10}
+                            text='Unplaced'
+                            fontFamily={'sans-serif'}
+                            fill={"black"}
+                            fontSize={22}
+                            letterSpacing={1.8}
+                            padding={3}
+                        />
+                    </Group>
+                    {Object.entries(deskData).map(([index, desk]) => (
+                        <Desk
+                            key={index}
+                            x={desk.x}
+                            y={desk.y}
+                            id={desk.id}
+                            rotation={desk.rotation}
+                            textColor={desk.color}
+                            inUse={!placementPeople.some(p => p.deskid === desk.id)}
+                            scale={SCALE} />
+                    ))}
+                    {Object.entries(people).map(([, p]) => {
+                        const isDragging = draggingId === p.id;
+                        const isInParking = !p.deskId;
 
-                    const scale = isDragging ? 0.95 : isInParking ? 0.90 : SCALE;
+                        const scale = isDragging ? 0.95 : isInParking ? 0.90 : SCALE;
 
-                    return <Person
-                        key={p.id}
-                        x={p.x}
-                        y={p.y}
-                        id={p.displayName}
-                        rotation={p.rotation}
-                        scale={scale}
-                        onDragStart={(id) => setDraggingId(id)}
-                        onDragEnd={(pos) => {
-                            setDraggingId(null);
-                            handlePersonDragEnd(p.id, pos);
-                        }}
-                    />
-                })
-                }
-            </Layer>
-        </Stage>
+                        return <Person
+                            key={p.id}
+                            x={p.x}
+                            y={p.y}
+                            id={p.displayName}
+                            rotation={p.rotation}
+                            scale={scale}
+                            onDragStart={(id) => setDraggingId(id)}
+                            onDragEnd={(pos) => {
+                                setDraggingId(null);
+                                handlePersonDragEnd(p.id, pos);
+                            }}
+                            onClick={(_e) => showPersonInfoHandler(p.id)}
+                        />
+                    })
+                    }
+                </Layer>
+            </Stage>
+            <EmployeeInfoCard key={selectedPerson} onHide={hidePersonInfo} show={showPersonInfo} size={'sm'} id={selectedPerson} />
+        </div>
     )
 }
