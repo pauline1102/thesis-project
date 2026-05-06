@@ -44,7 +44,10 @@ function PeopleTable({ refreshKey }: TableProps) {
         cellRenderer: PortraitRenderer,
         initialWidth: 42,
         tooltipValueGetter: (p: ITooltipParams) => p.value,
-        tooltipComponent: PortraitTooltip
+        tooltipComponent: PortraitTooltip,
+        cellRendererParams: {
+            suppressMouseEventHandling: () => true,
+        }
     }
     const columnDefs: ColDef<Person>[] = [...columnsMap.keys()].map((col) => ({
         field: col as keyof Person,
@@ -57,6 +60,9 @@ function PeopleTable({ refreshKey }: TableProps) {
         headerName: columnsMap.get(col),
         pinned: (col === 'fullname') ? "left" : undefined,
         cellRenderer: (col === 'departmenthead') ? DepartmentRenderer : undefined,
+        cellRendererParams: {
+            suppressMouseEventHandling: () => true,
+        }
     }));
     const [colDefs] = useState<ColDef<Person>[]>(
         // ... notation spreads array (iterable) into individual elements
@@ -82,7 +88,7 @@ function PeopleTable({ refreshKey }: TableProps) {
                 if (person.enddate) {
                     person.enddate = formatFullDate(person.enddate)
                 }
-            }); 
+            });
             setRowData(people);
         } catch (error) {
             console.log(error);
