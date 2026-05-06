@@ -9,7 +9,7 @@ import {
     TextEditorModule,
     TooltipModule,
 } from "ag-grid-community";
-import { EmployeeInfoCard } from './EmployeeInfoCard';
+import { EmployeeInfoCard } from '../InfoCards/EmployeeInfoCard';
 import type { TableProps } from '../../types/TableProps';
 import type { DeskInfo } from '@Shared/DeskInfo';
 import type { PlacResponse } from '../../types/IPlacResponse';
@@ -18,7 +18,7 @@ import type { IRow } from '../../types/IRow';
 import type { Placement } from '@Shared/Placement';
 import { ITUTheme } from '../../styles/TableTheme';
 import { format01Date, formatDateToBackend } from "@Shared/functions/formatDate";
-import { SpaceInfoCard } from './SpaceInfoCard';
+import { SpaceInfoCard } from '../InfoCards/SpaceInfoCard';
 import '../../styles/SearchBar.css';
 
 // Configuration for AG Grid

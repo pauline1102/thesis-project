@@ -8,7 +8,7 @@ import type { PlacementInfoFP } from '@Shared/PlacementInfoFP';
 import type { PersonShort } from '@Shared/PersonShort';
 import type { KonvaEventObject } from 'konva/lib/Node';
 import type { Person } from '@Shared/Person';
-import { EmployeeInfoCard } from '../Desk/EmployeeInfoCard';
+import { EmployeeInfoCard } from '../InfoCards/EmployeeInfoCard';
 
 const BACKGROUND_X = 1400;
 const BACKGROUND_Y = 1312;

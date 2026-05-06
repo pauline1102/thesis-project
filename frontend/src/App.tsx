@@ -4,7 +4,7 @@ import './styles/App.css';
 import { BrowserRouter, Routes, Route } from "react-router-dom";
 import PeoplePage from "./pages/PeoplePage";
 import DeskPage from "./pages/DeskPage";
-import NavBar from "./components/NavBar";
+import NavBar from "./pages/NavBar";
 import { HomePage } from "./pages/HomePage";
 import { createContext, useEffect, useState } from "react";
 import type { AuthContextType } from "./types/AuthContextType";
