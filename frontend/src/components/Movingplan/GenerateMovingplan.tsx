@@ -1,6 +1,5 @@
-import { Overlay, Popover, PopoverBody, PopoverHeader, Form } from "react-bootstrap"
+import { Overlay, Popover, PopoverBody, PopoverHeader, Form, Button } from "react-bootstrap"
 import { GenericFormGroup } from "../SidebarForm/FormGroup";
-import { FormActions } from "../SidebarForm/FormActions";
 import { useState } from "react";
 import { useAlerts } from "../Alerts/AlertContext";
 import "../../styles/Popover.css";
@@ -69,7 +68,10 @@ export function GenerateMovingplan(props: MovingplanInputProps) {
                         <GenericFormGroup label="Relocation month:" required className="mb-3">
                             <Form.Control type="month" name="month" required={true} onChange={handleInputChange} />
                         </GenericFormGroup>
-                        <FormActions submitText="Generate" submitVariant="add" onCancel={props.handleClose} disableSubmit={!relocationMonth}/>
+                        <div id="monthFormButtons">
+                            <Button disabled={!relocationMonth} type="submit" className="btn-sm m-1" variant="add" > Download </Button>
+                            <Button onClick={props.handleClose} className="btn-sm m-1" variant="secondary">Cancel</Button>
+                        </div>
                     </Form>
                 </PopoverBody>
             </Popover>

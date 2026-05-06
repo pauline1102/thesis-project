@@ -27,7 +27,6 @@ type formError = {
 
 const noError = { hasError: false, errorMessage: '' }
 
-
 /**
  * UpdatePlacement form component - used to update a placement's validTo date
  * @param props {@link UpdatePlacementProps} 

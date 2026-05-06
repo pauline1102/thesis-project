@@ -4,7 +4,7 @@ import { Link, useLocation } from 'react-router-dom';
 import "../styles/NavBar.css";
 
 import { AuthContext } from '../App';
-import { LogoutUser } from './Login/LogoutUser';
+import { LogoutUser } from '../components/Login/LogoutUser';
 
 function NavBar() {
   const pathNames = new Map<string, string>([
