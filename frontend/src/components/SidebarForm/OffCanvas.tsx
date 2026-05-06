@@ -10,7 +10,8 @@ export function GenericOffCanvas(props: Partial<OffCanvasProps>) {
             onHide={props.onHide}
             placement="end"
             backdrop={false}
-            scroll={false}
+            scroll={true}
+            keyboard={false}
         > 
 
             <OffcanvasHeader>

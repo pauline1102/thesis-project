@@ -118,7 +118,6 @@ function DeskPage() {
           <Container fluid className="px-1" style={{ height: '85vh'}} >
             <Row className="d-flex align-items-center flex-nowrap mt-2 mb-1" style={{minHeight:'45px'}}>
               <Col className="d-flex align-items-center">
-
                 <ButtonGroup>
                   <Button
                     className="btn-sm" variant="itu" ref={target} onClick={() => setShowRangeInput(!showRangeInput)}
