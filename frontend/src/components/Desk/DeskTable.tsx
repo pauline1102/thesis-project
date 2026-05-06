@@ -204,8 +204,6 @@ export function DesksTable({ refreshKey, viewMonths, gridRef }: TableProps) {
                 setSelectedEmployee(e.value);
                 setShowEmpInfo(true);
             }
-
-
         }
     }
     // hides employee card
@@ -219,8 +217,6 @@ export function DesksTable({ refreshKey, viewMonths, gridRef }: TableProps) {
             setShowSpaceInfo(false);
             setSelectedSpace('');
         }
-
-
     }
 
     return (
