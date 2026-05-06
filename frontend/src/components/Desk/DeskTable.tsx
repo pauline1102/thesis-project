@@ -156,9 +156,7 @@ export function DesksTable({ refreshKey, viewMonths, gridRef }: TableProps) {
         const monthCols: ColDef<IRow>[] = viewMonths!.map((date: Date) => ({
             field: formatDateToBackend(date),
             headerName: format01Date(date),
-            enableCellChangeFlash: true,
-            filter: true,
-            filterParams: deskFilterParams
+            enableCellChangeFlash: true
         }));
         return [...staticCols, ...monthCols];
     }, [viewMonths]);
