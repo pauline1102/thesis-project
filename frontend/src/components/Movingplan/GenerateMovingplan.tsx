@@ -1,6 +1,5 @@
 import { Overlay, Popover, PopoverBody, PopoverHeader, Form, Button } from "react-bootstrap"
 import { GenericFormGroup } from "../SidebarForm/FormGroup";
-import { FormActions } from "../SidebarForm/FormActions";
 import { useState } from "react";
 import { useAlerts } from "../Alerts/AlertContext";
 import "../../styles/Popover.css";

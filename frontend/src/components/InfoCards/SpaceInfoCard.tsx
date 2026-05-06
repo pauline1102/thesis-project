@@ -1,7 +1,4 @@
-
-import {
-    useEffect, useState
-} from "react";
+import { useEffect, useState } from "react";
 import { Col, Modal, Row } from 'react-bootstrap';
 import '../../styles/Desk.css'
 import type { Space } from '@Shared/Space';
@@ -16,7 +13,7 @@ export function SpaceInfoCard(props: InfoModalProps) {
     const [space, setSpace] = useState<Space>();
 
     // fetches a specific person by id from the database and sets the person-state
-    async function getSpaces (){
+    async function getSpaces() {
         try {
             const res = await fetch(`${import.meta.env.VITE_API_URL}/spaces/`);
             if (!res.ok) {
@@ -31,17 +28,17 @@ export function SpaceInfoCard(props: InfoModalProps) {
 
     useEffect(() => {
         console.log(props.id);
-        getSpaces(); 
+        getSpaces();
     }, []);
 
     useEffect(() => {
-       const space = spaces.find(s => s.id === props.id);
-       console.log(space); 
-       
-       setSpace(space); 
+        const space = spaces.find(s => s.id === props.id);
+        console.log(space);
+
+        setSpace(space);
     })
     if (space) {
-       
+
         return (
             <Modal
                 show={props.show}
@@ -98,32 +95,32 @@ export function SpaceInfoCard(props: InfoModalProps) {
                     </Row>
                 </Modal.Body>
             </Modal>
-               /*  <Card style={{ textAlign: "left", padding: "0", width: '200px'}}>
-                    <Card.Header> Space info </Card.Header>
-                    <Card.Body >
-                        <Card.Title> {space.id} </Card.Title> 
-                        <Card.Text >
-                           Building: {space.building}
-                        </Card.Text>
-                        <Card.Text >
-                            Floor: {space.floor}
-                        </Card.Text>
-                         <Card.Text >
-                            Area: {space.area} m<sup>2</sup>
-                        </Card.Text>
-                        <Card.Text >
-                           Type: {space.spacetype === 'openArea' ? 'Open area' : 'Office'}
-                        </Card.Text>
-                        <Card.Text style={{textWrap: 'true'}}>
-                            Department: <br /> {space.department}
-                        </Card.Text>
-                        <Card.Text >
-                            Comment: <br /> {space.comment ?? 'No comments'}
-                        </Card.Text>
-                        
-                    </Card.Body>
-                </Card>
-            </> */
+            /*  <Card style={{ textAlign: "left", padding: "0", width: '200px'}}>
+                 <Card.Header> Space info </Card.Header>
+                 <Card.Body >
+                     <Card.Title> {space.id} </Card.Title> 
+                     <Card.Text >
+                        Building: {space.building}
+                     </Card.Text>
+                     <Card.Text >
+                         Floor: {space.floor}
+                     </Card.Text>
+                      <Card.Text >
+                         Area: {space.area} m<sup>2</sup>
+                     </Card.Text>
+                     <Card.Text >
+                        Type: {space.spacetype === 'openArea' ? 'Open area' : 'Office'}
+                     </Card.Text>
+                     <Card.Text style={{textWrap: 'true'}}>
+                         Department: <br /> {space.department}
+                     </Card.Text>
+                     <Card.Text >
+                         Comment: <br /> {space.comment ?? 'No comments'}
+                     </Card.Text>
+                     
+                 </Card.Body>
+             </Card>
+         </> */
         );
     } else {
         return;
