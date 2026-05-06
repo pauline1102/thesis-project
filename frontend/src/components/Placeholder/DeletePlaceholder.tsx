@@ -156,7 +156,7 @@ export function DeletePlaceholder(props: OffCanvasProps) {
                     <FormActions submitText="Delete" submitVariant="delete" onCancel={handleClose} disableSubmit={!selectedPlaceholder} />
                 </Form>
             </GenericOffCanvas>
-            <DialogueBox show={showDelTask} onHide={() => setShowDelTask(false)} onSubmit={submitDeletion} title="Confirm deletion" message={`Delete placeholder "${placeholder.fullname}" and all its placements?`} />
+            <DialogueBox show={showDelTask} onHide={() => setShowDelTask(false)} onSubmit={submitDeletion} title="Confirm deletion" message={`Delete placeholder "${placeholder.fullname}" and all their placements?`} />
         </div>
     )
 }
