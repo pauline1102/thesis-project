@@ -9,7 +9,6 @@ import type { Person } from "../../Shared/Person";
  */
 export async function createGuest(guest: Person): Promise<Person> {
     const { id, fullname, email, startdate, enddate }: Person = guest;
-    console.log("model ", guest);
 
     const res = await pool.query(
     `WITH new_person AS (

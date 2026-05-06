@@ -17,7 +17,6 @@ export async function addGuest (req: Request, res: Response): Promise<void> {
             res.status(409).json({ error: 'The guest email already exists in the system'})
             return;
         }
-        console.log("controller: ", guest);
         const assignment = await model.createGuest(guest);
         res.status(201).json(guest);
 
