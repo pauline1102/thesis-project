@@ -15,9 +15,22 @@ import { useSelectOptions } from "../SidebarForm/useSelectOptions";
 import { useAlerts } from "../Alerts/AlertContext";
 import { useToasts } from "../Alerts/ToastContext";
 
+
 // Empty placement - used as initial state and to reset placement state
 const emptyPlacement = { personId: "", deskId: "", validFrom: "", validTo: null };
-const header = "Add placement"
+const header = "Add placement";
+
+/**
+ * Returns the last day of a month as a string (e.g., "2024-02-29")
+ * @param yearMonth - Format "YYYY-MM"
+ */
+export const getLastDateOfMonth = (yearMonth: string): string => {
+  const [y, m] = yearMonth.split("-").map(Number);
+  // We use 'm' directly because it's already 1-indexed from the string,
+  // effectively acting as the "next" month for the Date constructor.
+  const lastDay = new Date(y, m, 0).getDate();
+  return `${yearMonth}-${lastDay}`;
+};
 
 /**
  * AddPlacement form component - used to add placement
@@ -116,7 +129,7 @@ export function AddPlacement(props: OffCanvasProps) {
             setPlacement({ ...placement, validFrom: value + "-01" });
         }
         else if (name === "validTo") {
-            const newValidTo = value === '' ? null : value + "-01";
+            const newValidTo = value === '' ? null : getLastDateOfMonth(value);
             setPlacement({ ...placement, validTo: newValidTo });
         }
         console.log(placement);

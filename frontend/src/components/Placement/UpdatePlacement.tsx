@@ -15,6 +15,7 @@ import { DisplayPlacement } from "./DisplayPlacement";
 import { useAlerts } from "../Alerts/AlertContext";
 import { useToasts } from "../Alerts/ToastContext";
 import { formatDateToBackend, formatFullDate } from "@Shared/functions/formatDate";
+import { getLastDateOfMonth } from './AddPlacement';
 
 // Empty placement - used as initial state and to reset placement state
 const emptyPlacement = { personId: "", deskId: "", validFrom: "", validTo: null };
@@ -25,6 +26,8 @@ type formError = {
 }
 
 const noError = { hasError: false, errorMessage: '' }
+
+
 /**
  * UpdatePlacement form component - used to update a placement's validTo date
  * @param props {@link UpdatePlacementProps} 
@@ -170,7 +173,7 @@ export function UpdatePlacement(props: OffCanvasProps) {
             return;
         }
         // checks whether the selected value is equal to the existing valid to
-        if (OGPlacement.validTo !== null && OGPlacement.validTo === value + "-01") {
+        if (OGPlacement.validTo !== null && OGPlacement.validTo === getLastDateOfMonth(value)) {
             setSelectedValidTo(value);
             setValidToChecked(false);
             // sets error
@@ -189,7 +192,7 @@ export function UpdatePlacement(props: OffCanvasProps) {
             setHasError(noError);
             setValidToChecked(false);
             // update placement to the selected value
-            setPlacement({ ...placement, validTo: value + "-01" });
+            setPlacement({ ...placement, validTo: getLastDateOfMonth(value) });
         }
     }
 
