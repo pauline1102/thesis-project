@@ -25,11 +25,11 @@ const header = "Add placement";
  * @param yearMonth - Format "YYYY-MM"
  */
 export const getLastDateOfMonth = (yearMonth: string): string => {
-  const [y, m] = yearMonth.split("-").map(Number);
-  // We use 'm' directly because it's already 1-indexed from the string,
-  // effectively acting as the "next" month for the Date constructor.
-  const lastDay = new Date(y, m, 0).getDate();
-  return `${yearMonth}-${lastDay}`;
+    const [y, m] = yearMonth.split("-").map(Number);
+    // We use 'm' directly because it's already 1-indexed from the string,
+    // effectively acting as the "next" month for the Date constructor.
+    const lastDay = new Date(y, m, 0).getDate();
+    return `${yearMonth}-${lastDay}`;
 };
 
 /**
@@ -126,7 +126,7 @@ export function AddPlacement(props: OffCanvasProps) {
         const { name, value } = event.target;
 
         if (name === "validFrom") {
-            setPlacement({ ...placement, validFrom: value + "-01" });
+            setPlacement({ ...placement, validFrom: value === '' ? '' : value + "-01" });
         }
         else if (name === "validTo") {
             const newValidTo = value === '' ? null : getLastDateOfMonth(value);
@@ -147,6 +147,13 @@ export function AddPlacement(props: OffCanvasProps) {
             }
             else if (actionMeta.name === "Desk") {
                 setPlacement({ ...placement, deskId: inputValue!.value });
+            }
+        } else if (actionMeta.action === 'clear') {
+            if (actionMeta.name === "Person") {
+                setPlacement({ ...placement, personId: '' });
+            }
+            else if (actionMeta.name === "Desk") {
+                setPlacement({ ...placement, deskId: '' });
             }
         }
     }
