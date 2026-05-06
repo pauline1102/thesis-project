@@ -26,7 +26,7 @@ export function FloorplanPage() {
             <ToastProvider>
                 <AlertProvider>
                     <Container fluid className="px-1" style={{ height: 650, width: 1370 }}  >
-                        <Row className="d-flex align-items-center justify-content-between mt-1 mb-1" >
+                        <Row className="d-flex align-items-center justify-content-between mt-1 mb-1" style={{maxHeight:'45px'}} >
                             <Col xs="auto" className="d-flex align-items-center gap-2">
                                 <DropdownButton title={`Floor: ${floorLabel}`} variant={"itu"} size="sm">
                                     <DropdownItem active={floor === '4'} onClick={() => { setFloor('4'); setFloorLabel(FOURTH_FLOOR_LABEL); }}>{FOURTH_FLOOR_LABEL}</DropdownItem>
