@@ -42,7 +42,6 @@ export async function getAllPlacements(req: Request, res: Response): Promise<voi
 export async function getTodaysPlacements(req: Request, res: Response): Promise<void> {
     try {
         const floor = req.query.floor as string;
-        console.log("floor", floor);
         const placements: PlacementInfoFP[] = await model.getTodaysPlacements(floor);
 
         res.json(placements);

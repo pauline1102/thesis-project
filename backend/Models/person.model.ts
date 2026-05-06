@@ -122,6 +122,5 @@ export async function getPeopleWithoutPlacementToday(): Promise<PersonShort[]> {
       AND pl.ValidFrom  < CURRENT_DATE AND (pl.ValidTo IS NULL OR pl.ValidTo >= CURRENT_DATE)
     WHERE pl.personid IS NULL; 
     `);
-  console.log(result.rows);
   return result.rows;
 }
