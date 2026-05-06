@@ -27,21 +27,21 @@ export function FloorplanPage() {
             <ToastProvider>
                 <AlertProvider>
                     <Container fluid className="px-1" style={{ height: 650, width: 1370 }}  >
-                        <Row style={{ marginBottom:'-5px'}}>
-                              <span title={`Showing placements for ${month[new Date().getMonth()]}, ${new Date().getFullYear()}.\nPlayground mode. No data will be altered, when using the drag-and-drop functionality.`}>
-                                    <i className="bi bi-info-circle"></i>
-                                </span>
-                        </Row>
-                        <Row className="d-flex align-items-center justify-content-between mt-1 mb-1" >
+                        <Row className="d-flex align-items-center justify-content-start mt-1 mb-1" >
                             <Col xs="auto" className="d-flex align-items-center gap-2">
                                 <DropdownButton title={`Floor: ${floorLabel}`} variant={"itu"} size="sm">
                                     <DropdownItem active={floor === '4'} onClick={() => { setFloor('4'); setFloorLabel(FOURTH_FLOOR_LABEL); }}>{FOURTH_FLOOR_LABEL}</DropdownItem>
                                     <DropdownItem active={floor === '3'} onClick={() => { setFloor('3'); setFloorLabel(THIRD_FLOOR_LABEL); }}>{THIRD_FLOOR_LABEL}</DropdownItem>
                                 </DropdownButton>
-                                <PeopleSearchBar />
-                              
+                                <span title={`Showing placements for ${month[new Date().getMonth()]}, ${new Date().getFullYear()}.\nPlayground mode. No data will be altered, when using the drag-and-drop functionality.`}>
+                                    <i className="bi bi-info-circle"></i>
+                                </span>
 
                             </Col>
+
+                        </Row>
+                        <Row className="d-flex align-items-center justify-content-start mt-1 mb-1">
+                            <Col xs="auto" style={{marginLeft: '-10px'}}><PeopleSearchBar /></Col>
                             <Col xs="auto" className="ms-auto">
                                 {user && (
                                     <div className="d-grid">
@@ -64,7 +64,7 @@ export function FloorplanPage() {
                         < DeletePlacement show={modal.activeModal === 'DELETE'} onHide={modal.close} onNewVersion={modal.refresh} />
                     </div>
                 </AlertProvider>
-            </ToastProvider>
+            </ToastProvider >
         </>
 
     );
