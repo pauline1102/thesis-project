@@ -31,7 +31,7 @@ function PeoplePage() {
             <Row className="d-flex flex-row align-items-center mb-1 mt-1" style={{minHeight:'45px'}}>
                 {user &&
                   (<div className="d-grid">
-                    <DropdownButton className={"text-end"} id={"dropdown-button"} title={"Manage people"} variant={"itu"} >
+                    <DropdownButton className={"text-end"} id={"dropdown-button"} title={<i className="bi bi-pencil"></i>} variant={"itu"} >
                       <DropdownItem onClick={() => setaddPlaceholderShow(true)}> Add placeholder </DropdownItem>
                       <DropdownItem onClick={() => setDeletePlaceholderShow(true)}> Delete placeholder </DropdownItem>
                       <DropdownItem onClick={() => setaddGuestShow(true)}> Add guest</DropdownItem>
