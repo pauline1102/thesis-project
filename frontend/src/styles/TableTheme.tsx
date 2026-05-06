@@ -2,7 +2,7 @@ import { themeQuartz } from 'ag-grid-community';
 
 export const ITUTheme = themeQuartz
     .withParams({
-        accentColor: "#EDC2DDAB",
+        accentColor: "#7d6273",
         browserColorScheme: "light",
         cellTextColor: "#1D161D",
         fontFamily: "inherit",
