@@ -137,7 +137,7 @@ function DeskPage() {
               </Col>
               <Col className="d-flex align-items-center gap-2 justify-content-end">
                 {user && (
-                  <DropdownButton className={"text-end"} id={"dropdown-button"} title={"Manage placements"} variant={"itu"} >
+                  <DropdownButton className={"text-end"} id={"dropdown-button"} title={<i className="bi bi-pencil"></i>} variant={"itu"} >
                     <DropdownItem onClick={() => modal.open('ADD')}> Add placement </DropdownItem>
                     <DropdownItem onClick={() => modal.open('UPDATE')}>Update placement</DropdownItem>
                     <DropdownItem onClick={() => modal.open('DELETE')}>Delete placement</DropdownItem>
