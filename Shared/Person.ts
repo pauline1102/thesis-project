@@ -1,6 +1,7 @@
 export type Person = {
   id: number;
   fullname: string;
+  currentDesk?: string; 
   ituusername?: string;
   hoursperweek?: number;
   startdate?: string | null;

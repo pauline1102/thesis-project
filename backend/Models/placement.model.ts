@@ -32,7 +32,7 @@ export async function getPlacements(from: string, to: string): Promise<Placement
  * @param to The end date of the time period
  * @returns An array of {@link Placement} objects
  */
-export async function getTodaysPlacements(floor: string): Promise<PlacementInfoFP[]> {
+export async function getTodaysPlacements(floor: string = ""): Promise<PlacementInfoFP[]> {
  // const fl: string = floor; 
   const result = await pool.query<PlacementInfoFP>(
     `
@@ -40,7 +40,7 @@ export async function getTodaysPlacements(floor: string): Promise<PlacementInfoF
       SELECT Person.Fullname, Placeholder.PersonId FROM 
       Placeholder INNER JOIN Person ON Placeholder.PersonId = Person.Id
     )
-    SELECT Placement.DeskId, CONCAT (Employee.ItuUsername, Guest.Email, Placeholders.Fullname) as Person, d.x, d.y, d.rotation
+    SELECT Placement.PersonId, Placement.DeskId, CONCAT (Employee.ItuUsername, Guest.Email, Placeholders.Fullname) as Person, d.x, d.y, d.rotation
     FROM Placement
     FULL JOIN Guest ON Placement.PersonId = Guest.PersonId 
     FULL JOIN Placeholders ON Placement.PersonId = Placeholders.PersonId
