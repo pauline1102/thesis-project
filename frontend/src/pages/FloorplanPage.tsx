@@ -34,7 +34,7 @@ export function FloorplanPage() {
                         </Row>
                         <Row className="d-flex align-items-center justify-content-between mt-1 mb-1" >
                             <Col xs="auto" className="d-flex align-items-center gap-2">
-                                <DropdownButton title={`Floor: ${floorLabel}`} variant={"itu"}>
+                                <DropdownButton title={`Floor: ${floorLabel}`} variant={"itu"} size="sm">
                                     <DropdownItem active={floor === '4'} onClick={() => { setFloor('4'); setFloorLabel(FOURTH_FLOOR_LABEL); }}>{FOURTH_FLOOR_LABEL}</DropdownItem>
                                     <DropdownItem active={floor === '3'} onClick={() => { setFloor('3'); setFloorLabel(THIRD_FLOOR_LABEL); }}>{THIRD_FLOOR_LABEL}</DropdownItem>
                                 </DropdownButton>

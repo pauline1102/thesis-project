@@ -11,7 +11,7 @@ import type { SearchBarProps } from "../../types/SearchBarProps";
 function SearchBar(props: SearchBarProps) {
   return (
     <div className="search-bar-wrapper" style={{ maxWidth: '250px' }}>
-      <div id="search" className="input-group">
+      <div id="search" className="input-group input-group-sm">
         <span className="input-group-text bg-white border-end-0">
           <FaSearch className="text-muted" />
         </span>

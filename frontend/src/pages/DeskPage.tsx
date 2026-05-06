@@ -121,13 +121,13 @@ function DeskPage() {
 
                 <ButtonGroup>
                   <Button
-                    className="btn" variant="itu" ref={target} onClick={() => setShowRangeInput(!showRangeInput)}
+                    className="btn-sm" variant="itu" ref={target} onClick={() => setShowRangeInput(!showRangeInput)}
                     data-bs-toggle="tooltip" data-bs-placement="bottom" title="Choose months for table">
                     <i className="bi bi-calendar-range" />
                   </Button>
 
                   <Button
-                    className="btn" onClick={clearDynamicView} variant="outline-itu"
+                    className="btn-sm" onClick={clearDynamicView} variant="outline-itu"
                     data-bs-toggle="tooltip" data-bs-placement="bottom" title="Show default table view">
                     Default
                   </Button>
