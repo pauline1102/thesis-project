@@ -10,20 +10,22 @@ import type { KonvaEventObject } from 'konva/lib/Node';
 import type { Person } from '@Shared/Person';
 
 const BACKGROUND_X = 1400;
-const STAGE_Y = 1312;
-const STAGE_X = 1430;
-const HEIGHT_PARKINGLOT = STAGE_Y - 50;
-const PARKINGLOT_X = BACKGROUND_X+30;
-const PARKINGLOT_Y = 30;
+const BACKGROUND_Y = 1312;
 const SCALE = 0.6;
 const SCALE_STAGE = 0.9;
+const STAGE_Y = BACKGROUND_Y * SCALE_STAGE;
+const STAGE_X = 1400;
+const HEIGHT_PARKINGLOT = BACKGROUND_Y - 40;
+const PARKINGLOT_X = BACKGROUND_X + 30;
+const PARKINGLOT_Y = 30;
+
 
 
 
 
 type floorplanProps = {
     floor: string;
-    version: number; 
+    version: number;
 }
 type Coordinates = {
     x: number;
@@ -140,7 +142,7 @@ function Person({ x, y, id, rotation, onDragEnd, onDragStart, scale }: component
     );
 };
 
-export function Floorplan({floor, version}: floorplanProps) {
+export function Floorplan({ floor, version }: floorplanProps) {
     const [deskData, setDeskData] = useState<DeskFigure[]>([]);
     const [placementPeople, setPlacementPeople] = useState<PlacementInfoFP[]>([]);
     const [noPlacementPeople, setNoPlacementPeople] = useState<PersonShort[]>([]);
@@ -191,7 +193,7 @@ export function Floorplan({floor, version}: floorplanProps) {
         const imageurl = floor === '4' ? floorplanblank4f : floorplanblank3f
         const [image] = useImage(imageurl);
 
-        return image ? <Image image={image} width={BACKGROUND_X} height={STAGE_Y} /> : null;
+        return image ? <Image image={image} width={BACKGROUND_X} height={BACKGROUND_Y} /> : null;
     }
 
     function getNearbyDesk(pos: Coordinates, currentPersonId: string) {
