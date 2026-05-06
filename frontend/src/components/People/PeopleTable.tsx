@@ -41,7 +41,7 @@ function PeopleTable({ refreshKey }: TableProps) {
 
 
     // Fetch data
-    const fetchPlacements = async () => {
+    async function fetchPlacements() {
         try {
             fetch(`${import.meta.env.VITE_API_URL}/placements/floorplan`).then(r => r.json()).then(setPlacements);
         } catch (error) {
@@ -50,7 +50,7 @@ function PeopleTable({ refreshKey }: TableProps) {
     };
 
 
-    const fetchPeople = async () => {
+    async function fetchPeople () {
         try {
             const res = await fetch(`${import.meta.env.VITE_API_URL}/persons/`);
             if (!res.ok) {
