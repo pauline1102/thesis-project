@@ -75,6 +75,6 @@
   border: none;
 }
 
-.dropdown-toggle::after {
+#manage-button::after {
     display: none !important;
 }
