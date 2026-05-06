@@ -221,8 +221,7 @@ export function Floorplan({ floor, version }: floorplanProps) {
 
     function handlePersonDragEnd(id: string, newPos: Coordinates) {
         const desk = getNearbyDesk(newPos, id);
-        console.log(people);
-        console.log(people.filter(q => (q.x >= PARKINGLOT_X && q.y >= PARKINGLOT_Y)).length)
+        //console.log(people.filter(q => (q.x >= PARKINGLOT_X && q.y >= PARKINGLOT_Y)).length)
         setPeople(prev =>
             prev.map(p => {
                 if (p.id !== id) return p;
@@ -265,7 +264,6 @@ export function Floorplan({ floor, version }: floorplanProps) {
     }
 
     function showPersonInfoHandler(id: string) {
-        console.log(id);
         setSelectedPerson(id);
         setShowPersonInfo(true);
     }
