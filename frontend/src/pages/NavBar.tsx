@@ -8,9 +8,9 @@ import { LogoutUser } from '../components/Login/LogoutUser';
 
 function NavBar() {
   const pathNames = new Map<string, string>([
-    ['/desks/', 'Placements'], 
+    ['/placements/', 'Placements'], 
     ['/people/', 'People'],
-    ['/floorplan/', 'Floorplan'],
+    ['/floorplan/', 'Floor plan'],
     ['/', 'Home']]
   ); 
 
@@ -53,13 +53,13 @@ function NavbarTitle() {
               </Nav.Link>
               <Nav.Link as={Link} to="/floorplan/" className="d-flex flex-column align-items-center mx-2">
                 <i className="bi bi-grid-3x3-gap-fill fs-3" ></i>
-                <span className='nav-icon'>Floorplan</span>
+                <span className='nav-icon'>Floor plan</span>
               </Nav.Link>
                {user ?
                 <LogoutUser /> :
                 <Nav.Link as={Link} to="/" className="d-flex flex-column align-items-center mx-2">
                   <i className="bi bi-person-circle fs-3"></i>
-                  <span className='nav-icon'>Login</span>
+                  <span className='nav-icon'>Log in</span>
                 </Nav.Link>
               }
     

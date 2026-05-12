@@ -15,7 +15,7 @@ export function LogoutUser(){
     <div>
         <Nav.Link as={Link} to="/" onClick={logout} className="logoutbutton">
             <i className="bi bi-person-circle fs-3"></i> 
-            <span className="nav-icon">Logout</span>
+            <span className="nav-icon">Log out</span>
         </Nav.Link>
     </div>
     );

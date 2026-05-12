@@ -48,7 +48,7 @@ export function LoginForm() {
             setUser({ ...user, email: decodedUser.email });
             localStorage.setItem('token', token);
             resetForm();
-            navigate("/desks/");
+            navigate("/placements/");
 
         } catch (error) {
             console.log(error);

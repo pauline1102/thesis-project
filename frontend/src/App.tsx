@@ -67,7 +67,7 @@ function App() {
             <Routes>
               <Route path="/" element={<HomePage />} />
               <Route path="/people/" element={<PeoplePage />} />
-              <Route path="/desks/" element={<DeskPage />} />
+              <Route path="/placements/" element={<DeskPage />} />
               <Route path="/floorplan/" element={<FloorplanPage/>}/>
             </Routes>
           </div>
