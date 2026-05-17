@@ -47,7 +47,7 @@ function NavbarTitle() {
                 <i className="bi bi-people-fill fs-3"></i>
                 <span className='nav-icon'>People</span>
               </Nav.Link>
-              <Nav.Link as={Link} to="/desks/" className="d-flex flex-column align-items-center mx-2">
+              <Nav.Link as={Link} to="/placements/" className="d-flex flex-column align-items-center mx-2">
                 <i className="bi bi-building-fill fs-3"></i>
                 <span className='nav-icon'>Placements</span>
               </Nav.Link>
