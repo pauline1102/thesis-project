@@ -55,4 +55,4 @@ This repository contains the implementation developed as part of my Master's the
 
 ## Note
 The application was designed to be used on a computer screen, and therefor responsive design was not a priority in this iteration of the solution. This would be a point for further work. 
-Also, this is not a production-ready product, but serves more as a proof-of-concept. The focus was not only to fulfill user requirements, but also challenge me and my partner technically, which is reflected in the feature selected for implementation. 
+Also, this is not a production-ready product, but serves more as a proof-of-concept. The focus was not only to fulfill user requirements, but also challenge me and my partner technically, which is reflected in the features selected for implementation. 
